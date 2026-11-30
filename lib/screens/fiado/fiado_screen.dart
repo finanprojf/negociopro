@@ -161,7 +161,7 @@ class _FiadoScreenState extends State<FiadoScreen> {
         _buildBuscadorFiltros(),
         Expanded(
           child: _loading
-              ? const Center(child: CircularProgressIndicator(
+              ? Center(child: CircularProgressIndicator(
                   color: AppColors.primary))
               : _filtrados.isEmpty
                   ? _buildEmpty()
@@ -184,41 +184,41 @@ class _FiadoScreenState extends State<FiadoScreen> {
         Row(children: [
           Expanded(child: Column(
             crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Total pendiente', style: TextStyle(
+            Text('Total pendiente', style: TextStyle(
                 fontFamily: 'Poppins', fontSize: 12, color: AppColors.textMuted)),
             const SizedBox(height: 4),
             Text(AppFormatters.moneda(_totalGeneral),
-                style: const TextStyle(fontFamily: 'Poppins', fontSize: 22,
+                style: TextStyle(fontFamily: 'Poppins', fontSize: 22,
                     fontWeight: FontWeight.w700, color: AppColors.colorFiado)),
           ])),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text('${_clientes.length}', style: const TextStyle(
+            Text('${_clientes.length}', style: TextStyle(
                 fontFamily: 'Poppins', fontSize: 22,
                 fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-            const Text('clientes', style: TextStyle(
+            Text('clientes', style: TextStyle(
                 fontFamily: 'Poppins', fontSize: 12, color: AppColors.textMuted)),
           ]),
         ]),
         const SizedBox(height: 12),
-        const Divider(height: 1, color: AppColors.cardBorder),
+        Divider(height: 1, color: AppColors.cardBorder),
         const SizedBox(height: 12),
         Row(children: [
           Expanded(child: Column(
             crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Total cobrado', style: TextStyle(
+            Text('Total cobrado', style: TextStyle(
                 fontFamily: 'Poppins', fontSize: 11, color: AppColors.textMuted)),
             const SizedBox(height: 2),
             Text(AppFormatters.moneda(_totalCobrado),
-                style: const TextStyle(fontFamily: 'Poppins', fontSize: 16,
+                style: TextStyle(fontFamily: 'Poppins', fontSize: 16,
                     fontWeight: FontWeight.w700, color: AppColors.success)),
           ])),
           Expanded(child: Column(
             crossAxisAlignment: CrossAxisAlignment.end, children: [
-            const Text('Total original', style: TextStyle(
+            Text('Total original', style: TextStyle(
                 fontFamily: 'Poppins', fontSize: 11, color: AppColors.textMuted)),
             const SizedBox(height: 2),
             Text(AppFormatters.moneda(_totalOriginal),
-                style: const TextStyle(fontFamily: 'Poppins', fontSize: 16,
+                style: TextStyle(fontFamily: 'Poppins', fontSize: 16,
                     fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
           ])),
         ]),
@@ -235,7 +235,7 @@ class _FiadoScreenState extends State<FiadoScreen> {
           controller: _searchCtrl,
           onChanged: (_) => setState(_aplicarFiltros),
           style: const TextStyle(fontFamily: 'Poppins', fontSize: 14),
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             hintText: 'Buscar cliente...',
             prefixIcon: Icon(Icons.search_rounded, color: AppColors.textMuted),
           ),
@@ -285,12 +285,12 @@ class _FiadoScreenState extends State<FiadoScreen> {
   Widget _buildEmpty() {
     return Center(child: Column(
       mainAxisAlignment: MainAxisAlignment.center, children: [
-      const Icon(Icons.handshake_outlined, size: 64, color: AppColors.textMuted),
+      Icon(Icons.handshake_outlined, size: 64, color: AppColors.textMuted),
       const SizedBox(height: 16),
-      const Text('Sin fiados', style: TextStyle(fontFamily: 'Poppins',
+      Text('Sin fiados', style: TextStyle(fontFamily: 'Poppins',
           fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
       const SizedBox(height: 8),
-      const Text('Las ventas a crédito aparecerán aquí',
+      Text('Las ventas a crédito aparecerán aquí',
           style: TextStyle(fontFamily: 'Poppins',
               fontSize: 14, color: AppColors.textMuted)),
     ]));
@@ -350,12 +350,12 @@ class _ClienteFiadoCard extends StatelessWidget {
           Expanded(child: Column(
             crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(item.cliente.nombre,
-                style: const TextStyle(fontFamily: 'Poppins',
+                style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 15, fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary)),
             const SizedBox(height: 3),
             Text('${item.cantidadFiados} fiado${item.cantidadFiados > 1 ? 's' : ''}',
-                style: const TextStyle(fontFamily: 'Poppins',
+                style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 12, color: AppColors.textMuted)),
           ])),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -371,7 +371,7 @@ class _ClienteFiadoCard extends StatelessWidget {
                         ? AppColors.colorFiado : AppColors.success)),
           ]),
           const SizedBox(width: 8),
-          const Icon(Icons.chevron_right_rounded,
+          Icon(Icons.chevron_right_rounded,
               color: AppColors.textMuted, size: 20),
         ]),
       ),

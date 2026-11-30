@@ -64,7 +64,7 @@ class _ClienteDetalleScreenState extends State<ClienteDetalleScreen> {
       useSafeArea: true,
       builder: (_) => Container(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
@@ -140,7 +140,7 @@ class _ClienteDetalleScreenState extends State<ClienteDetalleScreen> {
             },
           ),
           IconButton(
-            icon: const Icon(Icons.delete_outline_rounded, color: AppColors.danger),
+            icon: Icon(Icons.delete_outline_rounded, color: AppColors.danger),
             onPressed: () async {
               final confirm = await showDialog<bool>(
                 context: context,
@@ -154,7 +154,7 @@ class _ClienteDetalleScreenState extends State<ClienteDetalleScreen> {
                     TextButton(onPressed: () => Navigator.pop(context, false),
                         child: const Text('Cancelar')),
                     TextButton(onPressed: () => Navigator.pop(context, true),
-                        child: const Text('Eliminar',
+                        child: Text('Eliminar',
                             style: TextStyle(color: AppColors.danger,
                                 fontWeight: FontWeight.w700))),
                   ],
@@ -282,7 +282,7 @@ class _ClienteDetalleScreenState extends State<ClienteDetalleScreen> {
                     color: AppColors.colorClientes.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(Icons.person_rounded,
+                  child: Icon(Icons.person_rounded,
                       color: AppColors.colorClientes, size: 18),
                 ),
                 const SizedBox(width: 10),
@@ -327,7 +327,7 @@ class _ClienteDetalleScreenState extends State<ClienteDetalleScreen> {
                       color: AppColors.warning.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Icon(Icons.sticky_note_2_outlined,
+                    child: Icon(Icons.sticky_note_2_outlined,
                         color: AppColors.warning, size: 18),
                   ),
                   const SizedBox(width: 10),
@@ -414,7 +414,7 @@ class _InfoFila extends StatelessWidget {
       if (onCopiar != null)
         GestureDetector(
           onTap: onCopiar,
-          child: const Padding(
+          child: Padding(
             padding: EdgeInsets.only(left: 8),
             child: Icon(Icons.copy_rounded, size: 16, color: AppColors.textMuted),
           ),

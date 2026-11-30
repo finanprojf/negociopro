@@ -61,7 +61,7 @@ class _GastosScreenState extends State<GastosScreen> {
         _buildResumen(),
         Expanded(
           child: _loading
-              ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+              ? Center(child: CircularProgressIndicator(color: AppColors.primary))
               : _gastos.isEmpty ? _buildEmpty() : _buildLista(),
         ),
       ]),
@@ -113,7 +113,7 @@ class _GastosScreenState extends State<GastosScreen> {
                     child: const Text('Cancelar')),
                 TextButton(
                   onPressed: () => Navigator.pop(context, true),
-                  child: const Text('Eliminar',
+                  child: Text('Eliminar',
                       style: TextStyle(color: AppColors.danger,
                           fontWeight: FontWeight.w700)),
                 ),
@@ -131,9 +131,9 @@ class _GastosScreenState extends State<GastosScreen> {
 
   Widget _buildEmpty() => Center(
     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      const Icon(Icons.receipt_long_outlined, size: 64, color: AppColors.textMuted),
+      Icon(Icons.receipt_long_outlined, size: 64, color: AppColors.textMuted),
       const SizedBox(height: 16),
-      const Text('Sin gastos registrados', style: TextStyle(fontFamily: 'Poppins',
+      Text('Sin gastos registrados', style: TextStyle(fontFamily: 'Poppins',
           fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
     ]),
   );
@@ -154,13 +154,13 @@ class _GastosScreenState extends State<GastosScreen> {
             bottom: MediaQuery.of(ctx).viewInsets.bottom + MediaQuery.of(ctx).padding.bottom + 24,
             top: 24, left: 24, right: 24,
           ),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
           child: Column(mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Nuevo gasto', style: TextStyle(fontFamily: 'Poppins',
+            Text('Nuevo gasto', style: TextStyle(fontFamily: 'Poppins',
                 fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
             const SizedBox(height: 20),
             // Categorías
@@ -229,7 +229,7 @@ class _GastosScreenState extends State<GastosScreen> {
                   ));
                   await _cargar();
                   if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                       content: Text('Gasto registrado'),
                       backgroundColor: AppColors.success,
                     ));
@@ -256,7 +256,7 @@ class _Col extends StatelessWidget {
     Text(valor, style: TextStyle(fontFamily: 'Poppins', fontSize: 18,
         fontWeight: FontWeight.w700, color: color)),
     const SizedBox(height: 2),
-    Text(label, style: const TextStyle(fontFamily: 'Poppins',
+    Text(label, style: TextStyle(fontFamily: 'Poppins',
         fontSize: 12, color: AppColors.textMuted)),
   ]));
 }
@@ -280,13 +280,13 @@ class _GastoTile extends StatelessWidget {
             color: AppColors.colorGastos.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: const Icon(Icons.receipt_long_rounded,
+          child: Icon(Icons.receipt_long_rounded,
               color: AppColors.colorGastos, size: 22),
         ),
         const SizedBox(width: 14),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(gasto.descripcion, maxLines: 2, overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontFamily: 'Poppins',
+              style: TextStyle(fontFamily: 'Poppins',
               fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
           const SizedBox(height: 3),
           Row(children: [
@@ -294,22 +294,22 @@ class _GastoTile extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
               decoration: BoxDecoration(
                 color: AppColors.surfaceAlt, borderRadius: BorderRadius.circular(6)),
-              child: Text(gasto.categoriaLabel, style: const TextStyle(
+              child: Text(gasto.categoriaLabel, style: TextStyle(
                   fontFamily: 'Poppins', fontSize: 10, color: AppColors.textSecondary)),
             ),
             const SizedBox(width: 8),
             Text(AppFormatters.fechaCorta(gasto.fecha),
-                style: const TextStyle(fontFamily: 'Poppins',
+                style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 11, color: AppColors.textMuted)),
           ]),
         ])),
        Text(AppFormatters.moneda(gasto.monto),
-            style: const TextStyle(fontFamily: 'Poppins', fontSize: 14,
+            style: TextStyle(fontFamily: 'Poppins', fontSize: 14,
                 fontWeight: FontWeight.w700, color: AppColors.colorFiado)),
         const SizedBox(width: 8),
         GestureDetector(
           onTap: onEliminar,
-          child: const Icon(Icons.delete_outline_rounded,
+          child: Icon(Icons.delete_outline_rounded,
               color: AppColors.danger, size: 20),
         ),
       ]),

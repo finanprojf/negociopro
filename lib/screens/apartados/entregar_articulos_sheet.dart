@@ -98,7 +98,7 @@ class _EntregarArticulosSheetState extends State<EntregarArticulosSheet> {
   Widget build(BuildContext context) {
     return Container(
       height: MediaQuery.of(context).size.height * 0.6,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -120,23 +120,23 @@ class _EntregarArticulosSheetState extends State<EntregarArticulosSheet> {
                 color: AppColors.success.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Icon(Icons.inventory_2_rounded,
+              child: Icon(Icons.inventory_2_rounded,
                   color: AppColors.success, size: 20),
             ),
             const SizedBox(width: 12),
             Expanded(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('Entregar artículos',
+              Text('Entregar artículos',
                   style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 15, fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary)),
               Text(widget.apartado.descripcion,
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 12, color: AppColors.textMuted),
                   maxLines: 1, overflow: TextOverflow.ellipsis),
             ])),
             IconButton(
-              icon: const Icon(Icons.close, size: 20, color: AppColors.textMuted),
+              icon: Icon(Icons.close, size: 20, color: AppColors.textMuted),
               onPressed: () => Navigator.pop(context),
             ),
           ]),
@@ -194,11 +194,11 @@ class _EntregarArticulosSheetState extends State<EntregarArticulosSheet> {
                     const SizedBox(height: 2),
                     Text('${(l['cantidad'] as num).toStringAsFixed(0)} × '
                         '${AppFormatters.moneda((l['precio'] as num).toDouble())}',
-                        style: const TextStyle(fontFamily: 'Poppins',
+                        style: TextStyle(fontFamily: 'Poppins',
                             fontSize: 12, color: AppColors.textMuted)),
                     if (entregado && l['fecha_entrega'] != null)
                       Text('✓ Entregado ${AppFormatters.fecha(DateTime.tryParse(l["fecha_entrega"] as String? ?? ""))}',
-                          style: const TextStyle(fontFamily: 'Poppins',
+                          style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 11, color: AppColors.success,
                               fontWeight: FontWeight.w500)),
                   ])),

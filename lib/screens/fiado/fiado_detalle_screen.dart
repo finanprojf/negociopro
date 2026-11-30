@@ -36,17 +36,17 @@ class _FiadoDetalleScreenState extends State<FiadoDetalleScreen> {
             ),
             child: Column(children: [
               Text(f.clienteNombre ?? '',
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
               const SizedBox(height: 4),
               if (f.clienteTelefono != null)
-                Text(f.clienteTelefono!, style: const TextStyle(
+                Text(f.clienteTelefono!, style: TextStyle(
                     fontFamily: 'Poppins', fontSize: 13, color: AppColors.textSecondary)),
               const SizedBox(height: 20),
               Text(AppFormatters.moneda(f.saldoPendiente),
-                  style: const TextStyle(fontFamily: 'Poppins', fontSize: 32,
+                  style: TextStyle(fontFamily: 'Poppins', fontSize: 32,
                       fontWeight: FontWeight.w700, color: AppColors.colorFiado)),
-              const Text('Saldo pendiente', style: TextStyle(
+              Text('Saldo pendiente', style: TextStyle(
                   fontFamily: 'Poppins', fontSize: 12, color: AppColors.textMuted)),
               const SizedBox(height: 16),
               ClipRRect(
@@ -61,10 +61,10 @@ class _FiadoDetalleScreenState extends State<FiadoDetalleScreen> {
               const SizedBox(height: 8),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text('Pagado: ${AppFormatters.moneda(f.montoPagado)}',
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 12, color: AppColors.textMuted)),
                 Text('Original: ${AppFormatters.moneda(f.montoOriginal)}',
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 12, color: AppColors.textMuted)),
               ]),
               if (f.fechaLimite != null) ...[
@@ -109,10 +109,10 @@ class _FiadoDetalleScreenState extends State<FiadoDetalleScreen> {
                   soloSaldo: true,
                 ),
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: AppColors.colorFiado),
+                  side: BorderSide(color: AppColors.colorFiado),
                   padding: const EdgeInsets.symmetric(horizontal: 14),
                 ),
-                child: const Icon(Icons.share_rounded, color: AppColors.colorFiado),
+                child: Icon(Icons.share_rounded, color: AppColors.colorFiado),
               ),
               const SizedBox(width: 8),
               OutlinedButton(
@@ -124,15 +124,15 @@ class _FiadoDetalleScreenState extends State<FiadoDetalleScreen> {
                   soloSaldo: true,
                 ),
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: AppColors.colorFiado),
+                  side: BorderSide(color: AppColors.colorFiado),
                   padding: const EdgeInsets.symmetric(horizontal: 14),
                 ),
-                child: const Icon(Icons.print_rounded, color: AppColors.colorFiado),
+                child: Icon(Icons.print_rounded, color: AppColors.colorFiado),
               ),
               const SizedBox(width: 8),
               OutlinedButton(
                 onPressed: () => _compartirWhatsApp(context),
-                child: const Icon(Icons.chat_rounded, color: AppColors.success),
+                child: Icon(Icons.chat_rounded, color: AppColors.success),
               ),
             ]),
           const SizedBox(height: 16),
@@ -144,7 +144,7 @@ class _FiadoDetalleScreenState extends State<FiadoDetalleScreen> {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: AppColors.cardBorder)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('Detalles', style: TextStyle(fontFamily: 'Poppins',
+              Text('Detalles', style: TextStyle(fontFamily: 'Poppins',
                   fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
               const SizedBox(height: 12),
               _fila('Fecha inicio', AppFormatters.fecha(f.createdAt)),
@@ -162,9 +162,9 @@ class _FiadoDetalleScreenState extends State<FiadoDetalleScreen> {
   Widget _fila(String label, String valor) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
     child: Row(children: [
-      SizedBox(width: 120, child: Text(label, style: const TextStyle(
+      SizedBox(width: 120, child: Text(label, style: TextStyle(
           fontFamily: 'Poppins', fontSize: 12, color: AppColors.textMuted))),
-      Expanded(child: Text(valor, style: const TextStyle(
+      Expanded(child: Text(valor, style: TextStyle(
           fontFamily: 'Poppins', fontSize: 13, fontWeight: FontWeight.w500,
           color: AppColors.textPrimary))),
     ]),
@@ -182,17 +182,17 @@ class _FiadoDetalleScreenState extends State<FiadoDetalleScreen> {
           bottom: MediaQuery.of(ctx).viewInsets.bottom + MediaQuery.of(ctx).padding.bottom + 24,
           top: 24, left: 24, right: 24,
         ),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
         child: Column(mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Registrar abono', style: TextStyle(fontFamily: 'Poppins',
+          Text('Registrar abono', style: TextStyle(fontFamily: 'Poppins',
               fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
           const SizedBox(height: 6),
           Text('Pendiente: ${AppFormatters.moneda(widget.fiado.saldoPendiente)}',
-              style: const TextStyle(fontFamily: 'Poppins',
+              style: TextStyle(fontFamily: 'Poppins',
                   fontSize: 13, color: AppColors.textSecondary)),
           const SizedBox(height: 20),
           TextField(

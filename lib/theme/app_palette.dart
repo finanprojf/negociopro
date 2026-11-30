@@ -41,22 +41,22 @@ class AppPalette {
   }
 
   static const AppPalette _light = AppPalette._(
-    background: AppColors.background, surface: AppColors.surface,
-    surfaceAlt: AppColors.surfaceAlt, cardBorder: AppColors.cardBorder,
-    textPrimary: AppColors.textPrimary, textSecondary: AppColors.textSecondary,
-    textMuted: AppColors.textMuted, textOnPrimary: AppColors.textOnPrimary,
-    primary: AppColors.primary, primaryLight: AppColors.primaryLight,
-    primaryDark: AppColors.primaryDark, primarySurface: AppColors.primarySurface,
-    accent: AppColors.accent, accentLight: AppColors.accentLight,
-    accentSurface: AppColors.accentSurface,
-    success: AppColors.success, successSurface: AppColors.successSurface,
-    warning: AppColors.warning, warningSurface: AppColors.warningSurface,
-    danger: AppColors.danger, dangerSurface: AppColors.dangerSurface,
-    info: AppColors.info, infoSurface: AppColors.infoSurface,
-    colorInventario: AppColors.colorInventario, colorVentas: AppColors.colorVentas,
-    colorClientes: AppColors.colorClientes, colorFiado: AppColors.colorFiado,
-    colorApartados: AppColors.colorApartados, colorGastos: AppColors.colorGastos,
-    colorReportes: AppColors.colorReportes, colorFidelizacion: AppColors.colorFidelizacion,
+    background: AppColorsLight.background, surface: AppColorsLight.surface,
+    surfaceAlt: AppColorsLight.surfaceAlt, cardBorder: AppColorsLight.cardBorder,
+    textPrimary: AppColorsLight.textPrimary, textSecondary: AppColorsLight.textSecondary,
+    textMuted: AppColorsLight.textMuted, textOnPrimary: AppColorsLight.textOnPrimary,
+    primary: AppColorsLight.primary, primaryLight: AppColorsLight.primaryLight,
+    primaryDark: AppColorsLight.primaryDark, primarySurface: AppColorsLight.primarySurface,
+    accent: AppColorsLight.accent, accentLight: AppColorsLight.accentLight,
+    accentSurface: AppColorsLight.accentSurface,
+    success: AppColorsLight.success, successSurface: AppColorsLight.successSurface,
+    warning: AppColorsLight.warning, warningSurface: AppColorsLight.warningSurface,
+    danger: AppColorsLight.danger, dangerSurface: AppColorsLight.dangerSurface,
+    info: AppColorsLight.info, infoSurface: AppColorsLight.infoSurface,
+    colorInventario: AppColorsLight.colorInventario, colorVentas: AppColorsLight.colorVentas,
+    colorClientes: AppColorsLight.colorClientes, colorFiado: AppColorsLight.colorFiado,
+    colorApartados: AppColorsLight.colorApartados, colorGastos: AppColorsLight.colorGastos,
+    colorReportes: AppColorsLight.colorReportes, colorFidelizacion: AppColorsLight.colorFidelizacion,
   );
 
   static const AppPalette _dark = AppPalette._(

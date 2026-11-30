@@ -74,11 +74,11 @@ class _PinRapidoDialogState extends State<_PinRapidoDialog>
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.lock_outline_rounded,
+          Icon(Icons.lock_outline_rounded,
               color: AppColors.primary, size: 36),
           const SizedBox(height: 12),
           Text(widget.titulo,
-              style: const TextStyle(fontFamily: 'Poppins', fontSize: 16,
+              style: TextStyle(fontFamily: 'Poppins', fontSize: 16,
                   fontWeight: FontWeight.w700, color: AppColors.textPrimary),
               textAlign: TextAlign.center),
           const SizedBox(height: 4),
@@ -124,9 +124,9 @@ class _PinRapidoDialogState extends State<_PinRapidoDialog>
                   ),
                   child: Center(
                     child: d == '⌫'
-                        ? const Icon(Icons.backspace_outlined,
+                        ? Icon(Icons.backspace_outlined,
                         color: AppColors.textSecondary, size: 18)
-                        : Text(d, style: const TextStyle(fontFamily: 'Poppins',
+                        : Text(d, style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 20, fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary)),
                   ),
@@ -136,7 +136,7 @@ class _PinRapidoDialogState extends State<_PinRapidoDialog>
           const SizedBox(height: 16),
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar',
+            child: Text('Cancelar',
                 style: TextStyle(fontFamily: 'Poppins', color: AppColors.textMuted)),
           ),
         ]),

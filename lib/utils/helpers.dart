@@ -37,7 +37,7 @@ class AppHelpers {
   static Future<bool> confirmar(BuildContext context,
       {required String titulo, required String mensaje,
        String botonConfirmar = 'Confirmar',
-       Color colorConfirmar = AppColors.danger}) async {
+       Color? colorConfirmar}) async {
     final result = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
@@ -51,7 +51,7 @@ class AppHelpers {
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             child: Text(botonConfirmar, style: TextStyle(
-                color: colorConfirmar, fontWeight: FontWeight.w700)),
+                color: colorConfirmar ?? AppColors.danger, fontWeight: FontWeight.w700)),
           ),
         ],
       ),

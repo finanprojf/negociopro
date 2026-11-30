@@ -295,10 +295,12 @@ static Future<void> sincronizarPendientes() async {
       final cantidad = (item['cantidad'] as num).toDouble();
       final sub = p.precioEfectivo * cantidad;
 
+      // Artículo de una sola vez (no guardado en inventario): sin producto
+      final esTemporal = p.id.startsWith('tmp_');
       await LocalDatabase.insertar('detalle_ventas', {
         'id': _uuid.v4(),
         'venta_id': ventaId,
-        'producto_id': p.id,
+        'producto_id': esTemporal ? null : p.id,
         'nombre_producto': p.nombre,
         'cantidad': cantidad,
         'precio_unitario': p.precioEfectivo,
@@ -308,6 +310,7 @@ static Future<void> sincronizarPendientes() async {
         'created_at': ahora,
       });
 
+      if (esTemporal) continue; // no hay stock que descontar
       final nuevoStock =
           (p.stockActual - cantidad).clamp(0.0, double.infinity);
       await LocalDatabase.actualizar('productos',
@@ -485,6 +488,7 @@ static Future<void> sincronizarPendientes() async {
     for (final item in items) {
       final p = item['producto'] as ProductoModel;
       final cantidad = (item['cantidad'] as num).toDouble();
+      if (p.id.startsWith('tmp_')) continue;
       try {
         final res = await SupabaseService.client
             .from('productos')

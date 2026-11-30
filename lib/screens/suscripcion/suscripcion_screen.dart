@@ -276,7 +276,7 @@ class _SuscripcionScreenState extends State<SuscripcionScreen> {
               if (_cargando)
                 Container(
                   color: Colors.black.withOpacity(0.35),
-                  child: const Center(child: CircularProgressIndicator(
+                  child: Center(child: CircularProgressIndicator(
                       color: AppColors.primary)),
                 ),
             ])
@@ -326,7 +326,7 @@ class _SuscripcionScreenState extends State<SuscripcionScreen> {
 
             // ── Período de suscripción ───────────────────────────
             Row(children: [
-              const Icon(Icons.calendar_month_rounded,
+              Icon(Icons.calendar_month_rounded,
                   size: 14, color: AppColors.textSecondary),
               const SizedBox(width: 5),
               Text('Período de suscripción',
@@ -416,7 +416,7 @@ class _SuscripcionScreenState extends State<SuscripcionScreen> {
       if (_cargando)
         Container(
           color: Colors.black.withOpacity(0.35),
-          child: const Center(child: CircularProgressIndicator(
+          child: Center(child: CircularProgressIndicator(
               color: AppColors.primary)),
         ),
     ]);
@@ -885,7 +885,7 @@ class _PlanActivoBanner extends StatelessWidget {
         const SizedBox(height: 12),
         if (onCancelar == null)
           Row(children: [
-            const Icon(Icons.verified_user_outlined, size: 15, color: AppColors.textMuted),
+            Icon(Icons.verified_user_outlined, size: 15, color: AppColors.textMuted),
             const SizedBox(width: 6),
             Expanded(child: Text('Plan activado por FinanPro Solutions',
                 style: GoogleFonts.poppins(fontSize: 12, color: AppColors.textMuted))),
@@ -900,7 +900,7 @@ class _PlanActivoBanner extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 10),
             ),
             onPressed: onCancelar,
-            icon: const Icon(Icons.cancel_outlined, color: AppColors.danger, size: 16),
+            icon: Icon(Icons.cancel_outlined, color: AppColors.danger, size: 16),
             label: Text('Cancelar suscripción',
                 style: GoogleFonts.poppins(
                     color: AppColors.danger, fontSize: 13, fontWeight: FontWeight.w600)),
@@ -1237,7 +1237,7 @@ class _GarantiaCard extends StatelessWidget {
       border: Border.all(color: AppColors.success.withOpacity(0.25)),
     ),
     child: Row(children: [
-      const Icon(Icons.verified_rounded, color: AppColors.success, size: 30),
+      Icon(Icons.verified_rounded, color: AppColors.success, size: 30),
       const SizedBox(width: 12),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('Sin contratos ni sorpresas', style: GoogleFonts.poppins(

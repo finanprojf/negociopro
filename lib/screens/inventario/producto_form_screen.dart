@@ -144,7 +144,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                 color: AppColors.accent.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Icon(Icons.receipt_long_rounded,
+              child: Icon(Icons.receipt_long_rounded,
                   color: AppColors.accent, size: 22),
             ),
             const SizedBox(width: 10),
@@ -153,7 +153,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                     fontSize: 16, fontWeight: FontWeight.w700))),
           ]),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Text('Se agregó un producto elaborado. ¿Deseas registrar el costo de producción como gasto?',
+            Text('Se agregó un producto elaborado. ¿Deseas registrar el costo de producción como gasto?',
                 style: TextStyle(fontFamily: 'Poppins', fontSize: 13,
                     color: AppColors.textSecondary)),
             const SizedBox(height: 16),
@@ -170,11 +170,11 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                         fontSize: 13, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 4),
                 Text('$u ${_unidad}s producidas',
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 12, color: AppColors.textSecondary)),
                 const SizedBox(height: 8),
                 Text(AppFormatters.moneda(monto),
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 18, fontWeight: FontWeight.w700,
                         color: AppColors.accent)),
               ]),
@@ -183,7 +183,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('No registrar',
+              child: Text('No registrar',
                   style: TextStyle(color: AppColors.textMuted))),
             ElevatedButton(
               onPressed: () => Navigator.pop(context, true),
@@ -228,7 +228,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                 color: AppColors.colorInventario.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Icon(Icons.shopping_bag_rounded,
+              child: Icon(Icons.shopping_bag_rounded,
                   color: AppColors.colorInventario, size: 22),
             ),
             const SizedBox(width: 10),
@@ -237,7 +237,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                     fontSize: 16, fontWeight: FontWeight.w700))),
           ]),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Text('Se agregó inventario nuevo. ¿Deseas registrar el costo como gasto de mercancía?',
+            Text('Se agregó inventario nuevo. ¿Deseas registrar el costo como gasto de mercancía?',
                 style: TextStyle(fontFamily: 'Poppins', fontSize: 13,
                     color: AppColors.textSecondary)),
             const SizedBox(height: 16),
@@ -254,11 +254,11 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                         fontSize: 13, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 4),
                 Text('${stock.toStringAsFixed(0)} ${_unidad}s × ${AppFormatters.moneda(_precioCompra)}',
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 12, color: AppColors.textSecondary)),
                 const SizedBox(height: 8),
                 Text(AppFormatters.moneda(monto),
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 18, fontWeight: FontWeight.w700,
                         color: AppColors.colorInventario)),
               ]),
@@ -267,7 +267,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('No registrar',
+              child: Text('No registrar',
                   style: TextStyle(color: AppColors.textMuted))),
             ElevatedButton(
               onPressed: () => Navigator.pop(context, true),
@@ -366,7 +366,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
       actions: [
         if (_esEdicion)
           IconButton(
-            icon: const Icon(Icons.delete_outline_rounded, color: AppColors.danger),
+            icon: Icon(Icons.delete_outline_rounded, color: AppColors.danger),
             onPressed: _confirmarEliminar,
           ),
       ],
@@ -439,7 +439,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: AppColors.cardBorder),
           ),
-          child: const Text('Opcional',
+          child: Text('Opcional',
               style: TextStyle(fontFamily: 'Poppins',
                   fontSize: 10, fontWeight: FontWeight.w500,
                   color: AppColors.textMuted)),
@@ -460,16 +460,16 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
           border: Border.all(color: AppColors.cardBorder),
         ),
         child: Row(children: [
-          const Icon(Icons.inventory_outlined, color: AppColors.primary, size: 20),
+          Icon(Icons.inventory_outlined, color: AppColors.primary, size: 20),
           const SizedBox(width: 10),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Llevar control de cantidad',
+            Text('Llevar control de cantidad',
                 style: TextStyle(fontFamily: 'Poppins', fontSize: 13,
                     fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
             Text(_controlarStock
                     ? 'Se descuenta al vender y te avisa cuando queda poco'
                     : 'Se vende sin contar cuántos quedan',
-                style: const TextStyle(fontFamily: 'Poppins', fontSize: 11,
+                style: TextStyle(fontFamily: 'Poppins', fontSize: 11,
                     color: AppColors.textMuted)),
           ])),
           Switch(
@@ -499,10 +499,10 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            const Icon(Icons.inventory_2_outlined,
+            Icon(Icons.inventory_2_outlined,
                 color: AppColors.primary, size: 20),
             const SizedBox(width: 8),
-            const Text('¿Cuántos tienes disponibles?',
+            Text('¿Cuántos tienes disponibles?',
                 style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 13, fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary)),
@@ -512,7 +512,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
             controller: _stockActualCtrl,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'  ))],
-            style: const TextStyle(fontFamily: 'Poppins', fontSize: 15,
+            style: TextStyle(fontFamily: 'Poppins', fontSize: 15,
                 fontWeight: FontWeight.w700, color: AppColors.textPrimary),
             textAlign: TextAlign.center,
             decoration: InputDecoration(
@@ -525,7 +525,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none,
               ),
-              suffix: const Text('unidades',
+              suffix: Text('unidades',
                   style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 12, color: AppColors.textMuted)),
             ),
@@ -544,16 +544,16 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            const Icon(Icons.notifications_active_outlined,
+            Icon(Icons.notifications_active_outlined,
                 color: AppColors.warning, size: 20),
             const SizedBox(width: 8),
-            const Expanded(child: Text('Avisarme cuando queden menos de:',
+            Expanded(child: Text('Avisarme cuando queden menos de:',
                 style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 13, fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary))),
           ]),
           const SizedBox(height: 6),
-          const Text('El sistema te alertará para que compres más a tiempo.',
+          Text('El sistema te alertará para que compres más a tiempo.',
               style: TextStyle(fontFamily: 'Poppins',
                   fontSize: 11, color: AppColors.textMuted)),
           const SizedBox(height: 10),
@@ -561,7 +561,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
             controller: _stockMinimoCtrl,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
-            style: const TextStyle(fontFamily: 'Poppins', fontSize: 15,
+            style: TextStyle(fontFamily: 'Poppins', fontSize: 15,
                 fontWeight: FontWeight.w700, color: AppColors.textPrimary),
             textAlign: TextAlign.center,
             decoration: InputDecoration(
@@ -574,7 +574,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none,
               ),
-              suffix: const Text('unidades',
+              suffix: Text('unidades',
                   style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 12, color: AppColors.textMuted)),
             ),
@@ -619,7 +619,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                   Row(children: [
                     Text(
                       _masOpciones ? 'Ocultar opciones' : '+ Más opciones',
-                      style: const TextStyle(fontFamily: 'Poppins',
+                      style: TextStyle(fontFamily: 'Poppins',
                           fontSize: 14, fontWeight: FontWeight.w600,
                           color: AppColors.primary),
                     ),
@@ -630,14 +630,14 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                         color: AppColors.textMuted.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Text('No requerido',
+                      child: Text('No requerido',
                           style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 10, fontWeight: FontWeight.w500,
                               color: AppColors.textMuted)),
                     ),
                   ]),
                   if (!_masOpciones)
-                    const Text(
+                    Text(
                       'código, categoría, tipo de producto…',
                       style: TextStyle(fontFamily: 'Poppins',
                           fontSize: 11, color: AppColors.textMuted),
@@ -664,7 +664,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
               backgroundColor: AppColors.primary.withValues(alpha: 0.1),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
-            icon: const Icon(Icons.qr_code_scanner_rounded, color: AppColors.primary),
+            icon: Icon(Icons.qr_code_scanner_rounded, color: AppColors.primary),
             onPressed: () async {
               final codigo = await Navigator.push<String>(context,
                   MaterialPageRoute(builder: (_) => const ScannerScreen(titulo: 'Código de barras')));
@@ -720,7 +720,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
           _esElaborado
               ? 'Jugo, comida, preparado — calculas tú el costo'
               : 'Activa si produces o preparas este producto',
-          style: const TextStyle(fontFamily: 'Poppins',
+          style: TextStyle(fontFamily: 'Poppins',
               fontSize: 11, color: AppColors.textMuted),
         ),
       ])),
@@ -748,7 +748,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
       const SizedBox(height: 6),
       Text(
         'Ingresa cuánto gastaste en total y cuántas unidades produjiste.',
-        style: const TextStyle(fontFamily: 'Poppins',
+        style: TextStyle(fontFamily: 'Poppins',
             fontSize: 12, color: AppColors.textMuted),
       ),
       const SizedBox(height: 12),
@@ -771,12 +771,12 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
             border: Border.all(color: AppColors.info.withValues(alpha: 0.3)),
           ),
           child: Row(children: [
-            const Icon(Icons.calculate_rounded,
+            Icon(Icons.calculate_rounded,
                 color: AppColors.info, size: 18),
             const SizedBox(width: 8),
             Text(
               'Costo por unidad: ${AppFormatters.moneda(_costoUnitario)}',
-              style: const TextStyle(fontFamily: 'Poppins',
+              style: TextStyle(fontFamily: 'Poppins',
                   fontSize: 13, fontWeight: FontWeight.w700,
                   color: AppColors.info),
             ),
@@ -788,7 +788,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
         _buildSeccion('Precio sugerido de venta'),
         const SizedBox(height: 8),
         Text('Toca uno para aplicarlo o escribe el tuyo abajo.',
-            style: const TextStyle(fontFamily: 'Poppins',
+            style: TextStyle(fontFamily: 'Poppins',
                 fontSize: 11, color: AppColors.textMuted)),
         const SizedBox(height: 10),
         Row(children: [
@@ -844,7 +844,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                     fontSize: 13, fontWeight: FontWeight.bold, color: color),
                 textAlign: TextAlign.center),
             Text(label,
-                style: const TextStyle(fontFamily: 'Poppins',
+                style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 9, color: AppColors.textMuted),
                 textAlign: TextAlign.center),
           ]),
@@ -933,7 +933,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
       Icon(Icons.add_photo_alternate_outlined,
           color: AppColors.colorInventario, size: 32),
       const SizedBox(height: 6),
-      const Text('Agregar foto',
+      Text('Agregar foto',
           style: TextStyle(fontFamily: 'Poppins', fontSize: 11,
               color: AppColors.colorInventario, fontWeight: FontWeight.w500)),
     ],
@@ -946,27 +946,27 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
       backgroundColor: Colors.transparent,
       builder: (_) => Container(
         padding: const EdgeInsets.all(24),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(
-            leading: const Icon(Icons.camera_alt_rounded, color: AppColors.primary),
+            leading: Icon(Icons.camera_alt_rounded, color: AppColors.primary),
             title: const Text('Tomar foto',
                 style: TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w600)),
             onTap: () => Navigator.pop(context, ImageSource.camera),
           ),
           ListTile(
-            leading: const Icon(Icons.photo_library_rounded, color: AppColors.primary),
+            leading: Icon(Icons.photo_library_rounded, color: AppColors.primary),
             title: const Text('Elegir de galería',
                 style: TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w600)),
             onTap: () => Navigator.pop(context, ImageSource.gallery),
           ),
           if (_rutaImagenGuardada != null || _imagenSeleccionada != null)
             ListTile(
-              leading: const Icon(Icons.delete_outline_rounded, color: AppColors.danger),
-              title: const Text('Quitar foto',
+              leading: Icon(Icons.delete_outline_rounded, color: AppColors.danger),
+              title: Text('Quitar foto',
                   style: TextStyle(fontFamily: 'Poppins',
                       fontWeight: FontWeight.w600, color: AppColors.danger)),
               onTap: () {
@@ -991,7 +991,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
 
   // ── Helpers UI ───────────────────────────────────────────────
   Widget _buildSeccion(String t) => Text(t.toUpperCase(),
-    style: const TextStyle(fontFamily: 'Poppins', fontSize: 11,
+    style: TextStyle(fontFamily: 'Poppins', fontSize: 11,
         fontWeight: FontWeight.w700, color: AppColors.textMuted, letterSpacing: 1));
 
   Widget _buildCampoTexto(TextEditingController ctrl, String label,
@@ -1019,7 +1019,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
         decoration: InputDecoration(
           labelText: label,
           prefixText: prefijo.isNotEmpty ? '$prefijo ' : null,
-          prefixStyle: const TextStyle(fontFamily: 'Poppins',
+          prefixStyle: TextStyle(fontFamily: 'Poppins',
               color: AppColors.textSecondary, fontSize: 14),
         ),
         validator: requerido
@@ -1054,7 +1054,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
         ),
         child: Row(
           children: [
-            const Icon(Icons.category_outlined, color: AppColors.primary, size: 20),
+            Icon(Icons.category_outlined, color: AppColors.primary, size: 20),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -1069,10 +1069,10 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
             if (_categoriaId != null)
               GestureDetector(
                 onTap: () => setState(() => _categoriaId = null),
-                child: const Icon(Icons.close, size: 16, color: AppColors.textSecondary),
+                child: Icon(Icons.close, size: 16, color: AppColors.textSecondary),
               )
             else
-              const Icon(Icons.keyboard_arrow_down, color: AppColors.textSecondary, size: 20),
+              Icon(Icons.keyboard_arrow_down, color: AppColors.textSecondary, size: 20),
           ],
         ),
       ),
@@ -1093,9 +1093,9 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheetState) {
           return Container(
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
             ),
             padding: const EdgeInsets.only(top: 8, bottom: 24),
             child: Column(
@@ -1117,7 +1117,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                           style: TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w600, fontSize: 16)),
                       const Spacer(),
                       IconButton(
-                        icon: const Icon(Icons.add_circle_outline, color: AppColors.primary),
+                        icon: Icon(Icons.add_circle_outline, color: AppColors.primary),
                         tooltip: 'Nueva categoría',
                         onPressed: () async {
                           Navigator.pop(ctx);
@@ -1130,8 +1130,8 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.block, size: 18, color: AppColors.textSecondary),
-                  title: const Text('Sin categoría',
+                  leading: Icon(Icons.block, size: 18, color: AppColors.textSecondary),
+                  title: Text('Sin categoría',
                       style: TextStyle(fontFamily: 'Poppins', fontSize: 14, color: AppColors.textSecondary)),
                   onTap: () {
                     setState(() => _categoriaId = null);
@@ -1139,7 +1139,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                   },
                 ),
                 if (_categorias.isNotEmpty) ...[
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(left: 16, top: 8, bottom: 4),
                     child: Align(
                       alignment: Alignment.centerLeft,
@@ -1152,12 +1152,12 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                     leading: CircleAvatar(
                       radius: 10,
                       backgroundColor: AppColors.primary.withOpacity(0.15),
-                      child: const Icon(Icons.label, size: 12, color: AppColors.primary),
+                      child: Icon(Icons.label, size: 12, color: AppColors.primary),
                     ),
                     title: Text(c.nombre,
                         style: const TextStyle(fontFamily: 'Poppins', fontSize: 14)),
                     trailing: _categoriaId == c.id
-                        ? const Icon(Icons.check, color: AppColors.primary, size: 18)
+                        ? Icon(Icons.check, color: AppColors.primary, size: 18)
                         : null,
                     onTap: () {
                       setState(() => _categoriaId = c.id);
@@ -1166,7 +1166,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                   )),
                 ],
                 if (presets.isNotEmpty) ...[
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(left: 16, top: 8, bottom: 4),
                     child: Align(
                       alignment: Alignment.centerLeft,
@@ -1176,9 +1176,9 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
                     ),
                   ),
                   ...presets.map((nombre) => ListTile(
-                    leading: const Icon(Icons.add, size: 16, color: AppColors.textSecondary),
+                    leading: Icon(Icons.add, size: 16, color: AppColors.textSecondary),
                     title: Text(nombre,
-                        style: const TextStyle(fontFamily: 'Poppins', fontSize: 14,
+                        style: TextStyle(fontFamily: 'Poppins', fontSize: 14,
                             color: AppColors.textSecondary)),
                     onTap: () async {
                       Navigator.pop(ctx);
@@ -1223,7 +1223,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancelar', style: TextStyle(fontFamily: 'Poppins', color: AppColors.textSecondary)),
+            child: Text('Cancelar', style: TextStyle(fontFamily: 'Poppins', color: AppColors.textSecondary)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -1249,8 +1249,8 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
 
   Widget _buildSelectorUnidad() => DropdownButtonFormField<String>(
     value: _unidad,
-    style: const TextStyle(fontFamily: 'Poppins', fontSize: 14, color: AppColors.textPrimary),
-    decoration: const InputDecoration(
+    style: TextStyle(fontFamily: 'Poppins', fontSize: 14, color: AppColors.textPrimary),
+    decoration: InputDecoration(
       labelText: 'Unidad de medida',
       prefixIcon: Icon(Icons.scale_outlined, color: AppColors.textMuted, size: 20),
     ),
@@ -1303,10 +1303,10 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
               ),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Este producto tiene ${AppFormatters.moneda(totalGastos)} en gastos de compra.',
-                    style: const TextStyle(fontFamily: 'Poppins', fontSize: 12.5,
+                    style: TextStyle(fontFamily: 'Poppins', fontSize: 12.5,
                         fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
                 const SizedBox(height: 4),
-                const Text('Si de verdad lo compraste, déjalo: ese dinero sí salió de tu caja. '
+                Text('Si de verdad lo compraste, déjalo: ese dinero sí salió de tu caja. '
                     'Bórralo solo si lo anotaste por error.',
                     style: TextStyle(fontFamily: 'Poppins', fontSize: 11.5,
                         color: AppColors.textSecondary)),
@@ -1333,7 +1333,7 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
               child: const Text('Cancelar')),
           TextButton(
             onPressed: () => Navigator.pop(dCtx, true),
-            child: const Text('Eliminar',
+            child: Text('Eliminar',
                 style: TextStyle(color: AppColors.danger, fontWeight: FontWeight.w700)),
           ),
         ],

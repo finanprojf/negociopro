@@ -272,7 +272,7 @@ class _VitrinaConfigScreenState extends State<VitrinaConfigScreen> with SingleTi
       setState(() => _slug = slug);
 
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('¡Vitrina guardada!'),
           backgroundColor: AppColors.success,
         ));
@@ -292,7 +292,7 @@ class _VitrinaConfigScreenState extends State<VitrinaConfigScreen> with SingleTi
   Future<void> _sincronizarFotos() async {
     if (!await SupabaseService.isOnlineAsync) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Necesitas internet para sincronizar fotos'),
           backgroundColor: AppColors.warning,
         ));
@@ -320,7 +320,7 @@ class _VitrinaConfigScreenState extends State<VitrinaConfigScreen> with SingleTi
       setState(() => _fotosTotal = locales.length);
       if (locales.isEmpty) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text('Todas las fotos ya están sincronizadas ✅'),
             backgroundColor: AppColors.success,
           ));
@@ -370,7 +370,7 @@ class _VitrinaConfigScreenState extends State<VitrinaConfigScreen> with SingleTi
 
   void _copiarLink() {
     Clipboard.setData(ClipboardData(text: _linkCompleto));
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text('¡Link copiado!'),
       backgroundColor: AppColors.success,
       duration: Duration(seconds: 2),
@@ -419,7 +419,7 @@ class _VitrinaConfigScreenState extends State<VitrinaConfigScreen> with SingleTi
         children: [
           // ── Tab 1: Vitrina ─────────────────────────────────────
           _loading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+          ? Center(child: CircularProgressIndicator(color: AppColors.primary))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -488,7 +488,7 @@ class _VitrinaConfigScreenState extends State<VitrinaConfigScreen> with SingleTi
                         label: const Text('Copiar'),
                         style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.primary,
-                            side: const BorderSide(color: AppColors.primary),
+                            side: BorderSide(color: AppColors.primary),
                             padding: const EdgeInsets.symmetric(vertical: 8)),
                       )),
                       const SizedBox(width: 8),
@@ -506,7 +506,7 @@ class _VitrinaConfigScreenState extends State<VitrinaConfigScreen> with SingleTi
                             url: _linkCompleto, empresaNombre: _empresaNombre))),
                         style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.primary,
-                            side: const BorderSide(color: AppColors.primary),
+                            side: BorderSide(color: AppColors.primary),
                             padding: const EdgeInsets.all(9)),
                         child: const Icon(Icons.qr_code_rounded, size: 20),
                       ),
@@ -528,7 +528,7 @@ class _VitrinaConfigScreenState extends State<VitrinaConfigScreen> with SingleTi
                       prefixText: 'vitrina-web-beta.vercel.app/t/',
                       prefixStyle: GoogleFonts.poppins(
                           fontSize: 12, color: AppColors.textMuted),
-                      hintText: 'mi-colmado',
+                      hintText: 'mi-tienda',
                       helperText: 'Solo letras, números y guiones',
                     ),
                   ),
@@ -707,10 +707,10 @@ class _VitrinaConfigScreenState extends State<VitrinaConfigScreen> with SingleTi
                   child: OutlinedButton.icon(
                     onPressed: _sincronizando ? null : _sincronizarFotos,
                     icon: _sincronizando
-                        ? const SizedBox(width: 18, height: 18,
+                        ? SizedBox(width: 18, height: 18,
                             child: CircularProgressIndicator(strokeWidth: 2,
                                 color: AppColors.primary))
-                        : const Icon(Icons.cloud_upload_rounded,
+                        : Icon(Icons.cloud_upload_rounded,
                             color: AppColors.primary),
                     label: _sincronizando
                         ? Text(
@@ -725,7 +725,7 @@ class _VitrinaConfigScreenState extends State<VitrinaConfigScreen> with SingleTi
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.primary)),
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: AppColors.primary),
+                      side: BorderSide(color: AppColors.primary),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12)),
                     ),

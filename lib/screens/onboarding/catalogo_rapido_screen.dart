@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_palette.dart';
 import '../../models/producto_model.dart';
@@ -28,46 +29,124 @@ class _ItemCatalogo {
 }
 
 class _CatalogoRapidoScreenState extends State<CatalogoRapidoScreen> {
-  // Productos típicos de colmado dominicano, por categoría
-  final Map<String, List<_ItemCatalogo>> _catalogo = {
-    '🍺 Bebidas': [
-      _ItemCatalogo('Cerveza Presidente'), _ItemCatalogo('Cerveza Presidente Light'),
-      _ItemCatalogo('Refresco Coca-Cola'), _ItemCatalogo('Refresco Pepsi'),
-      _ItemCatalogo('Refresco Country Club'), _ItemCatalogo('Malta Morena'),
-      _ItemCatalogo('Agua Planeta Azul'), _ItemCatalogo('Jugo Rica'),
-      _ItemCatalogo('Ron Brugal', 'botella'), _ItemCatalogo('Ron Barceló', 'botella'),
-    ],
-    '🍚 Despensa': [
-      _ItemCatalogo('Arroz', 'libra'), _ItemCatalogo('Habichuelas', 'libra'),
-      _ItemCatalogo('Azúcar', 'libra'), _ItemCatalogo('Sal', 'paquete'),
-      _ItemCatalogo('Aceite', 'botella'), _ItemCatalogo('Espaguetis', 'paquete'),
-      _ItemCatalogo('Sopita (cubito)'), _ItemCatalogo('Sazón', 'paquete'),
-      _ItemCatalogo('Salsa de tomate'), _ItemCatalogo('Café', 'paquete'),
-      _ItemCatalogo('Avena', 'paquete'), _ItemCatalogo('Harina', 'libra'),
-      _ItemCatalogo('Sardinas'), _ItemCatalogo('Arenque'),
-    ],
-    '🥚 Frescos': [
-      _ItemCatalogo('Huevos'), _ItemCatalogo('Salami', 'libra'),
-      _ItemCatalogo('Queso de freír', 'libra'), _ItemCatalogo('Pan de agua'),
-      _ItemCatalogo('Leche', 'litro'), _ItemCatalogo('Plátanos'),
-      _ItemCatalogo('Cebolla', 'libra'), _ItemCatalogo('Ajo'),
-    ],
-    '🧼 Limpieza': [
-      _ItemCatalogo('Jabón de cuaba'), _ItemCatalogo('Detergente', 'paquete'),
-      _ItemCatalogo('Cloro', 'galón'), _ItemCatalogo('Papel de baño'),
-      _ItemCatalogo('Jabón de baño'), _ItemCatalogo('Pasta de dientes'),
-    ],
-    '🍬 Picaderas': [
-      _ItemCatalogo('Galletas'), _ItemCatalogo('Papitas'),
-      _ItemCatalogo('Chicles'), _ItemCatalogo('Caramelos'),
-      _ItemCatalogo('Platanitos'),
-    ],
-    '🔌 Otros': [
-      _ItemCatalogo('Tarjeta de recarga'), _ItemCatalogo('Fósforos'),
-      _ItemCatalogo('Velas'), _ItemCatalogo('Funda plástica'),
-      _ItemCatalogo('Hielo', 'funda'),
-    ],
+  // ── Tipos de negocio y su lista de productos comunes ─────────────
+  static const _tipos = <String, String>{
+    'colmado': '🏪 Colmado',
+    'tienda': '🛍️ Tienda / Variedades',
+    'perfumeria': '💐 Perfumería',
+    'cafeteria': '☕ Cafetería',
+    'ropa': '👕 Ropa y calzado',
+    'belleza': '💅 Belleza',
+    'ferreteria': '🔧 Ferretería',
+    'electro': '📱 Celulares y electrónica',
   };
+
+  /// Lista por tipo: categoría → [nombre, unidad]
+  static const Map<String, Map<String, List<List<String>>>> _listas = {
+    'colmado': {
+      '🍺 Bebidas': [['Cerveza Presidente','unidad'],['Cerveza Presidente Light','unidad'],['Refresco Coca-Cola','unidad'],['Refresco Pepsi','unidad'],['Refresco Country Club','unidad'],['Malta Morena','unidad'],['Agua Planeta Azul','unidad'],['Jugo Rica','unidad'],['Ron Brugal','botella'],['Ron Barceló','botella']],
+      '🍚 Despensa': [['Arroz','libra'],['Habichuelas','libra'],['Azúcar','libra'],['Sal','paquete'],['Aceite','botella'],['Espaguetis','paquete'],['Sopita (cubito)','unidad'],['Sazón','paquete'],['Salsa de tomate','unidad'],['Café','paquete'],['Avena','paquete'],['Harina','libra'],['Sardinas','unidad'],['Arenque','unidad']],
+      '🥚 Frescos': [['Huevos','unidad'],['Salami','libra'],['Queso de freír','libra'],['Pan de agua','unidad'],['Leche','litro'],['Plátanos','unidad'],['Cebolla','libra'],['Ajo','unidad']],
+      '🧼 Limpieza': [['Jabón de cuaba','unidad'],['Detergente','paquete'],['Cloro','galón'],['Papel de baño','unidad'],['Jabón de baño','unidad'],['Pasta de dientes','unidad']],
+      '🍬 Picaderas': [['Galletas','unidad'],['Papitas','unidad'],['Chicles','unidad'],['Caramelos','unidad'],['Platanitos','unidad']],
+      '🔌 Otros': [['Tarjeta de recarga','unidad'],['Fósforos','unidad'],['Velas','unidad'],['Funda plástica','unidad'],['Hielo','funda']],
+    },
+    'tienda': {
+      '🏠 Hogar': [['Vasos','unidad'],['Platos','unidad'],['Toallas','unidad'],['Sábanas','unidad'],['Cortinas','unidad'],['Organizadores','unidad']],
+      '🎒 Escolar y oficina': [['Cuadernos','unidad'],['Lapiceros','unidad'],['Mochilas','unidad'],['Lápices de colores','paquete'],['Folders','unidad']],
+      '🧸 Juguetes y regalos': [['Peluches','unidad'],['Muñecas','unidad'],['Carritos','unidad'],['Bolsas de regalo','unidad'],['Globos','paquete']],
+      '🔌 Accesorios': [['Cargadores','unidad'],['Audífonos','unidad'],['Baterías','paquete'],['Bombillos','unidad'],['Extensiones','unidad']],
+      '🧼 Cuidado personal': [['Desodorante','unidad'],['Shampoo','unidad'],['Crema corporal','unidad'],['Cepillo de dientes','unidad']],
+    },
+    'perfumeria': {
+      '🌸 Perfumes dama': [['Perfume dama 100ml','unidad'],['Perfume dama 50ml','unidad'],['Body splash','unidad'],['Colonia dama','unidad']],
+      '🌿 Perfumes caballero': [['Perfume caballero 100ml','unidad'],['Perfume caballero 50ml','unidad'],['Colonia caballero','unidad'],['After shave','unidad']],
+      '🧴 Cuidado de la piel': [['Crema hidratante','unidad'],['Loción corporal','unidad'],['Protector solar','unidad'],['Exfoliante','unidad']],
+      '🎁 Sets y regalos': [['Set de regalo','unidad'],['Estuche','unidad'],['Decants / muestras','unidad']],
+    },
+    'cafeteria': {
+      '☕ Bebidas calientes': [['Café negro','unidad'],['Café con leche','unidad'],['Capuchino','unidad'],['Chocolate caliente','unidad'],['Té','unidad']],
+      '🥤 Bebidas frías': [['Jugo natural','unidad'],['Batida','unidad'],['Frappé','unidad'],['Refresco','unidad'],['Agua','unidad']],
+      '🥪 Comida': [['Sándwich','unidad'],['Empanada','unidad'],['Pastelito','unidad'],['Quipe','unidad'],['Croissant','unidad'],['Desayuno completo','unidad']],
+      '🍰 Postres': [['Bizcocho (porción)','unidad'],['Galletas','unidad'],['Flan','unidad'],['Muffin','unidad']],
+    },
+    'ropa': {
+      '👚 Dama': [['Blusa','unidad'],['Pantalón dama','unidad'],['Vestido','unidad'],['Falda','unidad'],['Ropa interior dama','unidad']],
+      '👔 Caballero': [['Camisa','unidad'],['Polo','unidad'],['Pantalón caballero','unidad'],['Bermuda','unidad'],['Ropa interior caballero','unidad']],
+      '🧒 Niños': [['Conjunto niño','unidad'],['Conjunto niña','unidad'],['Pijama','unidad']],
+      '👟 Calzado': [['Tenis','par'],['Sandalias','par'],['Zapatos de vestir','par'],['Chancletas','par']],
+      '👜 Accesorios': [['Cartera','unidad'],['Correa','unidad'],['Gorra','unidad'],['Medias','par']],
+    },
+    'belleza': {
+      '💇 Servicios': [['Lavado y secado','unidad'],['Corte de pelo','unidad'],['Tinte','unidad'],['Manicure','unidad'],['Pedicure','unidad'],['Cejas','unidad']],
+      '🧴 Productos': [['Shampoo profesional','unidad'],['Acondicionador','unidad'],['Mascarilla capilar','unidad'],['Tinte (caja)','unidad'],['Esmalte de uñas','unidad']],
+      '💄 Maquillaje': [['Base','unidad'],['Labial','unidad'],['Pestañina','unidad'],['Polvo compacto','unidad']],
+    },
+    'ferreteria': {
+      '🔨 Herramientas': [['Martillo','unidad'],['Destornillador','unidad'],['Alicate','unidad'],['Cinta métrica','unidad'],['Segueta','unidad']],
+      '🔩 Tornillería': [['Clavos','libra'],['Tornillos','paquete'],['Tarugos','paquete'],['Tuercas','paquete']],
+      '💡 Eléctrico': [['Cable eléctrico','pie'],['Bombillo LED','unidad'],['Toma corriente','unidad'],['Interruptor','unidad'],['Cinta aislante','unidad']],
+      '🚰 Plomería': [['Tubo PVC','unidad'],['Codo PVC','unidad'],['Llave de paso','unidad'],['Pegamento PVC','unidad']],
+      '🎨 Pintura': [['Pintura (galón)','galón'],['Brocha','unidad'],['Rolo','unidad'],['Thinner','galón']],
+    },
+    'electro': {
+      '📱 Celulares': [['Celular','unidad'],['Forro / funda','unidad'],['Protector de pantalla','unidad'],['Cargador','unidad'],['Cable USB','unidad']],
+      '🎧 Audio': [['Audífonos','unidad'],['Bocina bluetooth','unidad'],['Audífonos inalámbricos','unidad']],
+      '🔧 Servicios': [['Cambio de pantalla','unidad'],['Cambio de batería','unidad'],['Reparación','unidad'],['Desbloqueo','unidad']],
+      '💾 Accesorios': [['Memoria USB','unidad'],['Tarjeta SD','unidad'],['Power bank','unidad'],['Reloj inteligente','unidad']],
+    },
+  };
+
+  String _tipo = 'colmado';
+  late Map<String, List<_ItemCatalogo>> _catalogo = _armarCatalogo('colmado');
+
+  Map<String, List<_ItemCatalogo>> _armarCatalogo(String tipo) => {
+    for (final e in (_listas[tipo] ?? _listas['colmado']!).entries)
+      e.key: [for (final i in e.value) _ItemCatalogo(i[0], i[1])],
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    _cargarTipo();
+  }
+
+  Future<void> _cargarTipo() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final t = prefs.getString('tipo_negocio');
+      if (t != null && _listas.containsKey(t) && mounted) {
+        setState(() { _tipo = t; _catalogo = _armarCatalogo(t); });
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _cambiarTipo(String t) async {
+    if (t == _tipo) return;
+    // Si ya marcó productos, avisar que se pierden al cambiar de lista
+    if (_marcados.isNotEmpty) {
+      final ok = await showDialog<bool>(context: context, builder: (d) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Text('¿Cambiar de lista?'),
+        content: const Text('Los productos que marcaste en esta lista se desmarcan.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(d, false), child: const Text('No')),
+          TextButton(onPressed: () => Navigator.pop(d, true), child: const Text('Sí, cambiar')),
+        ],
+      ));
+      if (ok != true) return;
+    }
+    final viejos = _todos;
+    setState(() { _tipo = t; _catalogo = _armarCatalogo(t); });
+    // Liberar los campos viejos después de que la pantalla se redibuje
+    Future.delayed(const Duration(milliseconds: 500), () {
+      for (final i in viejos) { i.dispose(); }
+    });
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('tipo_negocio', t);
+    } catch (_) {}
+  }
 
   bool _guardando = false;
   final _buscarCtrl = TextEditingController();
@@ -137,6 +216,41 @@ class _CatalogoRapidoScreenState extends State<CatalogoRapidoScreen> {
         title: Text('Carga rápida', style: GoogleFonts.poppins(fontWeight: FontWeight.w700)),
       ),
       body: Column(children: [
+        // ¿Qué tipo de negocio tienes?
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text('¿Qué tipo de negocio tienes?',
+                style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600,
+                    color: pal.textPrimary)),
+          ),
+        ),
+        SizedBox(
+          height: 46,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            children: [
+              for (final t in _tipos.entries)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text(t.value, style: GoogleFonts.poppins(fontSize: 12.5,
+                        fontWeight: _tipo == t.key ? FontWeight.w600 : FontWeight.w500,
+                        color: _tipo == t.key ? Colors.white : pal.textSecondary)),
+                    selected: _tipo == t.key,
+                    selectedColor: pal.primary,
+                    backgroundColor: pal.surface,
+                    showCheckmark: false,
+                    side: BorderSide(color: _tipo == t.key ? pal.primary : pal.cardBorder),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                    onSelected: (_) => _cambiarTipo(t.key),
+                  ),
+                ),
+            ],
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
           child: Text('Marca los productos que vendes y ponles precio. '

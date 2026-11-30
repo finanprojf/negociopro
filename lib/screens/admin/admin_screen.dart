@@ -108,7 +108,7 @@ class _AdminScreenState extends State<AdminScreen> {
       actions: [IconButton(icon: const Icon(Icons.support_agent_rounded), tooltip: 'Soporte', onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SoporteAdminScreen()))), IconButton(icon: const Icon(Icons.refresh_rounded), onPressed: _cargar)],
     ),
     body: _loading
-        ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+        ? Center(child: CircularProgressIndicator(color: AppColors.primary))
         : Column(children: [_buildResumen(), _buildFiltros(), Expanded(child: _buildLista())]),
   );
 
@@ -296,7 +296,7 @@ _Por FinanPro Solutions_
     final correoActual = usuarios.isNotEmpty ? (usuarios.first['correo'] ?? '') : '';
     final usuarioId = usuarios.isNotEmpty ? usuarios.first['id'] as String? : null;
     if (usuarioId == null || usuarioId.isEmpty) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('No se encontró el ID del usuario'), backgroundColor: AppColors.danger));
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('No se encontró el ID del usuario'), backgroundColor: AppColors.danger));
       return;
     }
     final correoCtrl = TextEditingController(text: correoActual);
@@ -335,7 +335,7 @@ _Por FinanPro Solutions_
     final nuevoCorreo = correoCtrl.text.trim();
     final nuevaPass = passCtrl.text.trim();
     if (nuevoCorreo.isEmpty) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('El correo no puede estar vacío'), backgroundColor: AppColors.warning));
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('El correo no puede estar vacío'), backgroundColor: AppColors.warning));
       return;
     }
     try {
@@ -344,7 +344,7 @@ _Por FinanPro Solutions_
       final response = await SupabaseService.client.functions.invoke('admin-user-manager', body: body);
       if (response.status == 200) {
         _cargar();
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Usuario actualizado correctamente'), backgroundColor: AppColors.success));
+        if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Usuario actualizado correctamente'), backgroundColor: AppColors.success));
       } else {
         final data = response.data;
         final msg = data is Map ? (data['error'] ?? 'Error desconocido') : 'Error';
@@ -359,7 +359,7 @@ _Por FinanPro Solutions_
     final usuarios = empresa['usuarios'] as List? ?? [];
     final usuarioId = usuarios.isNotEmpty ? usuarios.first['id'] as String? : null;
     if (usuarioId == null || usuarioId.isEmpty) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('No se encontró el ID del usuario'), backgroundColor: AppColors.danger));
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('No se encontró el ID del usuario'), backgroundColor: AppColors.danger));
       return;
     }
     final confirm = await showDialog<bool>(
@@ -392,7 +392,7 @@ _Por FinanPro Solutions_
       final response = await SupabaseService.client.functions.invoke('admin-user-manager', body: {'accion': 'eliminar', 'usuario_id': usuarioId});
       if (response.status == 200) {
         _cargar();
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Usuario eliminado correctamente'), backgroundColor: AppColors.success));
+        if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Usuario eliminado correctamente'), backgroundColor: AppColors.success));
       } else {
         final data = response.data;
         final msg = data is Map ? (data['error'] ?? 'Error desconocido') : 'Error';
@@ -504,7 +504,7 @@ class _EmpresaCardState extends State<_EmpresaCard> {
           ),
         ),
         if (_expandido) ...[
-          const Divider(height: 1, color: AppColors.cardBorder),
+          Divider(height: 1, color: AppColors.cardBorder),
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -512,7 +512,7 @@ class _EmpresaCardState extends State<_EmpresaCard> {
               const SizedBox(height: 12),
               _PlanSection(titulo: '⭐ Pro', color: const Color(0xFF7C3AED), periodos: widget.periodos, precios: widget.preciosPro, onTap: (d) => widget.onActivar(e, d, 'pro', telefono)),
               const SizedBox(height: 14),
-              const Divider(height: 1, color: AppColors.cardBorder),
+              Divider(height: 1, color: AppColors.cardBorder),
               const SizedBox(height: 10),
               // ── Botones de contacto ──────────────────────────
               if (telefono.isNotEmpty || ((e['usuarios'] as List?)?.isNotEmpty ?? false)) ...[

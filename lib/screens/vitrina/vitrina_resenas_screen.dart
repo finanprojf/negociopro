@@ -202,7 +202,7 @@ class _VitrinaResenasScreenState extends State<VitrinaResenasScreen> {
         title: const Text('Reseñas de clientes'),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+          ? Center(child: CircularProgressIndicator(color: AppColors.primary))
           : todas.isEmpty
               ? _buildEmpty()
               : RefreshIndicator(
@@ -377,7 +377,7 @@ class _VitrinaResenasScreenState extends State<VitrinaResenasScreen> {
     return Center(child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Icon(Icons.star_outline_rounded,
+        Icon(Icons.star_outline_rounded,
             size: 64, color: AppColors.textMuted),
         const SizedBox(height: 16),
         Text('Sin reseñas todavía',

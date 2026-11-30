@@ -79,7 +79,7 @@ class _ClientesScreenState extends State<ClientesScreen> {
           _buildBuscadorFiltros(),
           Expanded(
             child: _loading
-                ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+                ? Center(child: CircularProgressIndicator(color: AppColors.primary))
                 : _filtrados.isEmpty ? _buildEmpty() : _buildLista(),
           ),
         ],
@@ -107,7 +107,7 @@ class _ClientesScreenState extends State<ClientesScreen> {
             controller: _searchCtrl,
             onChanged: (_) => setState(_aplicarFiltros),
             style: const TextStyle(fontFamily: 'Poppins', fontSize: 14),
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               hintText: 'Buscar por nombre o teléfono...',
               prefixIcon: Icon(Icons.search_rounded, color: AppColors.textMuted),
             ),
@@ -152,12 +152,12 @@ class _ClientesScreenState extends State<ClientesScreen> {
   Widget _buildEmpty() {
     return Center(
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        const Icon(Icons.people_outline, size: 64, color: AppColors.textMuted),
+        Icon(Icons.people_outline, size: 64, color: AppColors.textMuted),
         const SizedBox(height: 16),
-        const Text('Sin clientes', style: TextStyle(fontFamily: 'Poppins',
+        Text('Sin clientes', style: TextStyle(fontFamily: 'Poppins',
             fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
         const SizedBox(height: 8),
-        const Text('Agrega tu primer cliente', style: TextStyle(
+        Text('Agrega tu primer cliente', style: TextStyle(
             fontFamily: 'Poppins', fontSize: 14, color: AppColors.textMuted)),
       ]),
     );
@@ -173,9 +173,10 @@ class _Chip extends StatelessWidget {
   final String value;
   final String selected;
   final Function(String) onTap;
-  final Color color;
+  final Color? _color;
+  Color get color => _color ?? AppColors.primary; // se adapta al modo oscuro
   const _Chip(this.label, this.value, this.selected, this.onTap,
-      {this.color = AppColors.primary});
+      {Color? color}) : _color = color;
 
   @override
   Widget build(BuildContext context) {
@@ -223,12 +224,12 @@ class _ClienteTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(cliente.nombre, style: const TextStyle(
+                  Text(cliente.nombre, style: TextStyle(
                       fontFamily: 'Poppins', fontSize: 14,
                       fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
                   const SizedBox(height: 3),
                   if (cliente.telefono != null)
-                    Text(cliente.telefono!, style: const TextStyle(
+                    Text(cliente.telefono!, style: TextStyle(
                         fontFamily: 'Poppins', fontSize: 12, color: AppColors.textMuted)),
                 ],
               ),
@@ -248,7 +249,7 @@ class _ClienteTile extends StatelessWidget {
               ],
             ),
             const SizedBox(width: 4),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted, size: 20),
+            Icon(Icons.chevron_right_rounded, color: AppColors.textMuted, size: 20),
           ],
         ),
       ),

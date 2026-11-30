@@ -35,7 +35,7 @@ class _AbonoFiadoScreenState extends State<AbonoFiadoScreen> {
 
   Future<void> _registrar() async {
     if (_monto <= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Ingresa un monto válido'),
           backgroundColor: AppColors.danger));
       return;
@@ -67,7 +67,7 @@ class _AbonoFiadoScreenState extends State<AbonoFiadoScreen> {
       ));
     } else {
       setState(() => _loading = false);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Error al registrar el abono'),
         backgroundColor: AppColors.danger,
       ));
@@ -88,7 +88,7 @@ class _AbonoFiadoScreenState extends State<AbonoFiadoScreen> {
       useSafeArea: true,
       builder: (sheetCtx) => Container(
         padding: EdgeInsets.fromLTRB(24, 20, 24, 32 + MediaQuery.of(sheetCtx).padding.bottom),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
@@ -99,9 +99,9 @@ class _AbonoFiadoScreenState extends State<AbonoFiadoScreen> {
             decoration: BoxDecoration(color: AppColors.cardBorder,
                 borderRadius: BorderRadius.circular(2)),
           ),
-          const Icon(Icons.receipt_long_rounded, color: AppColors.success, size: 40),
+          Icon(Icons.receipt_long_rounded, color: AppColors.success, size: 40),
           const SizedBox(height: 12),
-          const Text('Comprobante de abono',
+          Text('Comprobante de abono',
               style: TextStyle(fontFamily: 'Poppins', fontSize: 16,
                   fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
           const SizedBox(height: 4),
@@ -136,12 +136,12 @@ class _AbonoFiadoScreenState extends State<AbonoFiadoScreen> {
           SizedBox(
             width: double.infinity, height: 50,
             child: OutlinedButton.icon(
-              icon: const Icon(Icons.print_rounded, color: AppColors.success),
-              label: const Text('Imprimir recibo',
+              icon: Icon(Icons.print_rounded, color: AppColors.success),
+              label: Text('Imprimir recibo',
                   style: TextStyle(fontFamily: 'Poppins', fontSize: 14,
                       fontWeight: FontWeight.w600, color: AppColors.success)),
               style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: AppColors.success),
+                  side: BorderSide(color: AppColors.success),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14))),
               onPressed: () {
@@ -158,7 +158,7 @@ class _AbonoFiadoScreenState extends State<AbonoFiadoScreen> {
           const SizedBox(height: 10),
           TextButton(
             onPressed: () => Navigator.pop(sheetCtx),
-            child: const Text('No, gracias',
+            child: Text('No, gracias',
                 style: TextStyle(fontFamily: 'Poppins',
                     color: AppColors.textMuted)),
           ),
@@ -187,12 +187,12 @@ class _AbonoFiadoScreenState extends State<AbonoFiadoScreen> {
             ),
             child: Column(children: [
               Text(f.clienteNombre ?? '',
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 18, fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary)),
               if (f.clienteTelefono != null) ...[
                 const SizedBox(height: 4),
-                Text(f.clienteTelefono!, style: const TextStyle(
+                Text(f.clienteTelefono!, style: TextStyle(
                     fontFamily: 'Poppins', fontSize: 13,
                     color: AppColors.textSecondary)),
               ],
@@ -259,20 +259,20 @@ class _AbonoFiadoScreenState extends State<AbonoFiadoScreen> {
               child: Column(children: [
                 // Monto que se aplica a la deuda
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  const Text('Se aplica a deuda',
+                  Text('Se aplica a deuda',
                       style: TextStyle(fontFamily: 'Poppins',
                           fontSize: 13, color: AppColors.primary)),
                   Text(AppFormatters.moneda(_montoReal),
-                      style: const TextStyle(fontFamily: 'Poppins',
+                      style: TextStyle(fontFamily: 'Poppins',
                           fontSize: 18, fontWeight: FontWeight.w700,
                           color: AppColors.primary)),
                 ]),
                 const SizedBox(height: 10),
-                const Divider(height: 1, color: AppColors.cardBorder),
+                Divider(height: 1, color: AppColors.cardBorder),
                 const SizedBox(height: 10),
                 // Saldo que queda
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  const Text('Le quedan al cliente',
+                  Text('Le quedan al cliente',
                       style: TextStyle(fontFamily: 'Poppins',
                           fontSize: 13, color: AppColors.textSecondary)),
                   Text(
@@ -296,7 +296,7 @@ class _AbonoFiadoScreenState extends State<AbonoFiadoScreen> {
                   border: Border.all(color: AppColors.success.withValues(alpha: 0.5)),
                 ),
                 child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  const Row(children: [
+                  Row(children: [
                     Icon(Icons.currency_exchange_rounded,
                         color: AppColors.success, size: 22),
                     SizedBox(width: 10),
@@ -306,7 +306,7 @@ class _AbonoFiadoScreenState extends State<AbonoFiadoScreen> {
                             color: AppColors.success)),
                   ]),
                   Text(AppFormatters.moneda(_vuelto),
-                      style: const TextStyle(fontFamily: 'Poppins',
+                      style: TextStyle(fontFamily: 'Poppins',
                           fontSize: 24, fontWeight: FontWeight.w800,
                           color: AppColors.success)),
                 ]),
@@ -398,7 +398,7 @@ class _InfoCol extends StatelessWidget {
   const _InfoCol(this.label, this.valor, this.color);
   @override
   Widget build(BuildContext context) => Column(children: [
-    Text(label, style: const TextStyle(fontFamily: 'Poppins',
+    Text(label, style: TextStyle(fontFamily: 'Poppins',
         fontSize: 10, color: AppColors.textMuted)),
     const SizedBox(height: 2),
     Text(valor, style: TextStyle(fontFamily: 'Poppins',
@@ -420,7 +420,7 @@ class _MontoBtn extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: AppColors.cardBorder),
       ),
-      child: Center(child: Text(label, style: const TextStyle(
+      child: Center(child: Text(label, style: TextStyle(
           fontFamily: 'Poppins', fontSize: 13,
           fontWeight: FontWeight.w600, color: AppColors.textSecondary))),
     ),

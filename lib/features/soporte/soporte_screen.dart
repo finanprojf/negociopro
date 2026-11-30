@@ -61,7 +61,7 @@ class _SoporteScreenState extends State<SoporteScreen>
       ),
     ),
     body: _loadingEmpresa
-        ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+        ? Center(child: CircularProgressIndicator(color: AppColors.primary))
         : TabBarView(
             controller: _tab,
             children: [
@@ -97,7 +97,7 @@ class _AvisosTabState extends State<_AvisosTab> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const Center(child: CircularProgressIndicator(color: AppColors.primary));
+    if (_loading) return Center(child: CircularProgressIndicator(color: AppColors.primary));
     return RefreshIndicator(
       onRefresh: _cargar,
       child: ListView.builder(
@@ -341,7 +341,7 @@ class _SoporteTabState extends State<_SoporteTab> {
       await _cargar();
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Error al enviar'), backgroundColor: AppColors.danger));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error al enviar'), backgroundColor: AppColors.danger));
       }
     } finally {
       if (mounted) setState(() => _enviando = false);
@@ -366,7 +366,7 @@ class _SoporteTabState extends State<_SoporteTab> {
       ));
     }
 
-    if (_loading) return const Center(child: CircularProgressIndicator(color: AppColors.primary));
+    if (_loading) return Center(child: CircularProgressIndicator(color: AppColors.primary));
 
     return Column(children: [
       Expanded(
@@ -430,7 +430,7 @@ class _SoporteTabState extends State<_SoporteTab> {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 150),
             width: 44, height: 44,
-            decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+            decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
             child: _enviando
                 ? const Padding(padding: EdgeInsets.all(10), child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
                 : const Icon(Icons.send_rounded, color: Colors.white, size: 20),
@@ -460,7 +460,7 @@ class _MensajeBurbuja extends StatelessWidget {
             Row(children: [
               Container(
                 width: 24, height: 24,
-                decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+                decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
                 child: const Icon(Icons.support_agent_rounded, color: Colors.white, size: 14),
               ),
               const SizedBox(width: 6),

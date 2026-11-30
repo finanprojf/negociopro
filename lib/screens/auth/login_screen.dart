@@ -122,7 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'Bienvenido',
           style: TextStyle(
             fontFamily: 'Poppins',
@@ -132,7 +132,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
         const SizedBox(height: 6),
-        const Text(
+        Text(
           'Inicia sesión para gestionar tu negocio',
           style: TextStyle(
             fontFamily: 'Poppins',
@@ -149,7 +149,7 @@ class _LoginScreenState extends State<LoginScreen> {
       controller: _correoCtrl,
       keyboardType: TextInputType.emailAddress,
       style: const TextStyle(fontFamily: 'Poppins', fontSize: 15),
-      decoration: const InputDecoration(
+      decoration: InputDecoration(
         labelText: 'Correo electrónico',
         prefixIcon: Icon(Icons.email_outlined, color: AppColors.textMuted),
       ),
@@ -168,7 +168,7 @@ class _LoginScreenState extends State<LoginScreen> {
       style: const TextStyle(fontFamily: 'Poppins', fontSize: 15),
       decoration: InputDecoration(
         labelText: 'Contraseña',
-        prefixIcon: const Icon(Icons.lock_outlined, color: AppColors.textMuted),
+        prefixIcon: Icon(Icons.lock_outlined, color: AppColors.textMuted),
         suffixIcon: IconButton(
           icon: Icon(
             _verPass ? Icons.visibility_off_outlined : Icons.visibility_outlined,
@@ -190,7 +190,7 @@ class _LoginScreenState extends State<LoginScreen> {
       alignment: Alignment.centerRight,
       child: TextButton(
         onPressed: _mostrarResetPassword,
-        child: const Text(
+        child: Text(
           '¿Olvidaste tu contraseña?',
           style: TextStyle(
             fontFamily: 'Poppins',
@@ -235,7 +235,7 @@ class _LoginScreenState extends State<LoginScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Text(
+          Text(
             '¿No tienes cuenta? ',
             style: TextStyle(
               fontFamily: 'Poppins',
@@ -248,7 +248,7 @@ class _LoginScreenState extends State<LoginScreen> {
               context,
               MaterialPageRoute(builder: (_) => const RegisterScreen()),
             ),
-            child: const Text(
+            child: Text(
               'Registrar negocio',
               style: TextStyle(
                 fontFamily: 'Poppins',
@@ -275,7 +275,7 @@ class _LoginScreenState extends State<LoginScreen> {
           bottom: MediaQuery.of(context).viewInsets.bottom + MediaQuery.of(context).padding.bottom + 24,
           top: 24, left: 24, right: 24,
         ),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
@@ -283,7 +283,7 @@ class _LoginScreenState extends State<LoginScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Restablecer contraseña',
               style: TextStyle(
                 fontFamily: 'Poppins',
@@ -293,7 +293,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Te enviaremos un enlace a tu correo para crear una nueva contraseña.',
               style: TextStyle(fontFamily: 'Poppins', fontSize: 13, color: AppColors.textSecondary),
             ),

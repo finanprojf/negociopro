@@ -60,6 +60,10 @@ class _DashboardScreenState extends State<DashboardScreen>
   double _ventasSoloHoy = 0;
   double _gananciasSoloHoy = 0;
   bool _verSoloHoy = true; // selector Hoy / En caja
+  int _cantVentasHoy = 0;
+  double _teDeben = 0;      // total de fiados pendientes
+  int _clientesDeben = 0;
+  bool _verMasHerramientas = false;
 
   /// La primera vez (y solo si el negocio está vacío) preguntar
   /// "¿Qué quieres hacer primero?" para que vea el valor enseguida.
@@ -119,7 +123,25 @@ class _DashboardScreenState extends State<DashboardScreen>
           }
         }
       }
-      if (mounted) setState(() { _ventasSoloHoy = total; _gananciasSoloHoy = ganancia; });
+      // Lo que te deben (fiados activos), desde el teléfono
+      double deben = 0;
+      final conDeuda = <String>{};
+      try {
+        final fiados = await db.query('fiados',
+            columns: ['cliente_id', 'saldo_pendiente'],
+            where: 'empresa_id = ? AND estado = ?', whereArgs: [eid, 'activo']);
+        for (final f in fiados) {
+          final s = (f['saldo_pendiente'] as num? ?? 0).toDouble();
+          if (s > 0) { deben += s; conDeuda.add(f['cliente_id']?.toString() ?? ''); }
+        }
+      } catch (_) {}
+      if (mounted) setState(() {
+        _ventasSoloHoy = total;
+        _gananciasSoloHoy = ganancia;
+        _cantVentasHoy = ventas.length;
+        _teDeben = deben;
+        _clientesDeben = conDeuda.length;
+      });
     } catch (_) {}
   }
 
@@ -741,16 +763,6 @@ Future<void> _cargarVersion() async {
     }
 
     final esTablet = R.isTablet(context);
-    final fab = FloatingActionButton(
-      onPressed: () async {
-        await Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const PosScreen()));
-        _cargarResumen(); // refrescar ventas y actividad al volver
-      },
-      backgroundColor: pal.primary,
-      tooltip: 'Nueva venta',
-      child: const Icon(Icons.point_of_sale_rounded, color: Colors.white, size: 28),
-    );
 
     if (esTablet) {
       return Scaffold(
@@ -783,7 +795,7 @@ Future<void> _cargarVersion() async {
               ? _buildDashboard()
               : _buildOtrasPantallas()),
         ]),
-        floatingActionButton: _selectedIndex == 0 ? fab : null,
+        floatingActionButton: null, // Vender ya está en los botones grandes del Inicio
         floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       );
     }
@@ -791,7 +803,7 @@ Future<void> _cargarVersion() async {
     return Scaffold(
       body: _selectedIndex == 0 ? _buildDashboard() : _buildOtrasPantallas(),
       bottomNavigationBar: _buildBottomNav(),
-      floatingActionButton: _selectedIndex == 0 ? fab : null,
+      floatingActionButton: null, // Vender ya está en los botones grandes del Inicio
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
     );
   }
@@ -806,7 +818,7 @@ Widget _buildVitrinaWidget() {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: _vitrinaActiva
-                ? [const Color(0xFF0F7B5B), const Color(0xFF0A5C44)]
+                ? [const Color(0xFF4F46E5), const Color(0xFF7C3AED)]
                 : [pal.surfaceAlt, pal.surfaceAlt],
             begin: Alignment.centerLeft,
             end: Alignment.centerRight,
@@ -973,11 +985,15 @@ Widget _buildVitrinaWidget() {
                 _buildRecordatoriosHoy(),
                 const SizedBox(height: 16),
               ],
-              _buildStatCards(),
+              _buildHeroVentas(),
+              const SizedBox(height: 12),
+              _buildTeDeben(),
+              const SizedBox(height: 20),
+              _buildAccesosPrincipales(),
               const SizedBox(height: 16),
               _buildAlertSection(),
-              const SizedBox(height: 16),
-              _buildModulesGrid(),
+              const SizedBox(height: 4),
+              _buildMasHerramientas(),
               const SizedBox(height: 24),
               _buildRecentActivity(),
             ]),
@@ -1324,6 +1340,208 @@ Widget _buildVitrinaWidget() {
     ]);
   }
 
+  // ══════════════════════════════════════════════════════════
+  // INICIO NUEVO: simple por fuera, completo por dentro
+  // ══════════════════════════════════════════════════════════
+
+  /// Tarjeta grande: lo vendido hoy
+  Widget _buildHeroVentas() {
+    final pal = AppPalette.of(context);
+    final oscuro = Theme.of(context).brightness == Brightness.dark;
+    return GestureDetector(
+      onTap: () => Navigator.push(context,
+          MaterialPageRoute(builder: (_) => const ReportesScreen())),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft, end: Alignment.bottomRight,
+            colors: oscuro
+                ? [const Color(0xFF4338CA), const Color(0xFF6D28D9)]
+                : [const Color(0xFF4F46E5), const Color(0xFF7C3AED)],
+          ),
+          borderRadius: BorderRadius.circular(26),
+          boxShadow: [BoxShadow(color: pal.primary.withValues(alpha: 0.28),
+              blurRadius: 24, offset: const Offset(0, 10))],
+        ),
+        child: Stack(children: [
+          // Círculos decorativos suaves
+          Positioned(right: -30, top: -40, child: Container(width: 130, height: 130,
+              decoration: BoxDecoration(shape: BoxShape.circle,
+                  color: Colors.white.withValues(alpha: 0.08)))),
+          Positioned(right: 40, bottom: -50, child: Container(width: 90, height: 90,
+              decoration: BoxDecoration(shape: BoxShape.circle,
+                  color: Colors.white.withValues(alpha: 0.06)))),
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(12)),
+                child: const Icon(Icons.trending_up_rounded, color: Colors.white, size: 18),
+              ),
+              const SizedBox(width: 10),
+              Text('Vendiste hoy', style: GoogleFonts.poppins(fontSize: 14,
+                  color: Colors.white.withValues(alpha: 0.9), fontWeight: FontWeight.w500)),
+            ]),
+            const SizedBox(height: 14),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(AppFormatters.moneda(_ventasSoloHoy),
+                  style: GoogleFonts.poppins(fontSize: 34, fontWeight: FontWeight.w800,
+                      color: Colors.white, height: 1.1)),
+            ),
+            const SizedBox(height: 10),
+            Row(children: [
+              Text(_cantVentasHoy == 0
+                      ? 'Aún no hay ventas hoy'
+                      : '$_cantVentasHoy venta${_cantVentasHoy == 1 ? '' : 's'}',
+                  style: GoogleFonts.poppins(fontSize: 12.5,
+                      color: Colors.white.withValues(alpha: 0.85))),
+              const Spacer(),
+              Text('Ver reporte', style: GoogleFonts.poppins(fontSize: 12.5,
+                  color: Colors.white, fontWeight: FontWeight.w600)),
+              const Icon(Icons.chevron_right_rounded, color: Colors.white, size: 18),
+            ]),
+          ]),
+        ]),
+      ),
+    );
+  }
+
+  /// Lo que más le importa al dueño: cuánto le deben
+  Widget _buildTeDeben() {
+    final pal = AppPalette.of(context);
+    return Material(
+      color: pal.surface,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: () async {
+          await Navigator.push(context, MaterialPageRoute(builder: (_) => const FiadoScreen()));
+          _cargarResumen();
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: pal.cardBorder),
+          ),
+          child: Row(children: [
+            Container(
+              width: 44, height: 44,
+              decoration: BoxDecoration(color: pal.colorFiado.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(14)),
+              child: Icon(Icons.account_balance_wallet_rounded, color: pal.colorFiado, size: 22),
+            ),
+            const SizedBox(width: 14),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Te deben', style: GoogleFonts.poppins(fontSize: 12.5, color: pal.textMuted)),
+              Text(AppFormatters.moneda(_teDeben), style: GoogleFonts.poppins(
+                  fontSize: 19, fontWeight: FontWeight.w700,
+                  color: _teDeben > 0 ? pal.colorFiado : pal.textPrimary)),
+            ])),
+            if (_clientesDeben > 0)
+              Text('$_clientesDeben cliente${_clientesDeben == 1 ? '' : 's'}',
+                  style: GoogleFonts.poppins(fontSize: 12, color: pal.textMuted)),
+            Icon(Icons.chevron_right_rounded, color: pal.textMuted),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  /// Los 3 botones grandes del día a día
+  Widget _buildAccesosPrincipales() {
+    final pal = AppPalette.of(context);
+    final sinInv = ModoService.sinInventario.value;
+    Widget boton(IconData icono, String titulo, Color color, Widget destino) => Expanded(
+      child: Material(
+        color: pal.surface,
+        borderRadius: BorderRadius.circular(22),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: () async {
+            await Navigator.push(context, MaterialPageRoute(builder: (_) => destino));
+            _cargarResumen();
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 18),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: pal.cardBorder),
+            ),
+            child: Column(children: [
+              Container(
+                width: 52, height: 52,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(colors: [color, color.withValues(alpha: 0.75)],
+                      begin: Alignment.topLeft, end: Alignment.bottomRight),
+                  borderRadius: BorderRadius.circular(17),
+                  boxShadow: [BoxShadow(color: color.withValues(alpha: 0.3),
+                      blurRadius: 12, offset: const Offset(0, 5))],
+                ),
+                child: Icon(icono, color: Colors.white, size: 26),
+              ),
+              const SizedBox(height: 10),
+              Text(titulo, style: GoogleFonts.poppins(fontSize: 13.5,
+                  fontWeight: FontWeight.w600, color: pal.textPrimary)),
+            ]),
+          ),
+        ),
+      ),
+    );
+    return Row(children: [
+      boton(Icons.point_of_sale_rounded, 'Vender', pal.primary, const PosScreen()),
+      const SizedBox(width: 10),
+      boton(Icons.account_balance_wallet_rounded, 'Fiado', pal.colorFiado, const FiadoScreen()),
+      const SizedBox(width: 10),
+      sinInv
+          ? boton(Icons.people_rounded, 'Clientes', pal.colorClientes, const ClientesScreen())
+          : boton(Icons.inventory_2_rounded, 'Productos', pal.colorInventario, const InventarioScreen()),
+    ]);
+  }
+
+  /// Todo lo demás, guardado detrás de un toque (no se borra nada)
+  Widget _buildMasHerramientas() {
+    final pal = AppPalette.of(context);
+    return Column(children: [
+      InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => setState(() => _verMasHerramientas = !_verMasHerramientas),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+          child: Row(children: [
+            Icon(Icons.apps_rounded, size: 20, color: pal.primary),
+            const SizedBox(width: 8),
+            Text('Más herramientas', style: GoogleFonts.poppins(fontSize: 14,
+                fontWeight: FontWeight.w600, color: pal.textPrimary)),
+            const SizedBox(width: 6),
+            Expanded(child: Text('Apartados, gastos, reportes…',
+                maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.poppins(fontSize: 11.5, color: pal.textMuted))),
+            AnimatedRotation(
+              turns: _verMasHerramientas ? 0.5 : 0,
+              duration: const Duration(milliseconds: 220),
+              child: Icon(Icons.keyboard_arrow_down_rounded, color: pal.textMuted),
+            ),
+          ]),
+        ),
+      ),
+      AnimatedCrossFade(
+        duration: const Duration(milliseconds: 250),
+        crossFadeState: _verMasHerramientas
+            ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+        firstChild: const SizedBox(width: double.infinity),
+        secondChild: Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: _buildModulesGrid(),
+        ),
+      ),
+    ]);
+  }
+
   Widget _buildStatCards() {
     final pal = AppPalette.of(context);
     // Si el cuadre fue hoy, "Hoy" y "En caja" son lo mismo: no mostrar selector
@@ -1464,11 +1682,8 @@ Widget _buildVitrinaWidget() {
       _ModuleItem('Reportes', Icons.bar_chart_rounded,
           pal.colorReportes, const ReportesScreen()),
     ];
+    // Va dentro de "Más herramientas": sin título propio
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('Módulos', style: GoogleFonts.poppins(
-          fontSize: 16, fontWeight: FontWeight.w700, color: pal.textPrimary)),
-      const SizedBox(height: 8),
-      SizedBox(height: _totalProductos == 0 ? 36 : 0),
       GridView.count(
         crossAxisCount: R.cols(context, phone: 3, tablet: 6), shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
@@ -1499,7 +1714,9 @@ Widget _buildVitrinaWidget() {
             ),
           );
           // Hint solo en Inventario cuando no hay productos
-          if (m.name == 'Inventario' && _totalProductos == 0) {
+          // Globo de ayuda desactivado: ahora vive dentro de "Más herramientas"
+          const mostrarGlobo = false;
+          if (mostrarGlobo && m.name == 'Inventario' && _totalProductos == 0) {
             return Stack(
               clipBehavior: Clip.none,
               fit: StackFit.expand,

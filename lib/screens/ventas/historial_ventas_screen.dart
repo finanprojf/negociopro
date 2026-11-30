@@ -61,7 +61,7 @@ class _HistorialVentasScreenState extends State<HistorialVentasScreen> {
         _buildResumen(),
         Expanded(
           child: _loading
-              ? const Center(child: CircularProgressIndicator(
+              ? Center(child: CircularProgressIndicator(
                   color: AppColors.primary))
               : _ventas.isEmpty
                   ? _buildEmpty()
@@ -110,18 +110,18 @@ class _HistorialVentasScreenState extends State<HistorialVentasScreen> {
       child: Row(children: [
         Expanded(child: Column(children: [
           Text('${_ventas.length}',
-              style: const TextStyle(fontFamily: 'Poppins', fontSize: 24,
+              style: TextStyle(fontFamily: 'Poppins', fontSize: 24,
                   fontWeight: FontWeight.w700, color: AppColors.colorVentas)),
-          const Text('Ventas', style: TextStyle(fontFamily: 'Poppins',
+          Text('Ventas', style: TextStyle(fontFamily: 'Poppins',
               fontSize: 12, color: AppColors.textMuted)),
         ])),
         Container(width: 1, height: 40, color: AppColors.colorVentas.withValues(alpha: 0.2),
             margin: const EdgeInsets.symmetric(horizontal: 16)),
         Expanded(child: Column(children: [
           Text(AppFormatters.moneda(_totalFiltrado),
-              style: const TextStyle(fontFamily: 'Poppins', fontSize: 16,
+              style: TextStyle(fontFamily: 'Poppins', fontSize: 16,
                   fontWeight: FontWeight.w700, color: AppColors.colorVentas)),
-          const Text('Total', style: TextStyle(fontFamily: 'Poppins',
+          Text('Total', style: TextStyle(fontFamily: 'Poppins',
               fontSize: 12, color: AppColors.textMuted)),
         ])),
       ]),
@@ -145,12 +145,12 @@ class _HistorialVentasScreenState extends State<HistorialVentasScreen> {
 
   Widget _buildEmpty() => Center(
     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      const Icon(Icons.receipt_long_outlined, size: 64, color: AppColors.textMuted),
+      Icon(Icons.receipt_long_outlined, size: 64, color: AppColors.textMuted),
       const SizedBox(height: 16),
-      const Text('Sin ventas', style: TextStyle(fontFamily: 'Poppins',
+      Text('Sin ventas', style: TextStyle(fontFamily: 'Poppins',
           fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
       const SizedBox(height: 8),
-      const Text('No hay ventas en este período',
+      Text('No hay ventas en este período',
           style: TextStyle(fontFamily: 'Poppins',
               fontSize: 14, color: AppColors.textMuted)),
     ]),
@@ -181,14 +181,14 @@ class _VentaTile extends StatelessWidget {
               color: AppColors.colorVentas.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(Icons.receipt_rounded,
+            child: Icon(Icons.receipt_rounded,
                 color: AppColors.colorVentas, size: 22),
           ),
           const SizedBox(width: 12),
           Expanded(child: Column(
             crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(venta.numeroFormateado,
-                style: const TextStyle(fontFamily: 'Poppins',
+                style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 14, fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary)),
             const SizedBox(height: 3),
@@ -196,19 +196,19 @@ class _VentaTile extends StatelessWidget {
               venta.clienteNombre != null
                   ? '${venta.clienteNombre} · ${AppFormatters.tiempoRelativo(venta.createdAt!)}'
                   : AppFormatters.tiempoRelativo(venta.createdAt!),
-              style: const TextStyle(fontFamily: 'Poppins',
+              style: TextStyle(fontFamily: 'Poppins',
                   fontSize: 11, color: AppColors.textMuted),
             ),
           ])),
          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text(AppFormatters.moneda(venta.tipoPago == 'fiado'
                     ? venta.montoPagado : venta.total),
-                style: const TextStyle(fontFamily: 'Poppins',
+                style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 15, fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary)),
             if (venta.tipoPago == 'fiado' && venta.total > venta.montoPagado)
               Text('Fiado: ${AppFormatters.moneda(venta.total - venta.montoPagado)}',
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 10, color: AppColors.colorFiado)),
             const SizedBox(height: 3),
             Container(
@@ -230,7 +230,7 @@ class _VentaTile extends StatelessWidget {
           const SizedBox(width: 4),
         Row(mainAxisSize: MainAxisSize.min, children: [
               IconButton(
-                icon: const Icon(Icons.delete_outline_rounded,
+                icon: Icon(Icons.delete_outline_rounded,
                     color: AppColors.danger, size: 20),
                 onPressed: () async {
                   final confirm = await showDialog<bool>(
@@ -250,7 +250,7 @@ class _VentaTile extends StatelessWidget {
                             child: const Text('Cancelar')),
                         TextButton(
                           onPressed: () => Navigator.pop(context, true),
-                          child: const Text('Eliminar',
+                          child: Text('Eliminar',
                               style: TextStyle(color: AppColors.danger,
                                   fontWeight: FontWeight.w700)),
                         ),
@@ -279,7 +279,7 @@ class _VentaTile extends StatelessWidget {
                   }
                 },
               ),
-              const Icon(Icons.chevron_right_rounded,
+              Icon(Icons.chevron_right_rounded,
                   color: AppColors.textMuted, size: 18),
             ]),
         ]),

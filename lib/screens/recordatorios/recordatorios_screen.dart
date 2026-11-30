@@ -253,7 +253,7 @@ class _RecordatoriosScreenState extends State<RecordatoriosScreen>
               child: const Text('Cancelar')),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Eliminar',
+            child: Text('Eliminar',
                 style: TextStyle(color: AppColors.danger, fontWeight: FontWeight.w700)),
           ),
         ],
@@ -366,7 +366,7 @@ class _RecordatorioCard extends StatelessWidget {
               ),
             ),
             child: completado
-                ? const Icon(Icons.check_rounded, color: AppColors.success, size: 18)
+                ? Icon(Icons.check_rounded, color: AppColors.success, size: 18)
                 : const SizedBox.shrink(),
           ),
         ),
@@ -378,7 +378,7 @@ class _RecordatorioCard extends StatelessWidget {
                 decoration: completado ? TextDecoration.lineThrough : null)),
         subtitle: Row(children: [
           if (clienteNombre != null) ...[
-            const Icon(Icons.person_outline_rounded, size: 12,
+            Icon(Icons.person_outline_rounded, size: 12,
                 color: AppColors.textMuted),
             const SizedBox(width: 3),
             Text(clienteNombre,
@@ -386,7 +386,7 @@ class _RecordatorioCard extends StatelessWidget {
             const SizedBox(width: 8),
           ],
           if (hora != null) ...[
-            const Icon(Icons.access_time_rounded, size: 12,
+            Icon(Icons.access_time_rounded, size: 12,
                 color: AppColors.textMuted),
             const SizedBox(width: 3),
             Text(_hora12(hora!),
@@ -394,7 +394,7 @@ class _RecordatorioCard extends StatelessWidget {
           ],
         ]),
         trailing: PopupMenuButton<String>(
-          icon: const Icon(Icons.more_vert_rounded,
+          icon: Icon(Icons.more_vert_rounded,
               color: AppColors.textMuted, size: 18),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           onSelected: (v) {
@@ -483,9 +483,9 @@ class _FormularioRecordatorioState extends State<_FormularioRecordatorio> {
     final esEdicion = widget.recordatorio != null;
     return Container(
       margin: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom + MediaQuery.of(context).padding.bottom),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       padding: EdgeInsets.fromLTRB(20, 16, 20, 24 + MediaQuery.of(context).padding.bottom),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -508,7 +508,7 @@ class _FormularioRecordatorioState extends State<_FormularioRecordatorio> {
           style: GoogleFonts.poppins(fontSize: 14),
           decoration: InputDecoration(
             labelText: '¿Qué tienes que hacer?',
-            prefixIcon: const Icon(Icons.edit_note_rounded,
+            prefixIcon: Icon(Icons.edit_note_rounded,
                 color: AppColors.textMuted, size: 22),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           ),
@@ -587,7 +587,7 @@ class _FormularioRecordatorioState extends State<_FormularioRecordatorio> {
                         _clienteId = null;
                         _clienteNombre = null;
                       }),
-                      child: const Icon(Icons.close_rounded, size: 16,
+                      child: Icon(Icons.close_rounded, size: 16,
                           color: AppColors.textMuted),
                     )
                   : null,
@@ -651,9 +651,9 @@ class _FormularioRecordatorioState extends State<_FormularioRecordatorio> {
       backgroundColor: Colors.transparent,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setS) => Container(
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           ),
           padding: EdgeInsets.fromLTRB(24, 16, 24, 32 + MediaQuery.of(ctx).padding.bottom),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -745,9 +745,9 @@ class _FormularioRecordatorioState extends State<_FormularioRecordatorio> {
       useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (_) => Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Padding(
@@ -767,7 +767,7 @@ class _FormularioRecordatorioState extends State<_FormularioRecordatorio> {
                   leading: CircleAvatar(
                     backgroundColor: AppColors.primarySurface,
                     child: Text((c['nombre'] as String)[0].toUpperCase(),
-                        style: const TextStyle(color: AppColors.primary,
+                        style: TextStyle(color: AppColors.primary,
                             fontWeight: FontWeight.w700)),
                   ),
                   title: Text(c['nombre'] as String,
@@ -924,7 +924,7 @@ class _CampoSelector extends StatelessWidget {
               overflow: TextOverflow.ellipsis),
         ])),
         if (trailing != null) trailing!
-        else const Icon(Icons.chevron_right_rounded,
+        else Icon(Icons.chevron_right_rounded,
             size: 16, color: AppColors.textMuted),
       ]),
     );

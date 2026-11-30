@@ -125,7 +125,7 @@ class _VitrinaProductoConfigSheetState extends State<VitrinaProductoConfigSheet>
     final stock = (widget.producto['stock_actual'] as num?)?.toDouble() ?? 0;
     return Container(
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom + MediaQuery.of(context).padding.bottom),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -150,7 +150,7 @@ class _VitrinaProductoConfigSheetState extends State<VitrinaProductoConfigSheet>
                 color: AppColors.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(Icons.inventory_2_rounded,
+              child: Icon(Icons.inventory_2_rounded,
                   color: AppColors.primary, size: 22),
             ),
             const SizedBox(width: 12),
@@ -226,7 +226,7 @@ class _VitrinaProductoConfigSheetState extends State<VitrinaProductoConfigSheet>
                               fontSize: 18, color: AppColors.textMuted,
                               decoration: TextDecoration.lineThrough)),
                       const SizedBox(width: 12),
-                      const Icon(Icons.arrow_forward_rounded,
+                      Icon(Icons.arrow_forward_rounded,
                           color: AppColors.danger, size: 18),
                       const SizedBox(width: 12),
                       Text(AppFormatters.moneda(_precioOferta!),
@@ -359,7 +359,7 @@ class _VitrinaProductoConfigSheetState extends State<VitrinaProductoConfigSheet>
                         fontWeight: _fechaDisponibilidad != null
                             ? FontWeight.w600 : FontWeight.w400),
                   )),
-                  const Icon(Icons.chevron_right_rounded,
+                  Icon(Icons.chevron_right_rounded,
                       color: AppColors.textMuted, size: 20),
                 ]),
               ),

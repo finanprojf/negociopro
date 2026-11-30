@@ -114,7 +114,7 @@ Future<void> _agregarClienteRapido() async {
                 'telefono': telefonoCtrl.text.trim(),
               });
             },
-            child: const Text('Guardar',
+            child: Text('Guardar',
                 style: TextStyle(color: AppColors.primary,
                     fontWeight: FontWeight.w700))),
         ],
@@ -484,11 +484,11 @@ Future<void> _cargarClientes() async {
         // Header
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: AppColors.cardBorder)),
           ),
           child: Row(children: [
-            const Icon(Icons.shopping_cart_rounded, color: AppColors.primary, size: 20),
+            Icon(Icons.shopping_cart_rounded, color: AppColors.primary, size: 20),
             const SizedBox(width: 8),
             Text('Carrito', style: GoogleFonts.poppins(
                 fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
@@ -503,7 +503,7 @@ Future<void> _cargarClientes() async {
           child: _carrito.isEmpty
             ? Center(
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  const Icon(Icons.shopping_cart_outlined, size: 48, color: AppColors.textMuted),
+                  Icon(Icons.shopping_cart_outlined, size: 48, color: AppColors.textMuted),
                   const SizedBox(height: 12),
                   Text('Carrito vacío', style: GoogleFonts.poppins(
                       fontSize: 14, color: AppColors.textMuted)),
@@ -539,7 +539,7 @@ Future<void> _cargarClientes() async {
       builder: (_) => StatefulBuilder(
         builder: (ctx, setModal) => Container(
           height: MediaQuery.of(context).size.height * 0.6,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
@@ -632,7 +632,7 @@ Future<void> _cargarClientes() async {
             decoration: InputDecoration(
               hintText: 'Buscar...',
               hintStyle: GoogleFonts.poppins(fontSize: 13),
-              prefixIcon: const Icon(Icons.search_rounded,
+              prefixIcon: Icon(Icons.search_rounded,
                   color: AppColors.textMuted, size: 20),
               contentPadding: const EdgeInsets.symmetric(
                   horizontal: 12, vertical: 10),
@@ -668,6 +668,7 @@ Future<void> _cargarClientes() async {
     final nombreCtrl = TextEditingController(text: _searchCtrl.text.trim());
     final precioCtrl = TextEditingController();
     ProductoModel? elegido;
+    bool guardarEnInventario = true; // el usuario decide
 
     final ok = await showModalBottomSheet<bool>(
       context: context,
@@ -679,7 +680,7 @@ Future<void> _cargarClientes() async {
         return Container(
           padding: EdgeInsets.fromLTRB(20, 16, 20,
               20 + MediaQuery.of(sCtx).viewInsets.bottom + MediaQuery.of(sCtx).padding.bottom),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
@@ -689,7 +690,7 @@ Future<void> _cargarClientes() async {
             const SizedBox(height: 16),
             Text('Vender un artículo', style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w700)),
             const SizedBox(height: 2),
-            Text('Si no está en tu inventario, se guarda solo para la próxima vez.',
+            Text('Escribe lo que vendiste y su precio.',
                 style: GoogleFonts.poppins(fontSize: 12, color: AppColors.textMuted)),
             const SizedBox(height: 16),
             CampoArticulo(
@@ -720,7 +721,36 @@ Future<void> _cargarClientes() async {
                 prefixIcon: Icon(Icons.payments_outlined),
               ),
             ),
-            const SizedBox(height: 18),
+            // Guardar o no en el inventario (solo si es un artículo nuevo)
+            if (elegido == null) ...[
+              const SizedBox(height: 6),
+              InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => setS(() => guardarEnInventario = !guardarEnInventario),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(children: [
+                    Icon(Icons.inventory_2_outlined, size: 20,
+                        color: guardarEnInventario ? AppColors.primary : AppColors.textMuted),
+                    const SizedBox(width: 10),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('Guardar en mi inventario', style: GoogleFonts.poppins(
+                          fontSize: 13.5, fontWeight: FontWeight.w600)),
+                      Text(guardarEnInventario
+                              ? 'La próxima vez te lo sugiero con su precio'
+                              : 'Solo para esta venta, no se guarda',
+                          style: GoogleFonts.poppins(fontSize: 11.5, color: AppColors.textMuted)),
+                    ])),
+                    Switch(
+                      value: guardarEnInventario,
+                      activeColor: AppColors.primary,
+                      onChanged: (v) => setS(() => guardarEnInventario = v),
+                    ),
+                  ]),
+                ),
+              ),
+            ],
+            const SizedBox(height: 14),
             SizedBox(
               width: double.infinity, height: 50,
               child: ElevatedButton.icon(
@@ -750,10 +780,24 @@ Future<void> _cargarClientes() async {
     });
     if (ok != true || nombre.isEmpty || precio <= 0) return;
 
-    var prod = elegido ?? await InventarioService.obtenerOCrear(nombre: nombre, precio: precio);
+    ProductoModel? prod;
+    if (elegido != null) {
+      prod = elegido;
+    } else if (guardarEnInventario) {
+      prod = await InventarioService.obtenerOCrear(nombre: nombre, precio: precio);
+    } else {
+      // Artículo de una sola vez: no se guarda en el inventario
+      prod = ProductoModel(
+        id: 'tmp_${DateTime.now().microsecondsSinceEpoch}',
+        empresaId: '',
+        nombre: nombre[0].toUpperCase() + nombre.substring(1),
+        precioVenta: precio,
+        stockMinimo: -1, // sin control de cantidad
+      );
+    }
     if (prod == null) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text('No se pudo agregar el artículo'), backgroundColor: AppColors.danger));
       }
       return;
@@ -763,8 +807,9 @@ Future<void> _cargarClientes() async {
       prod = prod.copyWith(precioVenta: precio);
     }
     if (!mounted) return;
+    final esTemporal = prod.id.startsWith('tmp_');
     setState(() {
-      if (!_productos.any((p) => p.id == prod!.id)) {
+      if (!esTemporal && !_productos.any((p) => p.id == prod!.id)) {
         _productos.insert(0, prod!);
       }
       _searchCtrl.clear();
@@ -774,7 +819,7 @@ Future<void> _cargarClientes() async {
   }
 
   Widget _buildGridProductos() {
-    if (_loading) return const Center(
+    if (_loading) return Center(
         child: CircularProgressIndicator(color: AppColors.primary));
     if (_filtrados.isEmpty) return _buildEmptyInventario();
     final cols = R.cols(context, phone: 2, tablet: 4);
@@ -827,7 +872,7 @@ Future<void> _cargarClientes() async {
           const SizedBox(height: 20),
           Text(
             buscando ? 'Sin resultados' : 'Sin productos en inventario',
-            style: const TextStyle(
+            style: TextStyle(
                 fontFamily: 'Poppins', fontSize: 16,
                 fontWeight: FontWeight.w700, color: AppColors.textPrimary),
             textAlign: TextAlign.center,
@@ -837,7 +882,7 @@ Future<void> _cargarClientes() async {
             buscando
                 ? 'No encontramos productos que coincidan con "${_searchCtrl.text.trim()}".'
                 : 'Agrega productos en el inventario para comenzar a vender.',
-            style: const TextStyle(
+            style: TextStyle(
                 fontFamily: 'Poppins', fontSize: 13,
                 color: AppColors.textSecondary),
             textAlign: TextAlign.center,
@@ -864,7 +909,7 @@ Future<void> _cargarClientes() async {
                   style: TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w600)),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.primary,
-                side: const BorderSide(color: AppColors.primary),
+                side: BorderSide(color: AppColors.primary),
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
@@ -879,7 +924,7 @@ Future<void> _cargarClientes() async {
     final navBottom = MediaQuery.of(context).padding.bottom;
     return Container(
       padding: EdgeInsets.fromLTRB(16, 12, 16, 16 + navBottom),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.surface,
         border: Border(top: BorderSide(color: AppColors.cardBorder)),
       ),
@@ -942,7 +987,7 @@ Future<void> _cargarClientes() async {
             bottom: MediaQuery.of(ctx).viewInsets.bottom + MediaQuery.of(ctx).padding.bottom + 24,
             top: 24, left: 24, right: 24,
           ),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
@@ -1000,7 +1045,7 @@ Future<void> _cargarClientes() async {
                     border: Border.all(color: AppColors.primary),
                   ),
                   child: Row(children: [
-                    const Icon(Icons.person_add_rounded,
+                    Icon(Icons.person_add_rounded,
                         color: AppColors.primary, size: 18),
                     const SizedBox(width: 8),
                     Text('+ Nuevo cliente',
@@ -1036,7 +1081,7 @@ Future<void> _cargarClientes() async {
               CircleAvatar(radius: 16,
                   backgroundColor: AppColors.primary.withValues(alpha: 0.1),
                   child: Text(c['nombre']![0],
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontFamily: 'Poppins',
                           fontWeight: FontWeight.w700,
                           color: AppColors.primary))),
@@ -1044,7 +1089,7 @@ Future<void> _cargarClientes() async {
               Expanded(child: Text(c['nombre']!,
                   style: const TextStyle(fontFamily: 'Poppins',
                       fontSize: 13, fontWeight: FontWeight.w500))),
-              if (sel) const Icon(Icons.check_circle_rounded,
+              if (sel) Icon(Icons.check_circle_rounded,
                   color: AppColors.primary, size: 18),
             ]),
           ),
@@ -1066,7 +1111,7 @@ Future<void> _cargarClientes() async {
                   prefixText: 'RD\$ ',
                   suffixIcon: ctrl.text.isNotEmpty
                       ? IconButton(
-                          icon: const Icon(Icons.cancel_rounded,
+                          icon: Icon(Icons.cancel_rounded,
                               color: AppColors.textMuted, size: 20),
                           onPressed: () => setModal(() => ctrl.clear()),
                           splashRadius: 18,
@@ -1129,18 +1174,18 @@ Future<void> _cargarClientes() async {
                         actions: [
                           TextButton(
                             onPressed: () => Navigator.pop(context, 'cancelar'),
-                            child: const Text('Cancelar',
+                            child: Text('Cancelar',
                                 style: TextStyle(color: AppColors.textMuted)),
                           ),
                           TextButton(
                             onPressed: () => Navigator.pop(context, 'descuento'),
-                            child: const Text('🎁 Regalo',
+                            child: Text('🎁 Regalo',
                                 style: TextStyle(color: AppColors.warning,
                                     fontWeight: FontWeight.w700)),
                           ),
                           TextButton(
                             onPressed: () => Navigator.pop(context, 'fiado'),
-                            child: const Text('🤝 Fiado',
+                            child: Text('🤝 Fiado',
                                 style: TextStyle(color: AppColors.colorFiado,
                                     fontWeight: FontWeight.w700)),
                           ),
@@ -1199,18 +1244,18 @@ Future<void> _cargarClientes() async {
                         actions: [
                           TextButton(
                             onPressed: () => Navigator.pop(context, 'cancelar'),
-                            child: const Text('Cancelar',
+                            child: Text('Cancelar',
                                 style: TextStyle(color: AppColors.textMuted)),
                           ),
                           TextButton(
                             onPressed: () => Navigator.pop(context, 'descuento'),
-                            child: const Text('Descuento',
+                            child: Text('Descuento',
                                 style: TextStyle(color: AppColors.warning,
                                     fontWeight: FontWeight.w700)),
                           ),
                           TextButton(
                             onPressed: () => Navigator.pop(context, 'fiado'),
-                            child: const Text('Fiado',
+                            child: Text('Fiado',
                                 style: TextStyle(color: AppColors.colorFiado,
                                     fontWeight: FontWeight.w700)),
                           ),
@@ -1246,7 +1291,7 @@ Future<void> _cargarClientes() async {
                     leading: CircleAvatar(
                       backgroundColor: AppColors.colorFiado.withValues(alpha: 0.1),
                       child: Text(c['nombre']![0],
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontFamily: 'Poppins',
                               fontWeight: FontWeight.w700,
                               color: AppColors.colorFiado)),
@@ -1268,7 +1313,7 @@ Future<void> _cargarClientes() async {
                   Navigator.pop(context, null);
                   await _agregarClienteRapido();
                 },
-                child: const Text('+ Nuevo cliente',
+                child: Text('+ Nuevo cliente',
                     style: TextStyle(color: AppColors.primary,
                         fontWeight: FontWeight.w700))),
             ],
@@ -1389,12 +1434,12 @@ class _ProdCard extends StatelessWidget {
                   ? CachedNetworkImage(imageUrl: producto.fotoUrl!, fit: BoxFit.cover,
                       memCacheWidth: 200,
                       fadeInDuration: const Duration(milliseconds: 150),
-                      errorWidget: (_, __, ___) => const Icon(
+                      errorWidget: (_, __, ___) => Icon(
                           Icons.inventory_2_rounded, color: AppColors.colorVentas, size: 26))
                   : Image.file(File(producto.fotoUrl!), fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => const Icon(
+                      errorBuilder: (_, __, ___) => Icon(
                           Icons.inventory_2_rounded, color: AppColors.colorVentas, size: 26)))
-          : const Icon(Icons.inventory_2_rounded, color: AppColors.colorVentas, size: 26),
+          : Icon(Icons.inventory_2_rounded, color: AppColors.colorVentas, size: 26),
     );
     // Badge de oferta en esquina inferior izquierda de la foto
     Widget foto = producto.enOferta && !enCarrito
@@ -1566,7 +1611,7 @@ class _CarritoItem extends StatelessWidget {
                   fontWeight: FontWeight.w600),
               maxLines: 1, overflow: TextOverflow.ellipsis)),
           GestureDetector(onTap: onEliminar,
-              child: const Icon(Icons.close_rounded,
+              child: Icon(Icons.close_rounded,
                   color: AppColors.textMuted, size: 16)),
         ]),
         const SizedBox(height: 6),

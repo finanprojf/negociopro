@@ -72,7 +72,7 @@ class _ChatsTabState extends State<_ChatsTab> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const Center(child: CircularProgressIndicator(color: AppColors.primary));
+    if (_loading) return Center(child: CircularProgressIndicator(color: AppColors.primary));
     if (_convs.isEmpty) return Center(child: Text('Sin mensajes de soporte', style: GoogleFonts.poppins(color: AppColors.textMuted)));
     return RefreshIndicator(
       onRefresh: _cargar,
@@ -105,7 +105,7 @@ class _ChatsTabState extends State<_ChatsTab> {
                 Container(
                   width: 42, height: 42,
                   decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.1), shape: BoxShape.circle),
-                  child: const Icon(Icons.business_rounded, color: AppColors.primary, size: 22),
+                  child: Icon(Icons.business_rounded, color: AppColors.primary, size: 22),
                 ),
                 const SizedBox(width: 12),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -119,7 +119,7 @@ class _ChatsTabState extends State<_ChatsTab> {
                   const SizedBox(width: 8),
                   Container(
                     width: 22, height: 22,
-                    decoration: const BoxDecoration(color: AppColors.danger, shape: BoxShape.circle),
+                    decoration: BoxDecoration(color: AppColors.danger, shape: BoxShape.circle),
                     alignment: Alignment.center,
                     child: Text('$noLeidos', style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700, fontFamily: 'Poppins')),
                   ),
@@ -216,13 +216,13 @@ class _ChatAdminDetailState extends State<_ChatAdminDetail> {
           iconSize: 22,
           padding: const EdgeInsets.all(10),
           constraints: const BoxConstraints(),
-          icon: const Icon(Icons.delete_outline_rounded, color: AppColors.danger),
+          icon: Icon(Icons.delete_outline_rounded, color: AppColors.danger),
           onPressed: _eliminarConversacion,
         ),
       ],
     ),
     body: _loading
-        ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+        ? Center(child: CircularProgressIndicator(color: AppColors.primary))
         : Column(children: [
             Expanded(
               child: _msgs.isEmpty
@@ -268,7 +268,7 @@ class _ChatAdminDetailState extends State<_ChatAdminDetail> {
           onTap: _responder,
           child: Container(
             width: 44, height: 44,
-            decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+            decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
             child: _enviando
                 ? const Padding(padding: EdgeInsets.all(10), child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
                 : const Icon(Icons.send_rounded, color: Colors.white, size: 20),
@@ -360,7 +360,7 @@ class _AvisosAdminTabState extends State<_AvisosAdminTab> {
           padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
           child: Container(
             padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             ),
@@ -421,7 +421,7 @@ class _AvisosAdminTabState extends State<_AvisosAdminTab> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const Center(child: CircularProgressIndicator(color: AppColors.primary));
+    if (_loading) return Center(child: CircularProgressIndicator(color: AppColors.primary));
     return Scaffold(
       backgroundColor: AppColors.background,
       floatingActionButton: FloatingActionButton.extended(
@@ -482,7 +482,7 @@ class _AvisosAdminTabState extends State<_AvisosAdminTab> {
                           iconSize: 22,
                           padding: const EdgeInsets.all(10),
                           constraints: const BoxConstraints(),
-                          icon: const Icon(Icons.visibility_off_outlined, color: AppColors.textMuted),
+                          icon: Icon(Icons.visibility_off_outlined, color: AppColors.textMuted),
                           onPressed: () async {
                             await SoporteService.adminDesactivarAviso(a['id']?.toString() ?? '');
                             _cargar();
@@ -574,7 +574,7 @@ class _ClientesAdminTabState extends State<_ClientesAdminTab> {
           border: Border.all(color: AppColors.colorClientes.withValues(alpha: 0.2)),
         ),
         child: Row(children: [
-          const Icon(Icons.people_rounded, color: AppColors.colorClientes, size: 28),
+          Icon(Icons.people_rounded, color: AppColors.colorClientes, size: 28),
           const SizedBox(width: 12),
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('$total clientes en total',
@@ -583,7 +583,7 @@ class _ClientesAdminTabState extends State<_ClientesAdminTab> {
                 style: GoogleFonts.poppins(fontSize: 12, color: AppColors.textMuted)),
           ]),
           const Spacer(),
-          IconButton(icon: const Icon(Icons.refresh_rounded, size: 20, color: AppColors.textMuted), onPressed: _cargar),
+          IconButton(icon: Icon(Icons.refresh_rounded, size: 20, color: AppColors.textMuted), onPressed: _cargar),
         ]),
       ),
       // Búsqueda
@@ -596,19 +596,19 @@ class _ClientesAdminTabState extends State<_ClientesAdminTab> {
           decoration: InputDecoration(
             hintText: 'Buscar negocio...',
             hintStyle: GoogleFonts.poppins(color: AppColors.textMuted, fontSize: 13),
-            prefixIcon: const Icon(Icons.search_rounded, color: AppColors.textMuted),
+            prefixIcon: Icon(Icons.search_rounded, color: AppColors.textMuted),
             filled: true, fillColor: AppColors.surface,
             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppColors.cardBorder)),
             enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppColors.cardBorder)),
-            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.primary)),
+            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppColors.primary)),
           ),
         ),
       ),
       // Lista de negocios
       Expanded(
         child: _cargando
-            ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+            ? Center(child: CircularProgressIndicator(color: AppColors.primary))
             : _empresasFiltradas.isEmpty
                 ? Center(child: Text('Sin negocios', style: GoogleFonts.poppins(color: AppColors.textMuted)))
                 : RefreshIndicator(
@@ -645,7 +645,7 @@ class _ClientesAdminTabState extends State<_ClientesAdminTab> {
                                 child: Center(
                                   child: Text(
                                     nombre.isNotEmpty ? nombre[0].toUpperCase() : '?',
-                                    style: const TextStyle(color: AppColors.colorClientes, fontWeight: FontWeight.w700, fontSize: 18),
+                                    style: TextStyle(color: AppColors.colorClientes, fontWeight: FontWeight.w700, fontSize: 18),
                                   ),
                                 ),
                               ),
@@ -665,7 +665,7 @@ class _ClientesAdminTabState extends State<_ClientesAdminTab> {
                                     style: GoogleFonts.poppins(fontWeight: FontWeight.w800, fontSize: 16, color: AppColors.colorClientes)),
                               ),
                               const SizedBox(width: 6),
-                              const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
+                              Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
                             ]),
                           ),
                         );
@@ -685,7 +685,7 @@ class _ClientesAdminTabState extends State<_ClientesAdminTab> {
         padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
         child: Row(children: [
           IconButton(
-            icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
+            icon: Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
             onPressed: () => setState(() { _empresaFiltro = null; _empresaNombreFiltro = ''; }),
           ),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -695,7 +695,7 @@ class _ClientesAdminTabState extends State<_ClientesAdminTab> {
           ])),
         ]),
       ),
-      const Divider(height: 1, color: AppColors.cardBorder),
+      Divider(height: 1, color: AppColors.cardBorder),
       Expanded(
         child: clientes.isEmpty
             ? Center(child: Text('Sin clientes', style: GoogleFonts.poppins(color: AppColors.textMuted)))
@@ -724,7 +724,7 @@ class _ClientesAdminTabState extends State<_ClientesAdminTab> {
                         radius: 20,
                         child: Text(
                           nombre.isNotEmpty ? nombre[0].toUpperCase() : '?',
-                          style: const TextStyle(color: AppColors.colorClientes, fontWeight: FontWeight.w700),
+                          style: TextStyle(color: AppColors.colorClientes, fontWeight: FontWeight.w700),
                         ),
                       ),
                       const SizedBox(width: 10),

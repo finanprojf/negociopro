@@ -160,7 +160,7 @@ class _ApartadoFormScreenState extends State<ApartadoFormScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancelar',
+              child: Text('Cancelar',
                   style: TextStyle(fontFamily: 'Poppins', color: AppColors.textSecondary)),
             ),
             ElevatedButton(
@@ -196,19 +196,19 @@ class _ApartadoFormScreenState extends State<ApartadoFormScreen> {
   Future<void> _guardar() async {
     if (!_formKey.currentState!.validate()) return;
     if (_clienteId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Selecciona un cliente'),
           backgroundColor: AppColors.danger));
       return;
     }
     if (_lineas.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Agrega al menos un artículo'),
           backgroundColor: AppColors.danger));
       return;
     }
     if (_abonoInicial > _montoTotal) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('El abono no puede superar el total'),
           backgroundColor: AppColors.danger));
       return;
@@ -252,7 +252,7 @@ class _ApartadoFormScreenState extends State<ApartadoFormScreen> {
 
     if (mounted) {
       Navigator.pop(context, true);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Apartado creado exitosamente'),
         backgroundColor: AppColors.success,
       ));
@@ -285,7 +285,7 @@ class _ApartadoFormScreenState extends State<ApartadoFormScreen> {
       useSafeArea: true,
       builder: (sheetCtx2) => Container(
         padding: EdgeInsets.fromLTRB(24, 20, 24, 32 + MediaQuery.of(sheetCtx2).padding.bottom),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
@@ -296,10 +296,10 @@ class _ApartadoFormScreenState extends State<ApartadoFormScreen> {
             decoration: BoxDecoration(color: AppColors.cardBorder,
                 borderRadius: BorderRadius.circular(2)),
           ),
-          const Icon(Icons.receipt_long_rounded,
+          Icon(Icons.receipt_long_rounded,
               color: AppColors.colorApartados, size: 44),
           const SizedBox(height: 12),
-          const Text('¿Enviar comprobante?',
+          Text('¿Enviar comprobante?',
               style: TextStyle(fontFamily: 'Poppins', fontSize: 16,
                   fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
           const SizedBox(height: 4),
@@ -339,7 +339,7 @@ class _ApartadoFormScreenState extends State<ApartadoFormScreen> {
           const SizedBox(height: 10),
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('No, gracias',
+            child: Text('No, gracias',
                 style: TextStyle(fontFamily: 'Poppins',
                     color: AppColors.textMuted)),
           ),
@@ -368,9 +368,9 @@ class _ApartadoFormScreenState extends State<ApartadoFormScreen> {
                 border: Border.all(color: AppColors.colorApartados.withValues(alpha: 0.2)),
               ),
               child: Row(children: [
-                const Icon(Icons.info_outline_rounded, color: AppColors.colorApartados, size: 20),
+                Icon(Icons.info_outline_rounded, color: AppColors.colorApartados, size: 20),
                 const SizedBox(width: 10),
-                const Expanded(child: Text(
+                Expanded(child: Text(
                   'El producto quedará reservado hasta que el cliente complete el pago.',
                   style: TextStyle(fontFamily: 'Poppins', fontSize: 12, color: AppColors.colorApartados),
                 )),
@@ -399,7 +399,7 @@ class _ApartadoFormScreenState extends State<ApartadoFormScreen> {
                       style: TextStyle(fontFamily: 'Poppins', fontSize: 13)),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.primary,
-                    side: const BorderSide(color: AppColors.primary),
+                    side: BorderSide(color: AppColors.primary),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
@@ -434,11 +434,11 @@ class _ApartadoFormScreenState extends State<ApartadoFormScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  const Text('Total',
+                  Text('Total',
                       style: TextStyle(fontFamily: 'Poppins', fontSize: 14,
                           fontWeight: FontWeight.w600, color: AppColors.primary)),
                   Text('RD\$ ${_montoTotal.toStringAsFixed(2)}',
-                      style: const TextStyle(fontFamily: 'Poppins', fontSize: 18,
+                      style: TextStyle(fontFamily: 'Poppins', fontSize: 18,
                           fontWeight: FontWeight.w700, color: AppColors.primary)),
                 ]),
               ),
@@ -472,19 +472,19 @@ class _ApartadoFormScreenState extends State<ApartadoFormScreen> {
                 ),
                 child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('Saldo pendiente',
+                    Text('Saldo pendiente',
                         style: TextStyle(fontFamily: 'Poppins', fontSize: 12, color: AppColors.primary)),
                     Text('RD\$ ${_saldoPendiente.toStringAsFixed(2)}',
-                        style: const TextStyle(fontFamily: 'Poppins', fontSize: 22,
+                        style: TextStyle(fontFamily: 'Poppins', fontSize: 22,
                             fontWeight: FontWeight.w700, color: AppColors.primary)),
                   ]),
                   Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                    const Text('% inicial',
+                    Text('% inicial',
                         style: TextStyle(fontFamily: 'Poppins', fontSize: 12, color: AppColors.primary)),
                     Text(_montoTotal > 0
                         ? '${(_abonoInicial / _montoTotal * 100).toStringAsFixed(0)}%'
                         : '0%',
-                        style: const TextStyle(fontFamily: 'Poppins', fontSize: 22,
+                        style: TextStyle(fontFamily: 'Poppins', fontSize: 22,
                             fontWeight: FontWeight.w700, color: AppColors.primary)),
                   ]),
                 ]),
@@ -514,7 +514,7 @@ class _ApartadoFormScreenState extends State<ApartadoFormScreen> {
                   border: Border.all(color: AppColors.cardBorder),
                 ),
                 child: Row(children: [
-                  const Icon(Icons.calendar_today_outlined, color: AppColors.textMuted, size: 20),
+                  Icon(Icons.calendar_today_outlined, color: AppColors.textMuted, size: 20),
                   const SizedBox(width: 12),
                   Text(
                     _fechaEstimada != null
@@ -527,7 +527,7 @@ class _ApartadoFormScreenState extends State<ApartadoFormScreen> {
                   if (_fechaEstimada != null)
                     GestureDetector(
                       onTap: () => setState(() => _fechaEstimada = null),
-                      child: const Icon(Icons.clear_rounded, color: AppColors.textMuted, size: 18),
+                      child: Icon(Icons.clear_rounded, color: AppColors.textMuted, size: 18),
                     ),
                 ]),
               ),
@@ -577,32 +577,32 @@ class _ApartadoFormScreenState extends State<ApartadoFormScreen> {
               style: const TextStyle(fontFamily: 'Poppins', fontSize: 14, fontWeight: FontWeight.w600)),
           const SizedBox(height: 2),
           Text('RD\$ ${linea.precio.toStringAsFixed(2)} × ${linea.cantidad.toStringAsFixed(linea.cantidad % 1 == 0 ? 0 : 1)}',
-              style: const TextStyle(fontFamily: 'Poppins', fontSize: 12, color: AppColors.textSecondary)),
+              style: TextStyle(fontFamily: 'Poppins', fontSize: 12, color: AppColors.textSecondary)),
           if (linea.costoUnitario != null)
             Text('Costo: RD\$ ${linea.costoUnitario!.toStringAsFixed(2)}',
-                style: const TextStyle(fontFamily: 'Poppins', fontSize: 11, color: AppColors.textMuted)),
+                style: TextStyle(fontFamily: 'Poppins', fontSize: 11, color: AppColors.textMuted)),
         ])),
         Text('RD\$ ${linea.subtotal.toStringAsFixed(2)}',
-            style: const TextStyle(fontFamily: 'Poppins', fontSize: 14,
+            style: TextStyle(fontFamily: 'Poppins', fontSize: 14,
                 fontWeight: FontWeight.w700, color: AppColors.primary)),
         const SizedBox(width: 8),
         GestureDetector(
           onTap: () => setState(() => _lineas.removeAt(idx)),
-          child: const Icon(Icons.close_rounded, size: 18, color: AppColors.textMuted),
+          child: Icon(Icons.close_rounded, size: 18, color: AppColors.textMuted),
         ),
       ]),
     );
   }
 
   Widget _seccion(String t) => Text(t.toUpperCase(),
-      style: const TextStyle(fontFamily: 'Poppins', fontSize: 11,
+      style: TextStyle(fontFamily: 'Poppins', fontSize: 11,
           fontWeight: FontWeight.w700, color: AppColors.textMuted, letterSpacing: 1));
 
   Widget _buildSelectorCliente() {
     return DropdownButtonFormField<String>(
       value: _clienteId,
-      style: const TextStyle(fontFamily: 'Poppins', fontSize: 14, color: AppColors.textPrimary),
-      decoration: const InputDecoration(
+      style: TextStyle(fontFamily: 'Poppins', fontSize: 14, color: AppColors.textPrimary),
+      decoration: InputDecoration(
         labelText: 'Seleccionar cliente',
         prefixIcon: Icon(Icons.person_outline, color: AppColors.textMuted),
       ),
@@ -634,9 +634,9 @@ class _ProductoPickerState extends State<_ProductoPicker> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       ),
       padding: const EdgeInsets.only(top: 8, bottom: 24),
       child: Column(
@@ -664,7 +664,7 @@ class _ProductoPickerState extends State<_ProductoPicker> {
                 hintText: 'Buscar producto...',
                 hintStyle: const TextStyle(fontFamily: 'Poppins'),
                 prefixIcon: const Icon(Icons.search, size: 20),
-                filled: true, fillColor: const Color(0xFFF5F5F5),
+                filled: true, fillColor: AppColors.surfaceAlt,
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
                 contentPadding: const EdgeInsets.symmetric(vertical: 10),
               ),
@@ -675,7 +675,7 @@ class _ProductoPickerState extends State<_ProductoPicker> {
           const Divider(height: 1),
           Flexible(
             child: _filtrados.isEmpty
-                ? const Center(
+                ? Center(
                     child: Padding(
                       padding: EdgeInsets.all(32),
                       child: Text('Sin resultados',
@@ -691,14 +691,14 @@ class _ProductoPickerState extends State<_ProductoPicker> {
                         leading: CircleAvatar(
                           radius: 18,
                           backgroundColor: AppColors.primarySurface,
-                          child: const Icon(Icons.inventory_2_outlined, size: 16, color: AppColors.primary),
+                          child: Icon(Icons.inventory_2_outlined, size: 16, color: AppColors.primary),
                         ),
                         title: Text(p.nombre,
                             style: const TextStyle(fontFamily: 'Poppins', fontSize: 14, fontWeight: FontWeight.w500)),
                         subtitle: Text('RD\$ ${p.precioVenta.toStringAsFixed(2)}',
-                            style: const TextStyle(fontFamily: 'Poppins', fontSize: 12, color: AppColors.primary)),
+                            style: TextStyle(fontFamily: 'Poppins', fontSize: 12, color: AppColors.primary)),
                         trailing: Text('Stock: ${p.stockActual.toStringAsFixed(0)}',
-                            style: const TextStyle(fontFamily: 'Poppins', fontSize: 11, color: AppColors.textMuted)),
+                            style: TextStyle(fontFamily: 'Poppins', fontSize: 11, color: AppColors.textMuted)),
                         onTap: () => Navigator.pop(
                           context,
                           _LineaApartado(

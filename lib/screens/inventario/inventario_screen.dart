@@ -125,7 +125,7 @@ class _InventarioScreenState extends State<InventarioScreen>
           _buildResumenStock(),
           Expanded(
             child: _loading
-                ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+                ? Center(child: CircularProgressIndicator(color: AppColors.primary))
                 : _filtrados.isEmpty
                     ? _buildEmpty()
                     : RefreshIndicator(
@@ -157,10 +157,10 @@ class _InventarioScreenState extends State<InventarioScreen>
             onChanged: (_) => setState(_aplicarFiltros),
             decoration: InputDecoration(
               hintText: 'Buscar producto o código...',
-              prefixIcon: const Icon(Icons.search_rounded, color: AppColors.textMuted),
+              prefixIcon: Icon(Icons.search_rounded, color: AppColors.textMuted),
               suffixIcon: _searchCtrl.text.isNotEmpty
                   ? IconButton(
-                      icon: const Icon(Icons.clear_rounded, color: AppColors.textMuted),
+                      icon: Icon(Icons.clear_rounded, color: AppColors.textMuted),
                       onPressed: () {
                         _searchCtrl.clear();
                         setState(_aplicarFiltros);
@@ -270,17 +270,17 @@ class _InventarioScreenState extends State<InventarioScreen>
               color: AppColors.primary.withValues(alpha: 0.08),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.inventory_2_outlined,
+            child: Icon(Icons.inventory_2_outlined,
                 size: 42, color: AppColors.primary),
           ),
           const SizedBox(height: 16),
-          const Text(
+          Text(
             'Tu inventario está vacío',
             style: TextStyle(fontFamily: 'Poppins', fontSize: 18,
                 fontWeight: FontWeight.w700, color: AppColors.textPrimary),
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'Empieza en segundos: marca los productos que vendes de nuestra lista, '
             'o agrégalos uno por uno.',
             textAlign: TextAlign.center,
@@ -298,7 +298,7 @@ class _InventarioScreenState extends State<InventarioScreen>
                 if (ok == true) _cargarProductos();
               },
               icon: const Icon(Icons.bolt_rounded, size: 20),
-              label: const Text('Carga rápida de colmado',
+              label: const Text('Carga rápida de productos',
                   style: TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w700, fontSize: 14)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
@@ -319,7 +319,7 @@ class _InventarioScreenState extends State<InventarioScreen>
                   style: TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w600, fontSize: 14)),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.primary,
-                side: const BorderSide(color: AppColors.primary),
+                side: BorderSide(color: AppColors.primary),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               ),
             ),
@@ -355,13 +355,14 @@ class _FiltroChip extends StatelessWidget {
   final String value;
   final String selected;
   final Function(String) onTap;
-  final Color color;
+  final Color? _color;
+  Color get color => _color ?? AppColors.primary; // se adapta al modo oscuro
 
   const _FiltroChip({
     required this.label, required this.value,
     required this.selected, required this.onTap,
-    this.color = AppColors.primary,
-  });
+    Color? color,
+  }) : _color = color;
 
   @override
   Widget build(BuildContext context) {
@@ -407,7 +408,7 @@ class _ResumenItem extends StatelessWidget {
           Text(valor, style: TextStyle(fontFamily: 'Poppins', fontSize: 22,
               fontWeight: FontWeight.w700, color: color)),
           const SizedBox(height: 2),
-          Text(label, style: const TextStyle(fontFamily: 'Poppins',
+          Text(label, style: TextStyle(fontFamily: 'Poppins',
               fontSize: 11, color: AppColors.textMuted)),
         ],
       ),
@@ -473,16 +474,16 @@ class _ProductoTile extends StatelessWidget {
                               fit: BoxFit.cover,
                               memCacheWidth: 200,
                               fadeInDuration: const Duration(milliseconds: 150),
-                              errorWidget: (_, __, ___) => const Icon(
+                              errorWidget: (_, __, ___) => Icon(
                                   Icons.inventory_2_rounded,
                                   color: AppColors.colorInventario, size: 26))
                           : Image.file(File(producto.fotoUrl!),
                               fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => const Icon(
+                              errorBuilder: (_, __, ___) => Icon(
                                   Icons.inventory_2_rounded,
                                   color: AppColors.colorInventario, size: 26)),
                     )
-                  : const Icon(Icons.inventory_2_rounded,
+                  : Icon(Icons.inventory_2_rounded,
                       color: AppColors.colorInventario, size: 26),
             ),
             const SizedBox(width: 14),
@@ -491,7 +492,7 @@ class _ProductoTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(producto.nombre,
-                      style: const TextStyle(fontFamily: 'Poppins',
+                      style: TextStyle(fontFamily: 'Poppins',
                           fontSize: 14, fontWeight: FontWeight.w600,
                           color: AppColors.textPrimary)),
                   const SizedBox(height: 4),
@@ -502,7 +503,7 @@ class _ProductoTile extends StatelessWidget {
                           producto.controlaStock
                               ? AppFormatters.stock(producto.stockActual, producto.unidad)
                               : 'Sin contar cantidad',
-                          style: const TextStyle(fontFamily: 'Poppins',
+                          style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 12, color: AppColors.textMuted),
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
@@ -533,7 +534,7 @@ class _ProductoTile extends StatelessWidget {
                 children: [
                   Text(
                     AppFormatters.moneda(producto.precioVenta),
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 13, fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary),
                     overflow: TextOverflow.ellipsis,
@@ -542,7 +543,7 @@ class _ProductoTile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     'Costo: ${AppFormatters.moneda(producto.precioCompra)}',
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 10, color: AppColors.textMuted),
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
@@ -559,12 +560,12 @@ class _ProductoTile extends StatelessWidget {
                   color: AppColors.colorInventario.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(Icons.tune_rounded,
+                child: Icon(Icons.tune_rounded,
                     color: AppColors.colorInventario, size: 18),
               ),
             ),
             const SizedBox(width: 6),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted, size: 20),
+            Icon(Icons.chevron_right_rounded, color: AppColors.textMuted, size: 20),
           ],
         ),
       ),

@@ -371,7 +371,7 @@ class _VitrinaQrScreenState extends State<VitrinaQrScreen> {
         ]),
       ),
       bottomNavigationBar: _procesando
-          ? const SizedBox(
+          ? SizedBox(
               height: 4,
               child: LinearProgressIndicator(
                   backgroundColor: Color(0xFFE8F7F2),

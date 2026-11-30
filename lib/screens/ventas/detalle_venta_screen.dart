@@ -219,20 +219,20 @@ class _DetalleVentaScreenState extends State<DetalleVentaScreen> {
         ),
         const SizedBox(height: 12),
         Text(venta.numeroFormateado,
-            style: const TextStyle(fontFamily: 'Poppins',
+            style: TextStyle(fontFamily: 'Poppins',
                 fontSize: 22, fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary)),
         const SizedBox(height: 4),
         Text(AppFormatters.fechaHora(venta.createdAt),
-            style: const TextStyle(fontFamily: 'Poppins',
+            style: TextStyle(fontFamily: 'Poppins',
                 fontSize: 13, color: AppColors.textMuted)),
         if (venta.clienteNombre != null) ...[
           const SizedBox(height: 8),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            const Icon(Icons.person_outline, size: 14, color: AppColors.textMuted),
+            Icon(Icons.person_outline, size: 14, color: AppColors.textMuted),
             const SizedBox(width: 4),
             Text(venta.clienteNombre!,
-                style: const TextStyle(fontFamily: 'Poppins',
+                style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 13, color: AppColors.textSecondary)),
           ]),
         ],
@@ -250,7 +250,7 @@ class _DetalleVentaScreenState extends State<DetalleVentaScreen> {
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Productos', style: TextStyle(fontFamily: 'Poppins',
+        Text('Productos', style: TextStyle(fontFamily: 'Poppins',
             fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
         const SizedBox(height: 12),
         ...venta.detalles.map((d) => Padding(
@@ -258,15 +258,15 @@ class _DetalleVentaScreenState extends State<DetalleVentaScreen> {
           child: Row(children: [
             Expanded(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(d.nombreProducto, style: const TextStyle(
+              Text(d.nombreProducto, style: TextStyle(
                   fontFamily: 'Poppins', fontSize: 13,
                   fontWeight: FontWeight.w500, color: AppColors.textPrimary)),
               Text('${d.cantidad.toInt()} x ${AppFormatters.moneda(d.precioUnitario)}',
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 11, color: AppColors.textMuted)),
             ])),
             Text(AppFormatters.moneda(d.subtotal),
-                style: const TextStyle(fontFamily: 'Poppins',
+                style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 13, fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary)),
           ]),
@@ -293,10 +293,10 @@ class _DetalleVentaScreenState extends State<DetalleVentaScreen> {
           _FilaTotales('ITBIS (18%)', AppFormatters.moneda(venta.itbis)),
         const Divider(height: 20),
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          const Text('TOTAL', style: TextStyle(fontFamily: 'Poppins',
+          Text('TOTAL', style: TextStyle(fontFamily: 'Poppins',
               fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
           Text(AppFormatters.moneda(venta.total),
-              style: const TextStyle(fontFamily: 'Poppins',
+              style: TextStyle(fontFamily: 'Poppins',
                   fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.primary)),
         ]),
       ]),
@@ -340,7 +340,7 @@ class _DetalleVentaScreenState extends State<DetalleVentaScreen> {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.danger.withValues(alpha: 0.3)),
       ),
-      child: const Row(children: [
+      child: Row(children: [
         Icon(Icons.warning_rounded, color: AppColors.danger),
         SizedBox(width: 10),
         Text('Esta venta fue anulada',
@@ -358,7 +358,7 @@ class _FilaTotales extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-      Text(label, style: const TextStyle(fontFamily: 'Poppins',
+      Text(label, style: TextStyle(fontFamily: 'Poppins',
           fontSize: 13, color: AppColors.textSecondary)),
       Text(valor, style: TextStyle(fontFamily: 'Poppins',
           fontSize: 13, fontWeight: FontWeight.w600,

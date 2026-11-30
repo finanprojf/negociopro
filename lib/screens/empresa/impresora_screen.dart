@@ -126,14 +126,14 @@ class _ImpresoraScreenState extends State<ImpresoraScreen> {
                             color: AppColors.primary.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: const Icon(Icons.print_rounded,
+                          child: Icon(Icons.print_rounded,
                               color: AppColors.primary, size: 24),
                         ),
                         const SizedBox(width: 12),
                         Expanded(child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('Impresora guardada',
+                            Text('Impresora guardada',
                                 style: TextStyle(fontFamily: 'Poppins',
                                     fontSize: 12, color: AppColors.primary,
                                     fontWeight: FontWeight.w600)),
@@ -141,7 +141,7 @@ class _ImpresoraScreenState extends State<ImpresoraScreen> {
                                 style: const TextStyle(fontFamily: 'Poppins',
                                     fontSize: 15, fontWeight: FontWeight.w700)),
                             Text(macGuardada,
-                                style: const TextStyle(fontFamily: 'Poppins',
+                                style: TextStyle(fontFamily: 'Poppins',
                                     fontSize: 11, color: AppColors.textMuted)),
                           ],
                         )),
@@ -178,12 +178,12 @@ class _ImpresoraScreenState extends State<ImpresoraScreen> {
                 ],
 
                 // ── Lista de dispositivos ──────────────────────
-                const Text('Dispositivos Bluetooth vinculados',
+                Text('Dispositivos Bluetooth vinculados',
                     style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 13, fontWeight: FontWeight.w700,
                         color: AppColors.textSecondary)),
                 const SizedBox(height: 4),
-                const Text(
+                Text(
                     'Vincula la impresora en Ajustes → Bluetooth del teléfono primero, luego selecciónala aquí.',
                     style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 12, color: AppColors.textMuted)),
@@ -201,13 +201,13 @@ class _ImpresoraScreenState extends State<ImpresoraScreen> {
                       Icon(Icons.bluetooth_disabled_rounded,
                           size: 48, color: AppColors.danger.withValues(alpha: 0.6)),
                       const SizedBox(height: 12),
-                      const Text('Bluetooth apagado',
+                      Text('Bluetooth apagado',
                           textAlign: TextAlign.center,
                           style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 14, fontWeight: FontWeight.w700,
                               color: AppColors.danger)),
                       const SizedBox(height: 6),
-                      const Text(
+                      Text(
                           'Activa el Bluetooth en tu teléfono y toca el botón ↻ para actualizar.',
                           textAlign: TextAlign.center,
                           style: TextStyle(fontFamily: 'Poppins',
@@ -226,12 +226,12 @@ class _ImpresoraScreenState extends State<ImpresoraScreen> {
                       Icon(Icons.bluetooth_disabled_rounded,
                           size: 48, color: AppColors.textMuted.withValues(alpha: 0.5)),
                       const SizedBox(height: 12),
-                      const Text('No hay dispositivos Bluetooth vinculados',
+                      Text('No hay dispositivos Bluetooth vinculados',
                           textAlign: TextAlign.center,
                           style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 14, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
-                      const Text(
+                      Text(
                           'Ve a Ajustes → Bluetooth en tu teléfono, activa la impresora y vincúlala. Luego regresa aquí y toca ↻.',
                           textAlign: TextAlign.center,
                           style: TextStyle(fontFamily: 'Poppins',
@@ -267,10 +267,10 @@ class _ImpresoraScreenState extends State<ImpresoraScreen> {
                                   fontWeight: esActual ? FontWeight.w700 : FontWeight.w500,
                                   fontSize: 14)),
                           subtitle: Text(imp.macAdress,
-                              style: const TextStyle(fontFamily: 'Poppins',
+                              style: TextStyle(fontFamily: 'Poppins',
                                   fontSize: 11, color: AppColors.textMuted)),
                           trailing: esActual
-                              ? const Chip(
+                              ? Chip(
                                   label: Text('Seleccionada',
                                       style: TextStyle(fontFamily: 'Poppins',
                                           fontSize: 11, color: AppColors.primary,

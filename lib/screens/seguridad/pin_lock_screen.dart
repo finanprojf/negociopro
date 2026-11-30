@@ -61,7 +61,7 @@ class _PinLockScreenState extends State<PinLockScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F7B5B),
+      backgroundColor: const Color(0xFF4F46E5),
       body: SafeArea(
         child: Column(children: [
           const SizedBox(height: 60),

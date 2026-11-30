@@ -167,7 +167,7 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
 
   void _avisarNoGuardado() {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text('No se pudo guardar. Revisa tu conexión a internet.'),
       backgroundColor: AppColors.danger,
     ));
@@ -319,7 +319,7 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
         child: Row(children: [
-          const Icon(Icons.attach_money_rounded, size: 16, color: AppColors.textMuted),
+          Icon(Icons.attach_money_rounded, size: 16, color: AppColors.textMuted),
           const SizedBox(width: 6),
           Text('Mostrar precios al cliente',
               style: GoogleFonts.poppins(fontSize: 12.5, color: AppColors.textSecondary)),
@@ -336,7 +336,7 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
         child: Row(children: [
-          const Icon(Icons.chat_rounded, size: 16, color: AppColors.textMuted),
+          Icon(Icons.chat_rounded, size: 16, color: AppColors.textMuted),
           const SizedBox(width: 6),
           Text('Permitir envío por WhatsApp',
               style: GoogleFonts.poppins(fontSize: 12.5, color: AppColors.textSecondary)),
@@ -353,7 +353,7 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
         child: Row(children: [
-          const Icon(Icons.print_rounded, size: 16, color: AppColors.textMuted),
+          Icon(Icons.print_rounded, size: 16, color: AppColors.textMuted),
           const SizedBox(width: 6),
           Text('Permitir envío a cocina / imprimir',
               style: GoogleFonts.poppins(fontSize: 12.5, color: AppColors.textSecondary)),
@@ -370,7 +370,7 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
         child: Row(children: [
-          const Icon(Icons.person_outline_rounded, size: 16, color: AppColors.textMuted),
+          Icon(Icons.person_outline_rounded, size: 16, color: AppColors.textMuted),
           const SizedBox(width: 6),
           Text('Permitir "Mostrar al mesero"',
               style: GoogleFonts.poppins(fontSize: 12.5, color: AppColors.textSecondary)),
@@ -608,7 +608,7 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
             border: Border.all(color: AppColors.cardBorder),
           ),
           child: Row(children: [
-            const Icon(Icons.info_outline_rounded,
+            Icon(Icons.info_outline_rounded,
                 color: AppColors.primary, size: 22),
             const SizedBox(width: 12),
             Expanded(
@@ -636,7 +636,7 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
               border: Border.all(color: AppColors.cardBorder),
             ),
             child: Row(children: [
-              const Icon(Icons.link_rounded,
+              Icon(Icons.link_rounded,
                   color: AppColors.primary, size: 20),
               const SizedBox(width: 10),
               Expanded(
@@ -645,7 +645,7 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
                         fontSize: 11.5, color: AppColors.primary),
                     overflow: TextOverflow.ellipsis),
               ),
-              const Icon(Icons.copy_rounded,
+              Icon(Icons.copy_rounded,
                   size: 18, color: AppColors.textMuted),
             ]),
           ),
@@ -666,7 +666,7 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.surface,
                 foregroundColor: AppColors.textPrimary,
-                side: const BorderSide(color: AppColors.cardBorder),
+                side: BorderSide(color: AppColors.cardBorder),
                 padding: const EdgeInsets.symmetric(vertical: 13),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12)),
@@ -713,7 +713,7 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
                 style: GoogleFonts.poppins(fontWeight: FontWeight.w600)),
             style: OutlinedButton.styleFrom(
               foregroundColor: AppColors.primary,
-              side: const BorderSide(color: AppColors.primary),
+              side: BorderSide(color: AppColors.primary),
               padding: const EdgeInsets.symmetric(vertical: 13),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12)),
@@ -905,7 +905,7 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
                     color: isSelected ? AppColors.primary : Colors.grey,
                   ),
                 ),
-                trailing: isSelected ? const Icon(Icons.check_circle_rounded, color: AppColors.primary) : null,
+                trailing: isSelected ? Icon(Icons.check_circle_rounded, color: AppColors.primary) : null,
                 onTap: () async {
                   Navigator.pop(ctx);
                   ScaffoldMessenger.of(context).showSnackBar(

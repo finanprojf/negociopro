@@ -141,7 +141,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
               child: const Text('No, cancelar')),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Sí, eliminar',
+            child: Text('Sí, eliminar',
                 style: TextStyle(color: AppColors.danger, fontWeight: FontWeight.w700)),
           ),
         ],
@@ -157,14 +157,14 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
       }
       _cargar();
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Fiado eliminado'),
           backgroundColor: AppColors.success,
         ));
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Error al eliminar'),
           backgroundColor: AppColors.danger,
         ));
@@ -201,7 +201,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
         ),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+          ? Center(child: CircularProgressIndicator(color: AppColors.primary))
           : _fiados.isEmpty
               ? _buildEmpty()
               : Column(children: [
@@ -233,12 +233,12 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
           Expanded(child: Column(
             crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(widget.cliente.nombre,
-                style: const TextStyle(fontFamily: 'Poppins',
+                style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 16, fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary)),
             if (widget.cliente.telefono != null)
               Text(widget.cliente.telefono!,
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 13, color: AppColors.textSecondary)),
           ])),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -259,13 +259,13 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
             Expanded(
               child: OutlinedButton.icon(
                 onPressed: () => _mostrarAbono(monto: null),
-                icon: const Icon(Icons.payments_rounded,
+                icon: Icon(Icons.payments_rounded,
                     color: AppColors.colorFiado, size: 18),
-                label: const Text('Abonar',
+                label: Text('Abonar',
                     style: TextStyle(fontFamily: 'Poppins',
                         fontWeight: FontWeight.w600, color: AppColors.colorFiado)),
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: AppColors.colorFiado),
+                  side: BorderSide(color: AppColors.colorFiado),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
               ),
@@ -333,7 +333,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
               child: Column(children: [
                 Row(children: [
                   Text(AppFormatters.fecha(DateTime.parse(f['created_at'])),
-                      style: const TextStyle(fontFamily: 'Poppins',
+                      style: TextStyle(fontFamily: 'Poppins',
                           fontSize: 12, color: AppColors.textMuted)),
                   const Spacer(),
                   Container(
@@ -346,7 +346,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                   const SizedBox(width: 8),
                   GestureDetector(
                     onTap: () => _eliminarFiado(f),
-                    child: const Icon(Icons.delete_outline_rounded,
+                    child: Icon(Icons.delete_outline_rounded,
                         color: AppColors.textMuted, size: 18),
                   ),
                 ]),
@@ -369,14 +369,14 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                             final precio = (d['precio_unitario'] as num? ?? 0).toDouble();
                             return Text(
                               '• $nombre x${cantidad.toStringAsFixed(0)} — ${AppFormatters.moneda(precio * cantidad)}',
-                              style: const TextStyle(fontFamily: 'Poppins',
+                              style: TextStyle(fontFamily: 'Poppins',
                                   fontSize: 11, color: AppColors.textSecondary),
                             );
                           }).toList(),
                         )
                       : Text(
                           f['notas'] as String,
-                          style: const TextStyle(fontFamily: 'Poppins',
+                          style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 11, color: AppColors.textSecondary,
                               fontStyle: FontStyle.italic),
                         ),
@@ -402,13 +402,13 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
             ),
             if (estado == 'activo')
               Container(
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                     border: Border(top: BorderSide(color: AppColors.cardBorder))),
                 child: TextButton.icon(
                   onPressed: () => _mostrarAbonoFiado(f),
-                  icon: const Icon(Icons.payments_rounded,
+                  icon: Icon(Icons.payments_rounded,
                       size: 16, color: AppColors.colorFiado),
-                  label: const Text('Abonar a este',
+                  label: Text('Abonar a este',
                       style: TextStyle(fontFamily: 'Poppins',
                           fontSize: 13, fontWeight: FontWeight.w600,
                           color: AppColors.colorFiado)),
@@ -425,10 +425,10 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
   Widget _buildEmpty() {
     return Center(child: Column(
       mainAxisAlignment: MainAxisAlignment.center, children: [
-      const Icon(Icons.handshake_outlined, size: 64, color: AppColors.textMuted),
+      Icon(Icons.handshake_outlined, size: 64, color: AppColors.textMuted),
       const SizedBox(height: 16),
       Text('${widget.cliente.nombre} no tiene fiados',
-          style: const TextStyle(fontFamily: 'Poppins',
+          style: TextStyle(fontFamily: 'Poppins',
               fontSize: 16, color: AppColors.textMuted)),
     ]));
   }
@@ -454,7 +454,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
               bottom: MediaQuery.of(ctx).viewInsets.bottom + MediaQuery.of(ctx).padding.bottom + 24,
               top: 24, left: 24, right: 24,
             ),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             ),
@@ -465,7 +465,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                       fontSize: 18, fontWeight: FontWeight.w700)),
               const SizedBox(height: 4),
               Text('Total pendiente: ${AppFormatters.moneda(_totalPendiente)}',
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 13, color: AppColors.textSecondary)),
               const SizedBox(height: 16),
               TextField(
@@ -491,19 +491,19 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                   ),
                   child: Column(children: [
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      const Text('Se aplica a deuda',
+                      Text('Se aplica a deuda',
                           style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 13, color: AppColors.primary)),
                       Text(AppFormatters.moneda(montoReal),
-                          style: const TextStyle(fontFamily: 'Poppins',
+                          style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 16, fontWeight: FontWeight.w700,
                               color: AppColors.primary)),
                     ]),
                     const SizedBox(height: 8),
-                    const Divider(height: 1, color: AppColors.cardBorder),
+                    Divider(height: 1, color: AppColors.cardBorder),
                     const SizedBox(height: 8),
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      const Text('Le quedan al cliente',
+                      Text('Le quedan al cliente',
                           style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 13, color: AppColors.textSecondary)),
                       Text(
@@ -526,7 +526,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                       border: Border.all(color: AppColors.success.withValues(alpha: 0.5)),
                     ),
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      const Row(children: [
+                      Row(children: [
                         Icon(Icons.currency_exchange_rounded,
                             color: AppColors.success, size: 20),
                         SizedBox(width: 8),
@@ -536,7 +536,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                                 color: AppColors.success)),
                       ]),
                       Text(AppFormatters.moneda(vuelto),
-                          style: const TextStyle(fontFamily: 'Poppins',
+                          style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 22, fontWeight: FontWeight.w800,
                               color: AppColors.success)),
                     ]),
@@ -576,7 +576,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                       useSafeArea: true,
       builder: (sheetCtx) => Container(
                         padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: AppColors.surface,
                           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
                         ),
@@ -585,9 +585,9 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                             margin: const EdgeInsets.only(bottom: 16),
                             decoration: BoxDecoration(color: AppColors.cardBorder,
                                 borderRadius: BorderRadius.circular(2))),
-                          const Icon(Icons.receipt_long_rounded, color: AppColors.success, size: 40),
+                          Icon(Icons.receipt_long_rounded, color: AppColors.success, size: 40),
                           const SizedBox(height: 12),
-                          const Text('Comprobante de abono',
+                          Text('Comprobante de abono',
                               style: TextStyle(fontFamily: 'Poppins', fontSize: 16,
                                   fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                           const SizedBox(height: 4),
@@ -621,12 +621,12 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                           SizedBox(
                             width: double.infinity, height: 50,
                             child: OutlinedButton.icon(
-                              icon: const Icon(Icons.print_rounded, color: AppColors.success),
-                              label: const Text('Imprimir recibo',
+                              icon: Icon(Icons.print_rounded, color: AppColors.success),
+                              label: Text('Imprimir recibo',
                                   style: TextStyle(fontFamily: 'Poppins', fontSize: 14,
                                       fontWeight: FontWeight.w600, color: AppColors.success)),
                               style: OutlinedButton.styleFrom(
-                                  side: const BorderSide(color: AppColors.success),
+                                  side: BorderSide(color: AppColors.success),
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                               onPressed: () {
                                 Navigator.pop(sheetCtx);
@@ -643,7 +643,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                           const SizedBox(height: 10),
                           TextButton(
                             onPressed: () => Navigator.pop(sheetCtx),
-                            child: const Text('No, gracias',
+                            child: Text('No, gracias',
                                 style: TextStyle(fontFamily: 'Poppins', color: AppColors.textMuted)),
                           ),
                         ]),
@@ -684,7 +684,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
               bottom: MediaQuery.of(ctx).viewInsets.bottom + MediaQuery.of(ctx).padding.bottom + 24,
               top: 24, left: 24, right: 24,
             ),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             ),
@@ -695,7 +695,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                       fontSize: 18, fontWeight: FontWeight.w700)),
               const SizedBox(height: 4),
               Text('Pendiente: ${AppFormatters.moneda(saldo)}',
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 13, color: AppColors.textSecondary)),
               const SizedBox(height: 16),
               TextField(
@@ -719,7 +719,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                     decoration: BoxDecoration(color: AppColors.surfaceAlt,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: AppColors.cardBorder)),
-                    child: const Center(child: Text('50%',
+                    child: Center(child: Text('50%',
                         style: TextStyle(fontFamily: 'Poppins',
                             fontWeight: FontWeight.w600, color: AppColors.textSecondary))),
                   ),
@@ -732,7 +732,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                     decoration: BoxDecoration(color: AppColors.surfaceAlt,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: AppColors.cardBorder)),
-                    child: const Center(child: Text('Todo',
+                    child: Center(child: Text('Todo',
                         style: TextStyle(fontFamily: 'Poppins',
                             fontWeight: FontWeight.w600, color: AppColors.textSecondary))),
                   ),
@@ -750,19 +750,19 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                   ),
                   child: Column(children: [
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      const Text('Se aplica a deuda',
+                      Text('Se aplica a deuda',
                           style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 13, color: AppColors.primary)),
                       Text(AppFormatters.moneda(montoReal),
-                          style: const TextStyle(fontFamily: 'Poppins',
+                          style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 16, fontWeight: FontWeight.w700,
                               color: AppColors.primary)),
                     ]),
                     const SizedBox(height: 8),
-                    const Divider(height: 1, color: AppColors.cardBorder),
+                    Divider(height: 1, color: AppColors.cardBorder),
                     const SizedBox(height: 8),
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      const Text('Le quedan al cliente',
+                      Text('Le quedan al cliente',
                           style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 13, color: AppColors.textSecondary)),
                       Text(
@@ -785,7 +785,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                       border: Border.all(color: AppColors.success.withValues(alpha: 0.5)),
                     ),
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      const Row(children: [
+                      Row(children: [
                         Icon(Icons.currency_exchange_rounded,
                             color: AppColors.success, size: 20),
                         SizedBox(width: 8),
@@ -795,7 +795,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                                 color: AppColors.success)),
                       ]),
                       Text(AppFormatters.moneda(vuelto),
-                          style: const TextStyle(fontFamily: 'Poppins',
+                          style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 22, fontWeight: FontWeight.w800,
                               color: AppColors.success)),
                     ]),
@@ -826,7 +826,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                         useSafeArea: true,
       builder: (sheetCtx) => Container(
                           padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             color: AppColors.surface,
                             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
                           ),
@@ -835,9 +835,9 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                               margin: const EdgeInsets.only(bottom: 16),
                               decoration: BoxDecoration(color: AppColors.cardBorder,
                                   borderRadius: BorderRadius.circular(2))),
-                            const Icon(Icons.receipt_long_rounded, color: AppColors.success, size: 40),
+                            Icon(Icons.receipt_long_rounded, color: AppColors.success, size: 40),
                             const SizedBox(height: 12),
-                            const Text('Comprobante de abono',
+                            Text('Comprobante de abono',
                                 style: TextStyle(fontFamily: 'Poppins', fontSize: 16,
                                     fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
                             const SizedBox(height: 4),
@@ -870,12 +870,12 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                             SizedBox(
                               width: double.infinity, height: 50,
                               child: OutlinedButton.icon(
-                                icon: const Icon(Icons.print_rounded, color: AppColors.success),
-                                label: const Text('Imprimir recibo',
+                                icon: Icon(Icons.print_rounded, color: AppColors.success),
+                                label: Text('Imprimir recibo',
                                     style: TextStyle(fontFamily: 'Poppins', fontSize: 14,
                                         fontWeight: FontWeight.w600, color: AppColors.success)),
                                 style: OutlinedButton.styleFrom(
-                                    side: const BorderSide(color: AppColors.success),
+                                    side: BorderSide(color: AppColors.success),
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                                 onPressed: () {
                                   Navigator.pop(sheetCtx);
@@ -891,7 +891,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                             const SizedBox(height: 10),
                             TextButton(
                               onPressed: () => Navigator.pop(sheetCtx),
-                              child: const Text('No, gracias',
+                              child: Text('No, gracias',
                                   style: TextStyle(fontFamily: 'Poppins', color: AppColors.textMuted)),
                             ),
                           ]),
@@ -959,7 +959,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
         useSafeArea: true,
       builder: (_) => Container(
           height: MediaQuery.of(context).size.height * 0.6,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
@@ -967,21 +967,21 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               child: Row(children: [
-                const Icon(Icons.history_rounded, color: AppColors.colorFiado),
+                Icon(Icons.history_rounded, color: AppColors.colorFiado),
                 const SizedBox(width: 10),
                 const Text('Historial de pagos',
                     style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 16, fontWeight: FontWeight.w700)),
                 const Spacer(),
                 Text('${res.length} pagos',
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 13, color: AppColors.textMuted)),
               ]),
             ),
             const Divider(height: 1),
             Expanded(
               child: res.isEmpty
-                  ? const Center(child: Text('Sin pagos registrados',
+                  ? Center(child: Text('Sin pagos registrados',
                       style: TextStyle(fontFamily: 'Poppins',
                           color: AppColors.textMuted)))
                   : ListView.separated(
@@ -996,7 +996,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                               decoration: BoxDecoration(
                                   color: AppColors.successSurface,
                                   borderRadius: BorderRadius.circular(10)),
-                              child: const Icon(Icons.payments_rounded,
+                              child: Icon(Icons.payments_rounded,
                                   color: AppColors.success, size: 20)),
                           const SizedBox(width: 12),
                           Expanded(child: Column(
@@ -1004,14 +1004,14 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                             children: [
                             Text(AppFormatters.fechaHora(
                                 DateTime.parse(p['created_at'])),
-                                style: const TextStyle(fontFamily: 'Poppins',
+                                style: TextStyle(fontFamily: 'Poppins',
                                     fontSize: 12, color: AppColors.textMuted)),
                             Text(p['metodo_pago'] ?? 'efectivo',
-                                style: const TextStyle(fontFamily: 'Poppins',
+                                style: TextStyle(fontFamily: 'Poppins',
                                     fontSize: 12, color: AppColors.textSecondary)),
                           ])),
                           Text(AppFormatters.moneda(monto),
-                              style: const TextStyle(fontFamily: 'Poppins',
+                              style: TextStyle(fontFamily: 'Poppins',
                                   fontSize: 15, fontWeight: FontWeight.w700,
                                   color: AppColors.success)),
                           const SizedBox(width: 6),
@@ -1031,7 +1031,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                                 color: AppColors.colorFiado.withValues(alpha: 0.08),
                                 borderRadius: BorderRadius.circular(8),
                               ),
-                              child: const Icon(Icons.share_rounded,
+                              child: Icon(Icons.share_rounded,
                                   color: AppColors.colorFiado, size: 16),
                             ),
                           ),
@@ -1054,7 +1054,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                                       child: const Text('No')),
                                     TextButton(
                                       onPressed: () => Navigator.pop(context, true),
-                                      child: const Text('Sí, cancelar',
+                                      child: Text('Sí, cancelar',
                                           style: TextStyle(color: AppColors.danger,
                                               fontWeight: FontWeight.w700))),
                                   ],
@@ -1079,7 +1079,7 @@ class _FiadoClienteScreenState extends State<FiadoClienteScreen> {
                                 color: AppColors.dangerSurface,
                                 borderRadius: BorderRadius.circular(8),
                               ),
-                              child: const Icon(Icons.undo_rounded,
+                              child: Icon(Icons.undo_rounded,
                                   color: AppColors.danger, size: 16),
                             ),
                           ),
@@ -1099,7 +1099,7 @@ class _Col extends StatelessWidget {
   const _Col(this.label, this.valor, this.color);
   @override
   Widget build(BuildContext context) => Column(children: [
-    Text(label, style: const TextStyle(fontFamily: 'Poppins',
+    Text(label, style: TextStyle(fontFamily: 'Poppins',
         fontSize: 11, color: AppColors.textMuted)),
     const SizedBox(height: 2),
     Text(valor, style: TextStyle(fontFamily: 'Poppins',

@@ -137,7 +137,7 @@ if (mounted) {
                 _buildSeccion('Tu negocio'),
                 const SizedBox(height: 12),
                 _buildCampo(_nombreNegocioCtrl, 'Nombre del negocio',
-                    Icons.store_outlined, 'Ej: Colmado La Esperanza'),
+                    Icons.store_outlined, 'Ej: Tienda La Esperanza'),
                 const SizedBox(height: 16),
                 _buildSelectorPais(),
                 const SizedBox(height: 10),
@@ -184,7 +184,7 @@ if (mounted) {
               child: const Icon(Icons.store_rounded, color: Colors.white, size: 26),
             ),
             const SizedBox(width: 14),
-            const Column(
+            Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
@@ -209,7 +209,7 @@ if (mounted) {
           ],
         ),
         const SizedBox(height: 20),
-        const Text(
+        Text(
           'Registra tu negocio gratis',
           style: TextStyle(
             fontFamily: 'Poppins',
@@ -219,7 +219,7 @@ if (mounted) {
           ),
         ),
         const SizedBox(height: 6),
-        const Text(
+        Text(
           'Comienza a gestionar tu negocio en minutos',
           style: TextStyle(
             fontFamily: 'Poppins',
@@ -234,7 +234,7 @@ if (mounted) {
   Widget _buildSeccion(String titulo) {
     return Text(
       titulo.toUpperCase(),
-      style: const TextStyle(
+      style: TextStyle(
         fontFamily: 'Poppins',
         fontSize: 11,
         fontWeight: FontWeight.w700,
@@ -268,7 +268,7 @@ if (mounted) {
       style: const TextStyle(fontFamily: 'Poppins', fontSize: 15),
       decoration: InputDecoration(
         labelText: 'Contraseña',
-        prefixIcon: const Icon(Icons.lock_outlined, color: AppColors.textMuted),
+        prefixIcon: Icon(Icons.lock_outlined, color: AppColors.textMuted),
         suffixIcon: IconButton(
           icon: Icon(
             _verPass ? Icons.visibility_off_outlined : Icons.visibility_outlined,
@@ -290,7 +290,7 @@ if (mounted) {
       controller: _confirmPassCtrl,
       obscureText: !_verPass,
       style: const TextStyle(fontFamily: 'Poppins', fontSize: 15),
-      decoration: const InputDecoration(
+      decoration: InputDecoration(
         labelText: 'Confirmar contraseña',
         prefixIcon: Icon(Icons.lock_outlined, color: AppColors.textMuted),
       ),
@@ -325,7 +325,7 @@ if (mounted) {
       child: Wrap(
         alignment: WrapAlignment.center,
         children: [
-          const Text(
+          Text(
             'Al registrarte aceptas nuestros ',
             textAlign: TextAlign.center,
             style: TextStyle(fontFamily: 'Poppins', fontSize: 12, color: AppColors.textMuted),
@@ -335,13 +335,13 @@ if (mounted) {
               final uri = Uri.parse('https://vitrina-web-beta.vercel.app/privacidad');
               try { await launchUrl(uri, mode: LaunchMode.externalApplication); } catch (_) {}
             },
-            child: const Text(
+            child: Text(
               'Términos de uso',
               style: TextStyle(fontFamily: 'Poppins', fontSize: 12,
                   color: AppColors.primary, decoration: TextDecoration.underline),
             ),
           ),
-          const Text(
+          Text(
             ' y ',
             style: TextStyle(fontFamily: 'Poppins', fontSize: 12, color: AppColors.textMuted),
           ),
@@ -350,7 +350,7 @@ if (mounted) {
               final uri = Uri.parse('https://vitrina-web-beta.vercel.app/privacidad');
               try { await launchUrl(uri, mode: LaunchMode.externalApplication); } catch (_) {}
             },
-            child: const Text(
+            child: Text(
               'Política de privacidad.',
               style: TextStyle(fontFamily: 'Poppins', fontSize: 12,
                   color: AppColors.primary, decoration: TextDecoration.underline),
@@ -390,7 +390,7 @@ if (mounted) {
       controller: _telefonoCtrl,
       keyboardType: TextInputType.phone,
       style: const TextStyle(fontFamily: 'Poppins', fontSize: 14),
-      decoration: const InputDecoration(
+      decoration: InputDecoration(
         labelText: 'Teléfono',
         prefixIcon: Icon(Icons.phone_outlined),
         hintText: 'Ej: 8091234567',

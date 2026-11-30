@@ -80,7 +80,7 @@ void _mostrarHistorial() async {
       builder: (ctx) => StatefulBuilder(
           builder: (ctx2, setModal) => Container(
             height: MediaQuery.of(context).size.height * 0.62,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             ),
@@ -88,21 +88,21 @@ void _mostrarHistorial() async {
               Container(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
                 child: Row(children: [
-                  const Icon(Icons.history_rounded, color: AppColors.colorApartados),
+                  Icon(Icons.history_rounded, color: AppColors.colorApartados),
                   const SizedBox(width: 10),
                   const Text('Historial de pagos',
                       style: TextStyle(fontFamily: 'Poppins',
                           fontSize: 16, fontWeight: FontWeight.w700)),
                   const Spacer(),
                   Text('${res.length} pagos',
-                      style: const TextStyle(fontFamily: 'Poppins',
+                      style: TextStyle(fontFamily: 'Poppins',
                           fontSize: 12, color: AppColors.textMuted)),
                 ]),
               ),
               const Divider(height: 1),
               Expanded(
                 child: res.isEmpty
-                    ? const Center(child: Text('Sin pagos registrados',
+                    ? Center(child: Text('Sin pagos registrados',
                         style: TextStyle(fontFamily: 'Poppins',
                             color: AppColors.textMuted)))
                     : ListView.separated(
@@ -139,7 +139,7 @@ void _mostrarHistorial() async {
                               children: [
                               Row(children: [
                                 Expanded(child: Text(descripcion,
-                                    style: const TextStyle(fontFamily: 'Poppins',
+                                    style: TextStyle(fontFamily: 'Poppins',
                                         fontSize: 13, fontWeight: FontWeight.w600,
                                         color: AppColors.textPrimary),
                                     maxLines: 1, overflow: TextOverflow.ellipsis)),
@@ -161,16 +161,16 @@ void _mostrarHistorial() async {
                               ]),
                               Text(AppFormatters.fechaHora(
                                   DateTime.parse(p['created_at'])),
-                                  style: const TextStyle(fontFamily: 'Poppins',
+                                  style: TextStyle(fontFamily: 'Poppins',
                                       fontSize: 11, color: AppColors.textMuted)),
                             ])),
                             Text(AppFormatters.moneda((p['monto'] as num).toDouble()),
-                                style: const TextStyle(fontFamily: 'Poppins',
+                                style: TextStyle(fontFamily: 'Poppins',
                                     fontSize: 14, fontWeight: FontWeight.w700,
                                     color: AppColors.colorApartados)),
                             const SizedBox(width: 4),
                             IconButton(
-                              icon: const Icon(Icons.share_rounded,
+                              icon: Icon(Icons.share_rounded,
                                   color: AppColors.colorApartados, size: 20),
                               tooltip: 'Compartir comprobante',
                               padding: EdgeInsets.zero,
@@ -187,7 +187,7 @@ void _mostrarHistorial() async {
                               },
                             ),
                             IconButton(
-                              icon: const Icon(Icons.delete_outline_rounded,
+                              icon: Icon(Icons.delete_outline_rounded,
                                   color: AppColors.danger, size: 20),
                               tooltip: 'Cancelar abono',
                               padding: EdgeInsets.zero,
@@ -207,7 +207,7 @@ void _mostrarHistorial() async {
                                       TextButton(onPressed: () => Navigator.pop(_, false),
                                           child: const Text('No')),
                                       TextButton(onPressed: () => Navigator.pop(_, true),
-                                          child: const Text('Eliminar',
+                                          child: Text('Eliminar',
                                               style: TextStyle(color: AppColors.danger))),
                                     ],
                                   ),
@@ -339,12 +339,12 @@ void _mostrarHistorial() async {
             Expanded(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(widget.cliente.nombre,
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 16, fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary)),
               const SizedBox(height: 4),
               Text('Total pendiente: ${AppFormatters.moneda(_totalPendiente)}',
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 13, color: AppColors.colorApartados,
                       fontWeight: FontWeight.w600)),
             ])),
@@ -352,15 +352,15 @@ void _mostrarHistorial() async {
         ),
         Expanded(
           child: _loading
-              ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+              ? Center(child: CircularProgressIndicator(color: AppColors.primary))
               : _apartados.isEmpty
                   ? Center(child: Column(
                       mainAxisAlignment: MainAxisAlignment.center, children: [
-                      const Icon(Icons.bookmark_border_rounded,
+                      Icon(Icons.bookmark_border_rounded,
                           size: 64, color: AppColors.textMuted),
                       const SizedBox(height: 16),
                       Text('${widget.cliente.nombre} no tiene apartados',
-                          style: const TextStyle(fontFamily: 'Poppins',
+                          style: TextStyle(fontFamily: 'Poppins',
                               fontSize: 16, color: AppColors.textMuted)),
                     ]))
                   : ListView.separated(
@@ -420,7 +420,7 @@ class _ApartadoCard extends StatelessWidget {
           child: Column(children: [
             Row(children: [
               Expanded(child: Text(apartado.descripcion,
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 14, fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary))),
               Container(
@@ -434,26 +434,26 @@ class _ApartadoCard extends StatelessWidget {
             const SizedBox(height: 12),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Total', style: TextStyle(fontFamily: 'Poppins',
+                Text('Total', style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 11, color: AppColors.textMuted)),
                 Text(AppFormatters.moneda(apartado.montoTotal),
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 14, fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary)),
               ]),
               Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                const Text('Pagado', style: TextStyle(fontFamily: 'Poppins',
+                Text('Pagado', style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 11, color: AppColors.textMuted)),
                 Text(AppFormatters.moneda(apartado.montoPagado),
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 14, fontWeight: FontWeight.w600,
                         color: AppColors.success)),
               ]),
               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                const Text('Pendiente', style: TextStyle(fontFamily: 'Poppins',
+                Text('Pendiente', style: TextStyle(fontFamily: 'Poppins',
                     fontSize: 11, color: AppColors.textMuted)),
                 Text(AppFormatters.moneda(apartado.saldoPendiente),
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 14, fontWeight: FontWeight.w600,
                         color: AppColors.colorApartados)),
               ]),
@@ -472,28 +472,28 @@ class _ApartadoCard extends StatelessWidget {
             if (apartado.fechaEstimada != null) ...[
               const SizedBox(height: 8),
               Row(children: [
-                const Icon(Icons.calendar_today_outlined,
+                Icon(Icons.calendar_today_outlined,
                     size: 12, color: AppColors.textMuted),
                 const SizedBox(width: 4),
                 Text('Fecha estimada: ${AppFormatters.fecha(apartado.fechaEstimada)}',
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 11, color: AppColors.textMuted)),
               ]),
             ],
           ]),
         ),
         Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
               border: Border(top: BorderSide(color: AppColors.cardBorder))),
           child: apartado.estaCompletado
               ? Container(
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 12),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.successSurface,
                     borderRadius: BorderRadius.vertical(bottom: Radius.circular(14)),
                   ),
-                  child: const Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                     Icon(Icons.check_circle_rounded, color: AppColors.success, size: 18),
                     SizedBox(width: 6),
                     Text('¡Listo! Cliente puede retirar',
@@ -507,9 +507,9 @@ class _ApartadoCard extends StatelessWidget {
                       Expanded(
                         child: TextButton.icon(
                           onPressed: onAbonar,
-                          icon: const Icon(Icons.payments_rounded,
+                          icon: Icon(Icons.payments_rounded,
                               size: 15, color: AppColors.colorApartados),
-                          label: const Text('Abonar',
+                          label: Text('Abonar',
                               style: TextStyle(fontFamily: 'Poppins',
                                   fontSize: 12, fontWeight: FontWeight.w600,
                                   color: AppColors.colorApartados)),
@@ -520,9 +520,9 @@ class _ApartadoCard extends StatelessWidget {
                       Expanded(
                         child: TextButton.icon(
                           onPressed: onEntregar,
-                          icon: const Icon(Icons.inventory_2_rounded,
+                          icon: Icon(Icons.inventory_2_rounded,
                               size: 15, color: AppColors.success),
-                          label: const Text('Entregar',
+                          label: Text('Entregar',
                               style: TextStyle(fontFamily: 'Poppins',
                                   fontSize: 12, fontWeight: FontWeight.w600,
                                   color: AppColors.success)),

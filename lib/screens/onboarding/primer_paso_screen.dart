@@ -64,7 +64,7 @@ class PrimerPasoScreen extends StatelessWidget {
             _Opcion(
               emoji: '📦',
               titulo: 'Cargar mis productos rápido',
-              subtitulo: 'Marca los que vendes de una lista de productos de colmado.',
+              subtitulo: 'Marca los que vendes de una lista de productos comunes.',
               color: pal.colorInventario,
               onTap: () => _ir(context, const CatalogoRapidoScreen()),
             ),

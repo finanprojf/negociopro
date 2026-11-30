@@ -422,7 +422,7 @@ class _ReportesScreenState extends State<ReportesScreen> {
         ],
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+          ? Center(child: CircularProgressIndicator(color: AppColors.primary))
           : RefreshIndicator(
               onRefresh: _cargarDatos,
               child: SingleChildScrollView(
@@ -464,7 +464,7 @@ class _ReportesScreenState extends State<ReportesScreen> {
           border: Border.all(color: AppColors.success.withValues(alpha: 0.3)),
         ),
         child: Row(children: [
-          const Icon(Icons.check_circle_rounded,
+          Icon(Icons.check_circle_rounded,
               color: AppColors.success, size: 20),
           const SizedBox(width: 10),
           Expanded(
@@ -509,7 +509,7 @@ class _ReportesScreenState extends State<ReportesScreen> {
             border: Border.all(color: AppColors.primary.withValues(alpha: 0.25)),
           ),
           child: Row(children: [
-            const Icon(Icons.alarm_rounded, color: AppColors.primary, size: 20),
+            Icon(Icons.alarm_rounded, color: AppColors.primary, size: 20),
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -523,7 +523,7 @@ class _ReportesScreenState extends State<ReportesScreen> {
                         fontSize: 11, color: AppColors.textMuted)),
               ]),
             ),
-            const Icon(Icons.chevron_right_rounded,
+            Icon(Icons.chevron_right_rounded,
                 color: AppColors.primary, size: 18),
           ]),
         ),
@@ -544,7 +544,7 @@ class _ReportesScreenState extends State<ReportesScreen> {
           border: Border.all(color: AppColors.warning.withValues(alpha: 0.4)),
         ),
         child: Row(children: [
-          const Icon(Icons.lock_clock_rounded,
+          Icon(Icons.lock_clock_rounded,
               color: AppColors.warning, size: 22),
           const SizedBox(width: 10),
           Expanded(
@@ -559,7 +559,7 @@ class _ReportesScreenState extends State<ReportesScreen> {
                       fontSize: 11, color: AppColors.textMuted)),
             ]),
           ),
-          const Icon(Icons.chevron_right_rounded,
+          Icon(Icons.chevron_right_rounded,
               color: AppColors.warning, size: 18),
         ]),
       ),
@@ -642,7 +642,7 @@ class _ReportesScreenState extends State<ReportesScreen> {
           border: Border.all(color: AppColors.cardBorder)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.savings_rounded, color: AppColors.primary, size: 20),
+          Icon(Icons.savings_rounded, color: AppColors.primary, size: 20),
           const SizedBox(width: 8),
           Text('Lo que debe haber en caja',
               style: GoogleFonts.poppins(fontSize: 14,
@@ -771,7 +771,7 @@ class _ReportesScreenState extends State<ReportesScreen> {
           gridData: FlGridData(
             show: true, drawVerticalLine: false,
             getDrawingHorizontalLine: (_) =>
-                const FlLine(color: AppColors.cardBorder, strokeWidth: 1),
+                FlLine(color: AppColors.cardBorder, strokeWidth: 1),
           ),
           borderData: FlBorderData(show: false),
           barGroups: [
@@ -814,7 +814,7 @@ class _ReportesScreenState extends State<ReportesScreen> {
         return Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(border: i < _productosTop.length - 1
-              ? const Border(bottom: BorderSide(color: AppColors.cardBorder)) : null),
+              ? Border(bottom: BorderSide(color: AppColors.cardBorder)) : null),
           child: Row(children: [
             Container(width: 28, height: 28,
                 decoration: BoxDecoration(

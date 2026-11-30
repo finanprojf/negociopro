@@ -29,7 +29,7 @@ class _AjusteStockScreenState extends State<AjusteStockScreen> {
 
   Future<void> _guardar() async {
     if (_cantidad <= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Ingresa una cantidad válida'),
         backgroundColor: AppColors.danger,
       ));
@@ -46,13 +46,13 @@ class _AjusteStockScreenState extends State<AjusteStockScreen> {
         }
         if (!mounted) return;
         Navigator.pop(context, true);
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Stock actualizado correctamente'),
           backgroundColor: AppColors.success,
         ));
       } else {
         setState(() => _loading = false);
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Error al actualizar el stock'),
           backgroundColor: AppColors.danger,
         ));
@@ -75,7 +75,7 @@ class _AjusteStockScreenState extends State<AjusteStockScreen> {
               color: AppColors.colorInventario.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.shopping_bag_rounded,
+            child: Icon(Icons.shopping_bag_rounded,
                 color: AppColors.colorInventario, size: 22),
           ),
           const SizedBox(width: 10),
@@ -84,7 +84,7 @@ class _AjusteStockScreenState extends State<AjusteStockScreen> {
                   fontSize: 16, fontWeight: FontWeight.w700))),
         ]),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Text('Se agregó inventario nuevo. ¿Deseas registrar el costo como gasto de mercancía?',
+          Text('Se agregó inventario nuevo. ¿Deseas registrar el costo como gasto de mercancía?',
               style: TextStyle(fontFamily: 'Poppins', fontSize: 13,
                   color: AppColors.textSecondary)),
           const SizedBox(height: 16),
@@ -101,11 +101,11 @@ class _AjusteStockScreenState extends State<AjusteStockScreen> {
                       fontSize: 13, fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
               Text('${_cantidad.toStringAsFixed(0)} ${widget.producto.unidad}s × ${AppFormatters.moneda(widget.producto.precioCompra)}',
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 12, color: AppColors.textSecondary)),
               const SizedBox(height: 8),
               Text(AppFormatters.moneda(monto),
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 18, fontWeight: FontWeight.w700,
                       color: AppColors.colorInventario)),
             ]),
@@ -114,7 +114,7 @@ class _AjusteStockScreenState extends State<AjusteStockScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('No registrar',
+            child: Text('No registrar',
                 style: TextStyle(color: AppColors.textMuted))),
           ElevatedButton(
             onPressed: () => Navigator.pop(context, true),
@@ -135,7 +135,7 @@ class _AjusteStockScreenState extends State<AjusteStockScreen> {
         monto: monto,
         fecha: DateTime.now(),
       ));
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('✅ Gasto de mercancía registrado'),
         backgroundColor: AppColors.success,
         behavior: SnackBarBehavior.floating,
@@ -167,20 +167,20 @@ class _AjusteStockScreenState extends State<AjusteStockScreen> {
                   color: AppColors.colorInventario.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(Icons.inventory_2_rounded,
+                child: Icon(Icons.inventory_2_rounded,
                     color: AppColors.colorInventario, size: 26),
               ),
               const SizedBox(width: 14),
               Expanded(child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(widget.producto.nombre,
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 15, fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary)),
                 const SizedBox(height: 4),
                 Text(
                   'Stock actual: ${AppFormatters.stock(widget.producto.stockActual, widget.producto.unidad)}',
-                  style: const TextStyle(fontFamily: 'Poppins',
+                  style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 13, color: AppColors.textSecondary),
                 ),
               ])),
@@ -245,12 +245,12 @@ class _AjusteStockScreenState extends State<AjusteStockScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Stock resultante',
+                  Text('Stock resultante',
                       style: TextStyle(fontFamily: 'Poppins',
                           fontSize: 13, color: AppColors.primary)),
                   Text(
                     AppFormatters.stock(_nuevoStock, widget.producto.unidad),
-                    style: const TextStyle(fontFamily: 'Poppins',
+                    style: TextStyle(fontFamily: 'Poppins',
                         fontSize: 20, fontWeight: FontWeight.w700,
                         color: AppColors.primary),
                   ),
@@ -280,7 +280,7 @@ class _AjusteStockScreenState extends State<AjusteStockScreen> {
   Widget _seccion(String t) => Align(
     alignment: Alignment.centerLeft,
     child: Text(t.toUpperCase(),
-        style: const TextStyle(fontFamily: 'Poppins', fontSize: 11,
+        style: TextStyle(fontFamily: 'Poppins', fontSize: 11,
             fontWeight: FontWeight.w700,
             color: AppColors.textMuted, letterSpacing: 1)),
   );

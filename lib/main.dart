@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'theme/app_colors.dart';
 import 'services/modo_service.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
@@ -157,6 +158,12 @@ class _NegocioProAppState extends State<NegocioProApp>
           theme: AppTheme.light,
           darkTheme: AppThemeDark.dark,
           themeMode: mode,
+          // Modo oscuro: actualiza AppColors y redibuja toda la app al cambiar
+          builder: (ctx, child) {
+            final oscuro = Theme.of(ctx).brightness == Brightness.dark;
+            AppColors.oscuro = oscuro;
+            return KeyedSubtree(key: ValueKey(oscuro), child: child ?? const SizedBox());
+          },
           home: _bloqueado
               ? PinLockScreen(onUnlocked: () async {
                 await _limpiarPendiente();
@@ -276,7 +283,7 @@ class _SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F7B5B),
+      backgroundColor: const Color(0xFF4F46E5),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

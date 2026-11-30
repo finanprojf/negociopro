@@ -60,19 +60,19 @@ class _ClienteFormScreenState extends State<ClienteFormScreen> {
                   borderRadius: BorderRadius.circular(2))),
           const SizedBox(height: 16),
           ListTile(
-            leading: const Icon(Icons.camera_alt_rounded, color: AppColors.primary),
+            leading: Icon(Icons.camera_alt_rounded, color: AppColors.primary),
             title: const Text('Tomar foto', style: TextStyle(fontFamily: 'Poppins')),
             onTap: () => Navigator.pop(context, ImageSource.camera),
           ),
           ListTile(
-            leading: const Icon(Icons.photo_library_rounded, color: AppColors.primary),
+            leading: Icon(Icons.photo_library_rounded, color: AppColors.primary),
             title: const Text('Elegir de galería', style: TextStyle(fontFamily: 'Poppins')),
             onTap: () => Navigator.pop(context, ImageSource.gallery),
           ),
           if (_fotoUrl != null || _fotoFile != null)
             ListTile(
-              leading: const Icon(Icons.delete_outline_rounded, color: AppColors.danger),
-              title: const Text('Quitar foto', style: TextStyle(fontFamily: 'Poppins',
+              leading: Icon(Icons.delete_outline_rounded, color: AppColors.danger),
+              title: Text('Quitar foto', style: TextStyle(fontFamily: 'Poppins',
                   color: AppColors.danger)),
               onTap: () {
                 setState(() { _fotoFile = null; _fotoUrl = null; });
@@ -212,7 +212,7 @@ Future<void> _guardar() async {
                             ? FileImage(_fotoFile!) as ImageProvider
                             : (_fotoUrl != null ? NetworkImage(_fotoUrl!) : null),
                         child: (_fotoFile == null && _fotoUrl == null)
-                            ? const Icon(Icons.person_rounded,
+                            ? Icon(Icons.person_rounded,
                                 size: 50, color: AppColors.colorClientes)
                             : null,
                       ),
@@ -220,7 +220,7 @@ Future<void> _guardar() async {
                         bottom: 0, right: 0,
                         child: Container(
                           width: 32, height: 32,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                               color: AppColors.primary, shape: BoxShape.circle),
                           child: const Icon(Icons.camera_alt_rounded,
                               color: Colors.white, size: 17),
@@ -285,7 +285,7 @@ Future<void> _guardar() async {
   }
 
   Widget _seccion(String t) => Text(t.toUpperCase(),
-      style: const TextStyle(fontFamily: 'Poppins', fontSize: 11,
+      style: TextStyle(fontFamily: 'Poppins', fontSize: 11,
           fontWeight: FontWeight.w700, color: AppColors.textMuted, letterSpacing: 1));
 
   Widget _campo(TextEditingController ctrl, String label, IconData icon,

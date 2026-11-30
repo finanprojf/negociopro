@@ -47,13 +47,13 @@ class _GastoFormScreenState extends State<GastoFormScreen> {
     if (mounted) {
       if (ok) {
         Navigator.pop(context, true);
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Gasto registrado'),
           backgroundColor: AppColors.success,
         ));
       } else {
         setState(() => _loading = false);
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Error al guardar el gasto'),
           backgroundColor: AppColors.danger,
         ));
@@ -114,7 +114,7 @@ class _GastoFormScreenState extends State<GastoFormScreen> {
             TextFormField(
               controller: _descCtrl,
               style: const TextStyle(fontFamily: 'Poppins', fontSize: 14),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Descripción del gasto *',
                 prefixIcon: Icon(Icons.description_outlined, color: AppColors.textMuted),
               ),
@@ -130,7 +130,7 @@ class _GastoFormScreenState extends State<GastoFormScreen> {
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d.]'))],
               style: const TextStyle(fontFamily: 'Poppins', fontSize: 18,
                   fontWeight: FontWeight.w700),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Monto *',
                 prefixText: 'RD\$ ',
                 prefixIcon: Icon(Icons.payments_outlined, color: AppColors.textMuted),
@@ -218,6 +218,6 @@ class _GastoFormScreenState extends State<GastoFormScreen> {
   }
 
   Widget _seccion(String t) => Text(t.toUpperCase(),
-      style: const TextStyle(fontFamily: 'Poppins', fontSize: 11,
+      style: TextStyle(fontFamily: 'Poppins', fontSize: 11,
           fontWeight: FontWeight.w700, color: AppColors.textMuted, letterSpacing: 1));
 }

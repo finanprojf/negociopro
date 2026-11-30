@@ -87,7 +87,7 @@ class _EncargosScreenState extends State<EncargosScreen>
       if (!mounted) return;
       final i2 = lista.indexWhere((e) => e.id == encargo.id);
       if (i2 >= 0) setState(() => lista[i2] = anterior);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('No se pudo guardar el cambio'),
           backgroundColor: AppColors.danger));
     }
@@ -248,7 +248,7 @@ class _EncargosScreenState extends State<EncargosScreen>
               ),
             ),
           ),
-          const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
+          Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
         ]),
       ),
     );
@@ -293,7 +293,7 @@ class _EncargosScreenState extends State<EncargosScreen>
             bottom: MediaQuery.of(ctx).viewInsets.bottom + MediaQuery.of(ctx).padding.bottom + 24,
             top: 24, left: 24, right: 24,
           ),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
@@ -580,7 +580,7 @@ class _EncargosScreenState extends State<EncargosScreen>
               borderRadius: BorderRadius.circular(10),
             ),
             child: Row(children: [
-              const Icon(Icons.info_outline, color: AppColors.primary, size: 16),
+              Icon(Icons.info_outline, color: AppColors.primary, size: 16),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -632,7 +632,7 @@ class _EncargosScreenState extends State<EncargosScreen>
                 await EncargoService.actualizarEstado(encargo.id, 'entregado');
                 _cargar(silencioso: true);
                 if (mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                     content: Text('¡Encargo entregado!'),
                     backgroundColor: AppColors.success,
                   ));
@@ -679,7 +679,7 @@ class _EncargosScreenState extends State<EncargosScreen>
               bottom: MediaQuery.of(ctx).viewInsets.bottom + MediaQuery.of(ctx).padding.bottom + 24,
               top: 24, left: 24, right: 24,
             ),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             ),
@@ -785,7 +785,7 @@ class _EncargosScreenState extends State<EncargosScreen>
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Row(children: [
-                          const Icon(Icons.schedule_rounded,
+                          Icon(Icons.schedule_rounded,
                               size: 15, color: AppColors.warning),
                           const SizedBox(width: 8),
                           Text(
@@ -809,7 +809,7 @@ class _EncargosScreenState extends State<EncargosScreen>
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Row(children: [
-                        const Icon(Icons.schedule_rounded,
+                        Icon(Icons.schedule_rounded,
                             size: 15, color: AppColors.warning),
                         const SizedBox(width: 8),
                         Text(
@@ -1006,7 +1006,7 @@ class _EncargosScreenState extends State<EncargosScreen>
       useSafeArea: true,
       builder: (sheetCtx2) => Container(
         padding: EdgeInsets.fromLTRB(24, 20, 24, 32 + MediaQuery.of(sheetCtx2).padding.bottom),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
@@ -1017,7 +1017,7 @@ class _EncargosScreenState extends State<EncargosScreen>
             decoration: BoxDecoration(color: AppColors.cardBorder,
                 borderRadius: BorderRadius.circular(2)),
           ),
-          const Icon(Icons.receipt_long_rounded,
+          Icon(Icons.receipt_long_rounded,
               color: AppColors.primary, size: 44),
           const SizedBox(height: 12),
           Text('Comprobante de entrega',
@@ -1064,7 +1064,7 @@ class _EncargosScreenState extends State<EncargosScreen>
                   style: GoogleFonts.poppins(fontSize: 14,
                       fontWeight: FontWeight.w600, color: AppColors.primary)),
               style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: AppColors.primary),
+                  side: BorderSide(color: AppColors.primary),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14))),
               onPressed: () {
@@ -1115,7 +1115,7 @@ class _EncargosScreenState extends State<EncargosScreen>
         ),
       ),
       body: _loading
-          ? const Center(
+          ? Center(
               child: CircularProgressIndicator(color: AppColors.primary))
           : TabBarView(
               controller: _tabCtrl,
@@ -1137,7 +1137,7 @@ class _EncargosScreenState extends State<EncargosScreen>
     if (_encargos.isEmpty) {
       return Center(
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        const Icon(Icons.shopping_bag_outlined, size: 64, color: AppColors.textMuted),
+        Icon(Icons.shopping_bag_outlined, size: 64, color: AppColors.textMuted),
         const SizedBox(height: 16),
         Text('Sin encargos',
             style: GoogleFonts.poppins(
@@ -1198,7 +1198,7 @@ class _EncargosScreenState extends State<EncargosScreen>
     if (_lista.isEmpty) {
       return Center(
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        const Icon(Icons.checklist_rounded, size: 64, color: AppColors.textMuted),
+        Icon(Icons.checklist_rounded, size: 64, color: AppColors.textMuted),
         const SizedBox(height: 16),
         Text('Lista vacía',
             style: GoogleFonts.poppins(
@@ -1416,13 +1416,13 @@ class _EncargoCard extends StatelessWidget {
               const SizedBox(width: 6),
               GestureDetector(
                 onTap: onEditar,
-                child: const Icon(Icons.edit_outlined,
+                child: Icon(Icons.edit_outlined,
                     color: AppColors.textMuted, size: 17),
               ),
               const SizedBox(width: 6),
               GestureDetector(
                 onTap: onEliminar,
-                child: const Icon(Icons.delete_outline_rounded,
+                child: Icon(Icons.delete_outline_rounded,
                     color: AppColors.textMuted, size: 17),
               ),
             ]),
@@ -1499,14 +1499,14 @@ class _EncargoCard extends StatelessWidget {
         // ── Acciones de estado ──
         if (encargo.estado != 'entregado')
           Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
                 border: Border(top: BorderSide(color: AppColors.cardBorder))),
             child: Row(children: [
               if (encargo.estado == 'pendiente')
                 Expanded(
                   child: TextButton.icon(
                     onPressed: () => onEstado('llego'),
-                    icon: const Icon(Icons.inventory_2_rounded,
+                    icon: Icon(Icons.inventory_2_rounded,
                         size: 16, color: AppColors.warning),
                     label: Text('Llegó',
                         style: GoogleFonts.poppins(
@@ -1521,7 +1521,7 @@ class _EncargoCard extends StatelessWidget {
                 Expanded(
                   child: TextButton.icon(
                     onPressed: onEntregar,
-                    icon: const Icon(Icons.check_circle_rounded,
+                    icon: Icon(Icons.check_circle_rounded,
                         size: 16, color: AppColors.success),
                     label: Text('Entregar',
                         style: GoogleFonts.poppins(
@@ -1621,7 +1621,7 @@ class _ListaCard extends StatelessWidget {
         ),
         GestureDetector(
           onTap: onEliminar,
-          child: const Icon(Icons.delete_outline_rounded,
+          child: Icon(Icons.delete_outline_rounded,
               color: AppColors.textMuted, size: 18),
         ),
       ]),

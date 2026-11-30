@@ -177,7 +177,7 @@ class _NuevoFiadoScreenState extends State<NuevoFiadoScreen> {
           Container(
             width: 60, height: 60,
             decoration: BoxDecoration(color: AppColors.success.withValues(alpha: 0.1), shape: BoxShape.circle),
-            child: const Icon(Icons.check_circle_rounded, color: AppColors.success, size: 36),
+            child: Icon(Icons.check_circle_rounded, color: AppColors.success, size: 36),
           ),
           const SizedBox(height: 12),
           Text('¡Fiado registrado!',
@@ -697,7 +697,7 @@ class _ItemRow extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(color: AppColors.danger.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(8)),
-                child: const Icon(Icons.delete_outline_rounded, size: 18, color: AppColors.danger),
+                child: Icon(Icons.delete_outline_rounded, size: 18, color: AppColors.danger),
               ),
             ),
         ]),

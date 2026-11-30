@@ -40,7 +40,7 @@ class _PinConfiguracionScreenState extends State<PinConfiguracionScreen> {
     if (pin2 == null) return;
 
     if (pin1 != pin2) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Los PINs no coinciden'), backgroundColor: AppColors.danger));
       return;
     }
@@ -67,7 +67,7 @@ class _PinConfiguracionScreenState extends State<PinConfiguracionScreen> {
           TextButton(onPressed: () => Navigator.pop(context, false),
               child: const Text('Cancelar')),
           TextButton(onPressed: () => Navigator.pop(context, true),
-              child: const Text('Desactivar',
+              child: Text('Desactivar',
                   style: TextStyle(color: AppColors.danger))),
         ],
       ),
@@ -88,7 +88,7 @@ class _PinConfiguracionScreenState extends State<PinConfiguracionScreen> {
       backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Seguridad y PIN')),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+          ? Center(child: CircularProgressIndicator(color: AppColors.primary))
           : ListView(padding: const EdgeInsets.all(16), children: [
 
           // ── PIN DE SEGURIDAD ──
@@ -112,7 +112,7 @@ class _PinConfiguracionScreenState extends State<PinConfiguracionScreen> {
             if (_pinSegHabilitado) ...[
               const Divider(height: 1),
               const SizedBox(height: 12),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(left: 16),
                 child: Align(alignment: Alignment.centerLeft,
                   child: Text('¿Cuándo bloquear?',
@@ -199,7 +199,7 @@ class _Section extends StatelessWidget {
   @override Widget build(BuildContext context) => Row(children: [
     Icon(icon, size: 18, color: AppColors.primary),
     const SizedBox(width: 8),
-    Text(title, style: const TextStyle(fontFamily: 'Poppins', fontSize: 15,
+    Text(title, style: TextStyle(fontFamily: 'Poppins', fontSize: 15,
         fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
   ]);
 }
@@ -225,9 +225,9 @@ class _Row extends StatelessWidget {
         decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(10)),
         child: Icon(icon, color: AppColors.primary, size: 20)),
-    title: Text(title, style: const TextStyle(fontFamily: 'Poppins',
+    title: Text(title, style: TextStyle(fontFamily: 'Poppins',
         fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
-    subtitle: Text(subtitle, style: const TextStyle(fontFamily: 'Poppins',
+    subtitle: Text(subtitle, style: TextStyle(fontFamily: 'Poppins',
         fontSize: 12, color: AppColors.textMuted)),
     trailing: trailing,
   );
@@ -303,10 +303,10 @@ class _PinInputDialogState extends State<_PinInputDialog> {
         padding: const EdgeInsets.all(24),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Text(widget.titulo,
-              style: const TextStyle(fontFamily: 'Poppins', fontSize: 16,
+              style: TextStyle(fontFamily: 'Poppins', fontSize: 16,
                   fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
           const SizedBox(height: 4),
-          const Text('4 dígitos', style: TextStyle(fontFamily: 'Poppins',
+          Text('4 dígitos', style: TextStyle(fontFamily: 'Poppins',
               fontSize: 12, color: AppColors.textMuted)),
           const SizedBox(height: 20),
           Row(mainAxisAlignment: MainAxisAlignment.center,
@@ -335,9 +335,9 @@ class _PinInputDialogState extends State<_PinInputDialog> {
                   decoration: BoxDecoration(color: AppColors.surfaceAlt,
                       borderRadius: BorderRadius.circular(8)),
                   child: Center(child: d == '⌫'
-                      ? const Icon(Icons.backspace_outlined,
+                      ? Icon(Icons.backspace_outlined,
                       color: AppColors.textSecondary, size: 18)
-                      : Text(d, style: const TextStyle(fontFamily: 'Poppins',
+                      : Text(d, style: TextStyle(fontFamily: 'Poppins',
                       fontSize: 20, fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary))),
                 ),
@@ -346,7 +346,7 @@ class _PinInputDialogState extends State<_PinInputDialog> {
           const SizedBox(height: 8),
           TextButton(
             onPressed: () => Navigator.pop(context, null),
-            child: const Text('Cancelar',
+            child: Text('Cancelar',
                 style: TextStyle(fontFamily: 'Poppins', color: AppColors.textMuted)),
           ),
         ]),

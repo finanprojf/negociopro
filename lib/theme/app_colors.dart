@@ -1,28 +1,29 @@
 import 'package:flutter/material.dart';
 
-class AppColors {
+/// Colores del modo CLARO (fijos). Úsalos solo para construir el tema claro.
+class AppColorsLight {
   // === MARCA NEGOCIOPRO ===
-  // Verde esmeralda — confianza, crecimiento, negocios saludables
-  static const Color primary = Color(0xFF0F7B5B);
-  static const Color primaryLight = Color(0xFF1AAE82);
-  static const Color primaryDark = Color(0xFF085240);
-  static const Color primarySurface = Color(0xFFE8F7F2);
+  // Índigo — moderno, confiable, para cualquier tipo de negocio
+  static const Color primary = Color(0xFF4F46E5);
+  static const Color primaryLight = Color(0xFF6366F1);
+  static const Color primaryDark = Color(0xFF3730A3);
+  static const Color primarySurface = Color(0xFFEEF2FF);
 
   // Acento dorado — premium, prosperidad
-  static const Color accent = Color(0xFFD4A017);
-  static const Color accentLight = Color(0xFFF0C040);
-  static const Color accentSurface = Color(0xFFFDF8E8);
+  static const Color accent = Color(0xFFF97316);
+  static const Color accentLight = Color(0xFFFB923C);
+  static const Color accentSurface = Color(0xFFFFF7ED);
 
   // === FONDOS ===
-  static const Color background = Color(0xFFF5F7F6);
+  static const Color background = Color(0xFFF7F8FC);
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color surfaceAlt = Color(0xFFF0F4F2);
-  static const Color cardBorder = Color(0xFFE2EAE6);
+  static const Color surfaceAlt = Color(0xFFF1F3F9);
+  static const Color cardBorder = Color(0xFFE6E8F0);
 
   // === TEXTOS ===
-  static const Color textPrimary = Color(0xFF1A2E28);
-  static const Color textSecondary = Color(0xFF4A6B61);
-  static const Color textMuted = Color(0xFF8AADA4);
+  static const Color textPrimary = Color(0xFF1E1B3A);
+  static const Color textSecondary = Color(0xFF4B4F6B);
+  static const Color textMuted = Color(0xFF8E92AB);
   static const Color textOnPrimary = Color(0xFFFFFFFF);
 
   // === ESTADOS ===
@@ -36,37 +37,76 @@ class AppColors {
   static const Color infoSurface = Color(0xFFDBEAFE);
 
   // === MÓDULOS (color único por sección) ===
-  static const Color colorInventario   = Color(0xFF7C3AED);
-  static const Color colorVentas       = Color(0xFF0891B2);
-  static const Color colorClientes     = Color(0xFF0F7B5B);
-  static const Color colorFiado        = Color(0xFFDC2626);
-  static const Color colorApartados    = Color(0xFFD97706);
+  static const Color colorInventario   = Color(0xFF8B5CF6);
+  static const Color colorVentas       = Color(0xFF4F46E5);
+  static const Color colorClientes     = Color(0xFF0EA5E9);
+  static const Color colorFiado        = Color(0xFFF43F5E);
+  static const Color colorApartados    = Color(0xFFF97316);
   static const Color colorGastos       = Color(0xFF64748B);
-  static const Color colorReportes     = Color(0xFF1D4ED8);
+  static const Color colorReportes     = Color(0xFF6366F1);
   static const Color colorFidelizacion = Color(0xFFDB2777);
 }
 /// Paleta oscura de NegocioPro — misma identidad de marca, contraste premium.
+
+/// Colores que CAMBIAN SOLOS entre modo claro y oscuro.
+/// Toda la app usa AppColors.x; [oscuro] lo actualiza main.dart según el tema.
+class AppColors {
+  static bool oscuro = false;
+
+  static Color get primary => oscuro ? AppColorsDark.primary : AppColorsLight.primary;
+  static Color get primaryLight => oscuro ? AppColorsDark.primaryLight : AppColorsLight.primaryLight;
+  static Color get primaryDark => oscuro ? AppColorsDark.primaryDark : AppColorsLight.primaryDark;
+  static Color get primarySurface => oscuro ? AppColorsDark.primarySurface : AppColorsLight.primarySurface;
+  static Color get accent => oscuro ? AppColorsDark.accent : AppColorsLight.accent;
+  static Color get accentLight => oscuro ? AppColorsDark.accentLight : AppColorsLight.accentLight;
+  static Color get accentSurface => oscuro ? AppColorsDark.accentSurface : AppColorsLight.accentSurface;
+  static Color get background => oscuro ? AppColorsDark.background : AppColorsLight.background;
+  static Color get surface => oscuro ? AppColorsDark.surface : AppColorsLight.surface;
+  static Color get surfaceAlt => oscuro ? AppColorsDark.surfaceAlt : AppColorsLight.surfaceAlt;
+  static Color get cardBorder => oscuro ? AppColorsDark.cardBorder : AppColorsLight.cardBorder;
+  static Color get textPrimary => oscuro ? AppColorsDark.textPrimary : AppColorsLight.textPrimary;
+  static Color get textSecondary => oscuro ? AppColorsDark.textSecondary : AppColorsLight.textSecondary;
+  static Color get textMuted => oscuro ? AppColorsDark.textMuted : AppColorsLight.textMuted;
+  static Color get textOnPrimary => oscuro ? AppColorsDark.textOnPrimary : AppColorsLight.textOnPrimary;
+  static Color get success => oscuro ? AppColorsDark.success : AppColorsLight.success;
+  static Color get successSurface => oscuro ? AppColorsDark.successSurface : AppColorsLight.successSurface;
+  static Color get warning => oscuro ? AppColorsDark.warning : AppColorsLight.warning;
+  static Color get warningSurface => oscuro ? AppColorsDark.warningSurface : AppColorsLight.warningSurface;
+  static Color get danger => oscuro ? AppColorsDark.danger : AppColorsLight.danger;
+  static Color get dangerSurface => oscuro ? AppColorsDark.dangerSurface : AppColorsLight.dangerSurface;
+  static Color get info => oscuro ? AppColorsDark.info : AppColorsLight.info;
+  static Color get infoSurface => oscuro ? AppColorsDark.infoSurface : AppColorsLight.infoSurface;
+  static Color get colorInventario => oscuro ? AppColorsDark.colorInventario : AppColorsLight.colorInventario;
+  static Color get colorVentas => oscuro ? AppColorsDark.colorVentas : AppColorsLight.colorVentas;
+  static Color get colorClientes => oscuro ? AppColorsDark.colorClientes : AppColorsLight.colorClientes;
+  static Color get colorFiado => oscuro ? AppColorsDark.colorFiado : AppColorsLight.colorFiado;
+  static Color get colorApartados => oscuro ? AppColorsDark.colorApartados : AppColorsLight.colorApartados;
+  static Color get colorGastos => oscuro ? AppColorsDark.colorGastos : AppColorsLight.colorGastos;
+  static Color get colorReportes => oscuro ? AppColorsDark.colorReportes : AppColorsLight.colorReportes;
+  static Color get colorFidelizacion => oscuro ? AppColorsDark.colorFidelizacion : AppColorsLight.colorFidelizacion;
+}
+
 class AppColorsDark {
   // === MARCA (mismos verdes/dorado, ajustados para oscuro) ===
-  static const Color primary      = Color(0xFF1AAE82);  // más brillante sobre fondo oscuro
-  static const Color primaryLight = Color(0xFF26C896);
-  static const Color primaryDark  = Color(0xFF0F7B5B);
-  static const Color primarySurface = Color(0xFF0D2B22); // verde muy oscuro tenue
+  static const Color primary      = Color(0xFF818CF8);  // más brillante sobre fondo oscuro
+  static const Color primaryLight = Color(0xFFA5B4FC);
+  static const Color primaryDark  = Color(0xFF4F46E5);
+  static const Color primarySurface = Color(0xFF1E1B4B); // verde muy oscuro tenue
 
-  static const Color accent        = Color(0xFFEDBA30);
-  static const Color accentLight   = Color(0xFFF5CC60);
-  static const Color accentSurface = Color(0xFF2A2210);
+  static const Color accent        = Color(0xFFFB923C);
+  static const Color accentLight   = Color(0xFFFDBA74);
+  static const Color accentSurface = Color(0xFF2A1A0E);
 
   // === FONDOS ===
-  static const Color background  = Color(0xFF0F1412);  // negro verdoso premium
-  static const Color surface     = Color(0xFF1A2420);  // tarjetas
-  static const Color surfaceAlt  = Color(0xFF1F2C28);  // inputs
-  static const Color cardBorder  = Color(0xFF2A3C36);
+  static const Color background  = Color(0xFF0F1020);  // negro verdoso premium
+  static const Color surface     = Color(0xFF181A2E);  // tarjetas
+  static const Color surfaceAlt  = Color(0xFF1F2238);  // inputs
+  static const Color cardBorder  = Color(0xFF2B2E4A);
 
   // === TEXTOS ===
-  static const Color textPrimary   = Color(0xFFE8F0EC);
-  static const Color textSecondary = Color(0xFF8FBFB0);
-  static const Color textMuted     = Color(0xFF4D6B62);
+  static const Color textPrimary   = Color(0xFFECEDF7);
+  static const Color textSecondary = Color(0xFFA9ADCB);
+  static const Color textMuted     = Color(0xFF6B6F8E);
   static const Color textOnPrimary = Color(0xFFFFFFFF);
 
   // === ESTADOS ===
@@ -80,12 +120,12 @@ class AppColorsDark {
   static const Color infoSurface    = Color(0xFF0D1A2E);
 
   // === MÓDULOS ===
-  static const Color colorInventario   = Color(0xFF9F7AEA);
-  static const Color colorVentas       = Color(0xFF22D3EE);
-  static const Color colorClientes     = Color(0xFF1AAE82);
-  static const Color colorFiado        = Color(0xFFEF4444);
-  static const Color colorApartados    = Color(0xFFFBBF24);
+  static const Color colorInventario   = Color(0xFFA78BFA);
+  static const Color colorVentas       = Color(0xFF818CF8);
+  static const Color colorClientes     = Color(0xFF38BDF8);
+  static const Color colorFiado        = Color(0xFFFB7185);
+  static const Color colorApartados    = Color(0xFFFB923C);
   static const Color colorGastos       = Color(0xFF94A3B8);
-  static const Color colorReportes     = Color(0xFF60A5FA);
+  static const Color colorReportes     = Color(0xFFA5B4FC);
   static const Color colorFidelizacion = Color(0xFFF472B6);
 }

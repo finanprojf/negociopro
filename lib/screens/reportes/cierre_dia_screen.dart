@@ -437,7 +437,7 @@ class _CierreDiaScreenState extends State<CierreDiaScreen>
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide:
-                      const BorderSide(color: AppColors.primary, width: 2),
+                      BorderSide(color: AppColors.primary, width: 2),
                 ),
                 filled: true,
                 fillColor: AppColors.surface,
@@ -469,7 +469,7 @@ class _CierreDiaScreenState extends State<CierreDiaScreen>
                 ),
                 child: !esperadoValido
                     ? Row(children: [
-                        const Icon(Icons.info_outline_rounded,
+                        Icon(Icons.info_outline_rounded,
                             color: AppColors.warning, size: 22),
                         const SizedBox(width: 10),
                         Expanded(child: Text(
@@ -522,7 +522,7 @@ class _CierreDiaScreenState extends State<CierreDiaScreen>
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide:
-                    const BorderSide(color: AppColors.primary, width: 2),
+                    BorderSide(color: AppColors.primary, width: 2),
               ),
               filled: true,
               fillColor: AppColors.surface,
@@ -654,7 +654,7 @@ class _CierreDiaScreenState extends State<CierreDiaScreen>
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(children: [
-                      const Icon(Icons.access_time, color: AppColors.primary),
+                      Icon(Icons.access_time, color: AppColors.primary),
                       const SizedBox(width: 10),
                       Text(
                         '${_autoHora.toString().padLeft(2, '0')}:'
@@ -897,7 +897,7 @@ class _CierreDiaScreenState extends State<CierreDiaScreen>
         color: AppColors.primarySurface,
         borderRadius: BorderRadius.circular(10)),
     child: Row(children: [
-      const Icon(Icons.calendar_today, color: AppColors.primary, size: 18),
+      Icon(Icons.calendar_today, color: AppColors.primary, size: 18),
       const SizedBox(width: 8),
       Text('Hoy: ${AppFormatters.fecha(DateTime.now())}',
           style: GoogleFonts.poppins(
