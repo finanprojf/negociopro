@@ -448,7 +448,6 @@ class _VitrinaConfigScreenState extends State<VitrinaConfigScreen> with SingleTi
                   Switch(
                     value: _activa,
                     onChanged: (v) => setState(() => _activa = v),
-                    activeColor: AppColors.success,
                   ),
                 ])),
 
@@ -545,7 +544,6 @@ class _VitrinaConfigScreenState extends State<VitrinaConfigScreen> with SingleTi
                     Switch(
                       value: _deliveryDisponible,
                       onChanged: (v) => setState(() => _deliveryDisponible = v),
-                      activeColor: AppColors.primary,
                     ),
                   ]),
                   if (_deliveryDisponible) ...[

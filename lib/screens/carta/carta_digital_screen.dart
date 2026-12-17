@@ -311,7 +311,6 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
           Switch(
             value: _cartaActiva,
             onChanged: _toggleCartaActiva,
-            activeColor: AppColors.success,
           ),
         ]),
       ),
@@ -327,7 +326,6 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
           Switch(
             value: _mostrarPrecios,
             onChanged: _toggleMostrarPrecios,
-            activeColor: AppColors.primary,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
         ]),
@@ -344,7 +342,6 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
           Switch(
             value: _permitirWS,
             onChanged: (v) => _toggleBoolConfig('carta_permitir_ws', v, (x) => _permitirWS = x),
-            activeColor: AppColors.primary,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
         ]),
@@ -361,7 +358,6 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
           Switch(
             value: _permitirCocina,
             onChanged: (v) => _toggleBoolConfig('carta_permitir_cocina', v, (x) => _permitirCocina = x),
-            activeColor: AppColors.primary,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
         ]),
@@ -378,7 +374,6 @@ class _CartaDigitalBodyState extends State<_CartaDigitalBody>
           Switch(
             value: _permitirMesero,
             onChanged: (v) => _toggleBoolConfig('carta_permitir_mesero', v, (x) => _permitirMesero = x),
-            activeColor: AppColors.primary,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
         ]),

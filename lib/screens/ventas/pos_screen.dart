@@ -10,6 +10,7 @@ import '../../models/producto_model.dart';
 import '../../utils/formatters.dart';
 import '../../services/inventario_service.dart';
 import '../../services/venta_service.dart';
+import '../../services/caja_service.dart';
 import '../../services/supabase_service.dart';
 import '../../services/printer_service.dart';
 import '../../services/cliente_service.dart';
@@ -64,6 +65,159 @@ double _montoIngresadoTemp = 0;
     _cargarProductos();
     _clientesFiltrados = _clientesDemo;
     _cargarClientes();
+    // Abrir caja es OPCIONAL: no se pide sola, se toca el botón de arriba
+    _verificarCaja();
+  }
+
+  bool _cajaAbierta = false;
+
+  Future<void> _verificarCaja() async {
+    final e = await CajaService.estado();
+    if (mounted) setState(() => _cajaAbierta = e.abierta);
+  }
+
+  void _reemplazarProducto(ProductoModel p) {
+    if (!mounted) return;
+    setState(() {
+      _productos = [for (final x in _productos) x.id == p.id ? p : x];
+      final q = _searchCtrl.text.trim().toLowerCase();
+      _filtrados = q.isEmpty
+          ? List.from(_productos)
+          : _productos.where((x) => x.nombre.toLowerCase().contains(q)).toList();
+    });
+  }
+
+  /// Producto de la lista sin precio: se pregunta una sola vez y se guarda.
+  Future<void> _ponerPrecioYAgregar(ProductoModel p) async {
+    final ctrl = TextEditingController();
+    final precio = await showDialog<double>(
+      context: context,
+      builder: (d) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        title: Text('¿A cuánto vendes ${p.nombre}?',
+            style: GoogleFonts.poppins(fontSize: 17, fontWeight: FontWeight.w700)),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          TextField(
+            controller: ctrl,
+            autofocus: true,
+            textAlign: TextAlign.center,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d.,]'))],
+            style: GoogleFonts.poppins(fontSize: 26, fontWeight: FontWeight.w800),
+            decoration: const InputDecoration(prefixText: 'RD\$ ', hintText: '0'),
+            onSubmitted: (v) => Navigator.pop(d,
+                double.tryParse(v.replaceAll(',', '.'))),
+          ),
+          const SizedBox(height: 8),
+          Text('Se guarda y no te lo vuelvo a preguntar.',
+              textAlign: TextAlign.center,
+              style: GoogleFonts.poppins(fontSize: 12, color: AppColors.textMuted)),
+        ]),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(d), child: const Text('Cancelar')),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(d,
+                double.tryParse(ctrl.text.replaceAll(',', '.'))),
+            child: const Text('Guardar y vender'),
+          ),
+        ],
+      ),
+    );
+    Future.delayed(const Duration(milliseconds: 500), ctrl.dispose);
+    if (precio == null || precio <= 0 || !mounted) return;
+    await InventarioService.actualizarPrecio(p, precio);
+    final nuevo = p.copyWith(precioVenta: precio);
+    _reemplazarProducto(nuevo);
+    _agregar(nuevo);
+  }
+
+  Future<void> _mostrarAbrirCaja() async {
+    final sugerido = await CajaService.ultimoEfectivoContado();
+    final ctrl = TextEditingController(
+        text: sugerido != null && sugerido > 0 ? sugerido.toStringAsFixed(0) : '');
+    if (!mounted) return;
+    final abrir = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      isDismissible: false,
+      enableDrag: false,
+      backgroundColor: Colors.transparent,
+      useSafeArea: true,
+      builder: (sCtx) => StatefulBuilder(builder: (sCtx, setS) => Container(
+        padding: EdgeInsets.fromLTRB(22, 18, 22,
+            22 + MediaQuery.of(sCtx).viewInsets.bottom + MediaQuery.of(sCtx).padding.bottom),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
+        ),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Container(
+            width: 64, height: 64,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: [AppColors.primaryDark, AppColors.primaryLight]),
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: [BoxShadow(color: AppColors.primary.withValues(alpha: 0.3),
+                  blurRadius: 16, offset: const Offset(0, 6))],
+            ),
+            child: const Icon(Icons.lock_open_rounded, color: Colors.white, size: 30),
+          ),
+          const SizedBox(height: 14),
+          Text('Abrir caja', style: GoogleFonts.poppins(fontSize: 20, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          Text('Opcional: ¿con cuánto efectivo empiezas hoy?\nAsí el cuadre te sale exacto.',
+              textAlign: TextAlign.center,
+              style: GoogleFonts.poppins(fontSize: 13.5, color: AppColors.textMuted)),
+          const SizedBox(height: 18),
+          TextField(
+            controller: ctrl,
+            autofocus: true,
+            textAlign: TextAlign.center,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d.]'))],
+            onChanged: (_) => setS(() {}),
+            style: GoogleFonts.poppins(fontSize: 28, fontWeight: FontWeight.w800),
+            decoration: const InputDecoration(
+              prefixText: 'RD\$ ',
+              hintText: '0',
+            ),
+          ),
+          if (sugerido != null && sugerido > 0) ...[
+            const SizedBox(height: 6),
+            Text('Sugerido: lo que contaste en el último cuadre',
+                style: GoogleFonts.poppins(fontSize: 11.5, color: AppColors.textMuted)),
+          ],
+          const SizedBox(height: 20),
+          SizedBox(
+            width: double.infinity, height: 52,
+            child: ElevatedButton.icon(
+              onPressed: () => Navigator.pop(sCtx, true),
+              icon: const Icon(Icons.lock_open_rounded),
+              label: Text('Abrir caja', style: GoogleFonts.poppins(
+                  fontSize: 15, fontWeight: FontWeight.w700)),
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(sCtx, false),
+            child: Text('Cancelar', style: GoogleFonts.poppins(color: AppColors.textMuted)),
+          ),
+        ]),
+      )),
+    );
+    final monto = double.tryParse(ctrl.text) ?? 0;
+    Future.delayed(const Duration(milliseconds: 500), ctrl.dispose);
+    if (abrir == true) {
+      await CajaService.abrir(monto);
+      if (mounted) setState(() => _cajaAbierta = true);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('Caja abierta con ${AppFormatters.moneda(monto)} ✅'),
+          backgroundColor: AppColors.success,
+        ));
+      }
+    }
   }
 
   @override
@@ -336,6 +490,10 @@ Future<void> _agregarClienteRapido() async {
   }
 
   void _agregar(ProductoModel p) {
+    if (p.precioVenta <= 0 && !p.id.startsWith('tmp_')) {
+      _ponerPrecioYAgregar(p);
+      return;
+    }
     final idx = _carritoMap[p.id];
     final cantActual = idx != null ? _carrito[idx].cantidad : 0;
     if (p.controlaStock && cantActual >= p.stockActual) {
@@ -413,6 +571,23 @@ Future<void> _cargarClientes() async {
     final appBar = AppBar(
       title: const Text('Nueva venta'),
       actions: [
+        // Caja: opcional. Cerrada → botón para abrirla con fondo inicial
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: _cajaAbierta
+              ? Tooltip(
+                  message: 'Caja abierta',
+                  child: Icon(Icons.lock_open_rounded, color: AppColors.success, size: 22))
+              : TextButton.icon(
+                  onPressed: _mostrarAbrirCaja,
+                  icon: const Icon(Icons.lock_outline_rounded, size: 18),
+                  label: Text('Abrir caja', style: GoogleFonts.poppins(
+                      fontSize: 12.5, fontWeight: FontWeight.w600)),
+                  style: TextButton.styleFrom(
+                      foregroundColor: AppColors.textMuted,
+                      padding: const EdgeInsets.symmetric(horizontal: 8)),
+                ),
+        ),
         IconButton(
           icon: const Icon(Icons.qr_code_scanner_rounded),
           tooltip: 'Escanear producto',
@@ -743,7 +918,6 @@ Future<void> _cargarClientes() async {
                     ])),
                     Switch(
                       value: guardarEnInventario,
-                      activeColor: AppColors.primary,
                       onChanged: (v) => setS(() => guardarEnInventario = v),
                     ),
                   ]),
@@ -1513,7 +1687,11 @@ class _ProdCard extends StatelessWidget {
             Text(AppFormatters.moneda(producto.precioEfectivo),
                 style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w700,
                     color: _rojo)),
-          ] else
+          ] else if (producto.precioVenta <= 0)
+            Text('Toca y pon precio',
+                style: GoogleFonts.poppins(fontSize: 11.5, fontWeight: FontWeight.w600,
+                    color: AppColors.textMuted))
+          else
             Text(AppFormatters.moneda(producto.precioEfectivo),
                 style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w700,
                     color: agotado ? AppColors.textMuted

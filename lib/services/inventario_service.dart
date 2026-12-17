@@ -313,6 +313,53 @@ class InventarioService {
     }
   }
 
+  /// Primer uso: carga de una vez la lista de productos comunes del tipo
+  /// de negocio, sin precio y sin control de cantidad. El precio se pone
+  /// la primera vez que se vende cada producto. Devuelve cuántos agregó.
+  static Future<int> cargarCatalogoInicial(List<List<String>> items) async {
+    final empresaId = await SupabaseService.getEmpresaId();
+    if (empresaId == null) return 0;
+    // No repetir productos que ya existan
+    final existentes = (await LocalDatabase.consultar('productos', empresaId))
+        .map((m) => (m['nombre'] as String? ?? '').toLowerCase().trim())
+        .toSet();
+    final ahora = DateTime.now().toUtc().toIso8601String();
+    final online = <Map<String, dynamic>>[];
+    final ids = <String>[];
+    for (final it in items) {
+      final nombre = it[0];
+      if (!existentes.add(nombre.toLowerCase().trim())) continue;
+      final p = ProductoModel(
+        id: '', empresaId: empresaId, nombre: nombre,
+        precioVenta: 0, stockActual: 0, stockMinimo: -1,
+        unidad: it.length > 1 ? it[1] : 'unidad',
+      );
+      final id = _uuid.v4();
+      await LocalDatabase.insertar('productos', {
+        ...p.toMap(), 'id': id, 'empresa_id': empresaId,
+        'created_at': ahora, 'updated_at': ahora, 'synced': 0,
+      });
+      ids.add(id);
+      online.add({
+        ...p.toMap(), 'id': id, 'empresa_id': empresaId,
+        'activo': true, 'es_elaborado': false, 'carta_disponible': p.cartaDisponible,
+      });
+    }
+    if (online.isNotEmpty && await SupabaseService.isOnlineAsync) {
+      try {
+        await SupabaseService.client.from('productos').upsert(online);
+        for (final id in ids) {
+          await LocalDatabase.marcarSynced('productos', id);
+        }
+      } catch (_) {} // se suben luego con los pendientes
+    }
+    return ids.length;
+  }
+
+  /// Guarda el precio que el usuario puso al vender por primera vez.
+  static Future<bool> actualizarPrecio(ProductoModel p, double precio) =>
+      guardarProducto(p.copyWith(precioVenta: precio), esNuevo: false);
+
   static Future<bool> actualizarStock(String productoId, double cantidad,
       {String tipo = 'ajuste'}) async {
     final empresaId = await SupabaseService.getEmpresaId();

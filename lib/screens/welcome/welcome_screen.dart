@@ -92,7 +92,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                 opacity: _fadeTexto,
                 child: Column(children: [
                   Text(
-                    nombre != null ? '¡Bienvenido a\n$nombre! 💚' : '¡Bienvenido a\nNegocioPro! 💚',
+                    nombre != null ? '¡Bienvenido a\n$nombre! 💜' : '¡Bienvenido a\nNegocioPro! 💜',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.poppins(fontSize: 26, fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary, height: 1.25),

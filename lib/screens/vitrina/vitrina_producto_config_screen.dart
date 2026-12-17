@@ -412,8 +412,7 @@ class _VitrinaProductoConfigSheetState extends State<VitrinaProductoConfigSheet>
           Text(subtitle, style: GoogleFonts.poppins(
               fontSize: 11, color: AppColors.textMuted)),
         ])),
-        Switch(value: value, onChanged: onChanged,
-            activeColor: color, materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
+        Switch(value: value, onChanged: onChanged, materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
       ]),
     );
   }

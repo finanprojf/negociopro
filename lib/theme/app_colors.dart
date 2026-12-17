@@ -3,27 +3,27 @@ import 'package:flutter/material.dart';
 /// Colores del modo CLARO (fijos). Úsalos solo para construir el tema claro.
 class AppColorsLight {
   // === MARCA NEGOCIOPRO ===
-  // Índigo — moderno, confiable, para cualquier tipo de negocio
-  static const Color primary = Color(0xFF4F46E5);
-  static const Color primaryLight = Color(0xFF6366F1);
-  static const Color primaryDark = Color(0xFF3730A3);
-  static const Color primarySurface = Color(0xFFEEF2FF);
+  // Verde esmeralda NegocioPro — elegante, confiable (modo claro)
+  static const Color primary = Color(0xFF0B7A55);
+  static const Color primaryLight = Color(0xFF10A372);
+  static const Color primaryDark = Color(0xFF065F46);
+  static const Color primarySurface = Color(0xFFE7F5EF);
 
   // Acento dorado — premium, prosperidad
-  static const Color accent = Color(0xFFF97316);
-  static const Color accentLight = Color(0xFFFB923C);
-  static const Color accentSurface = Color(0xFFFFF7ED);
+  static const Color accent = Color(0xFFC9952B);
+  static const Color accentLight = Color(0xFFE3B65A);
+  static const Color accentSurface = Color(0xFFFBF5E8);
 
   // === FONDOS ===
-  static const Color background = Color(0xFFF7F8FC);
+  static const Color background = Color(0xFFF5F8F6);
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color surfaceAlt = Color(0xFFF1F3F9);
-  static const Color cardBorder = Color(0xFFE6E8F0);
+  static const Color surfaceAlt = Color(0xFFEFF4F1);
+  static const Color cardBorder = Color(0xFFE1E9E4);
 
   // === TEXTOS ===
-  static const Color textPrimary = Color(0xFF1E1B3A);
-  static const Color textSecondary = Color(0xFF4B4F6B);
-  static const Color textMuted = Color(0xFF8E92AB);
+  static const Color textPrimary = Color(0xFF13231D);
+  static const Color textSecondary = Color(0xFF475B53);
+  static const Color textMuted = Color(0xFF8A9D95);
   static const Color textOnPrimary = Color(0xFFFFFFFF);
 
   // === ESTADOS ===
@@ -37,13 +37,13 @@ class AppColorsLight {
   static const Color infoSurface = Color(0xFFDBEAFE);
 
   // === MÓDULOS (color único por sección) ===
-  static const Color colorInventario   = Color(0xFF8B5CF6);
-  static const Color colorVentas       = Color(0xFF4F46E5);
-  static const Color colorClientes     = Color(0xFF0EA5E9);
-  static const Color colorFiado        = Color(0xFFF43F5E);
-  static const Color colorApartados    = Color(0xFFF97316);
+  static const Color colorInventario   = Color(0xFF7C5CDB);
+  static const Color colorVentas       = Color(0xFF0B7A55);
+  static const Color colorClientes     = Color(0xFF0E8FC9);
+  static const Color colorFiado        = Color(0xFFDC2F4F);
+  static const Color colorApartados    = Color(0xFFE08A12);
   static const Color colorGastos       = Color(0xFF64748B);
-  static const Color colorReportes     = Color(0xFF6366F1);
+  static const Color colorReportes     = Color(0xFF2563EB);
   static const Color colorFidelizacion = Color(0xFFDB2777);
 }
 /// Paleta oscura de NegocioPro — misma identidad de marca, contraste premium.

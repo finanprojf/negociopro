@@ -171,6 +171,14 @@ class AppTheme {
         backgroundColor: AppColorsLight.surface,
         surfaceTintColor: Colors.transparent,
       ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((s) =>
+            s.contains(WidgetState.selected) ? Colors.white : AppColorsLight.textMuted),
+        trackColor: WidgetStateProperty.resolveWith((s) =>
+            s.contains(WidgetState.selected) ? AppColorsLight.primary : AppColorsLight.surfaceAlt),
+        trackOutlineColor: WidgetStateProperty.resolveWith((s) =>
+            s.contains(WidgetState.selected) ? Colors.transparent : AppColorsLight.cardBorder),
+      ),
       dividerTheme: const DividerThemeData(
         color: AppColorsLight.cardBorder,
         thickness: 1,
@@ -349,7 +357,8 @@ extension AppThemeDark on AppTheme {
             s.contains(WidgetState.selected) ? Colors.white : AppColorsDark.textMuted),
         trackColor: WidgetStateProperty.resolveWith((s) =>
             s.contains(WidgetState.selected) ? AppColorsDark.primary : AppColorsDark.surfaceAlt),
-        trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
+        trackOutlineColor: WidgetStateProperty.resolveWith((s) =>
+            s.contains(WidgetState.selected) ? Colors.transparent : AppColorsDark.cardBorder),
       ),
       datePickerTheme: const DatePickerThemeData(
         backgroundColor: AppColorsDark.surface,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../widgets/exportar_sheet.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:sqflite/sqflite.dart';
@@ -418,6 +419,11 @@ class _ReportesScreenState extends State<ReportesScreen> {
       appBar: AppBar(
         title: const Text('Reportes'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.ios_share_rounded),
+            tooltip: 'Exportar PDF / Excel',
+            onPressed: () => ExportarSheet.mostrar(context),
+          ),
           IconButton(icon: const Icon(Icons.refresh_rounded), onPressed: _cargarDatos),
         ],
       ),

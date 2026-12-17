@@ -64,6 +64,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   double _teDeben = 0;      // total de fiados pendientes
   int _clientesDeben = 0;
   bool _verMasHerramientas = false;
+  bool _verActividad = false; // actividad reciente oculta por defecto
 
   /// La primera vez (y solo si el negocio está vacío) preguntar
   /// "¿Qué quieres hacer primero?" para que vea el valor enseguida.
@@ -818,7 +819,7 @@ Widget _buildVitrinaWidget() {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: _vitrinaActiva
-                ? [const Color(0xFF4F46E5), const Color(0xFF7C3AED)]
+                ? [AppColors.primary, AppColors.primaryLight]
                 : [pal.surfaceAlt, pal.surfaceAlt],
             begin: Alignment.centerLeft,
             end: Alignment.centerRight,
@@ -1144,7 +1145,6 @@ Widget _buildVitrinaWidget() {
                   : 'Desactivado: la app usa tu inventario de productos',
                   style: GoogleFonts.poppins(fontSize: 11, color: pal.textMuted)),
               value: sinInv,
-              activeColor: pal.primary,
               onChanged: (v) async {
                 await ModoService.setSinInventario(v);
                 if (mounted) setState(() {});
@@ -1153,7 +1153,7 @@ Widget _buildVitrinaWidget() {
           ),
           ListTile(
             leading: Icon(Icons.store_rounded, color: pal.primary),
-            title: Text('Mi empresa', style: GoogleFonts.poppins(fontWeight: FontWeight.w600)),
+            title: Text('Mi negocio', style: GoogleFonts.poppins(fontWeight: FontWeight.w600)),
             onTap: () {
               Navigator.pop(ctx);
               Navigator.push(context, MaterialPageRoute(builder: (_) => const EmpresaScreen()));
@@ -1357,8 +1357,8 @@ Widget _buildVitrinaWidget() {
           gradient: LinearGradient(
             begin: Alignment.topLeft, end: Alignment.bottomRight,
             colors: oscuro
-                ? [const Color(0xFF4338CA), const Color(0xFF6D28D9)]
-                : [const Color(0xFF4F46E5), const Color(0xFF7C3AED)],
+                ? [const Color(0xFF4338CA), const Color(0xFF6D28D9)]   // oscuro: índigo
+                : [const Color(0xFF065F46), const Color(0xFF10A372)],  // claro: verde NegocioPro
           ),
           borderRadius: BorderRadius.circular(26),
           boxShadow: [BoxShadow(color: pal.primary.withValues(alpha: 0.28),
@@ -1410,11 +1410,11 @@ Widget _buildVitrinaWidget() {
     );
   }
 
-  /// Lo que más le importa al dueño: cuánto le deben
+  /// Lo que más le importa al dueño: cuánto le deben (sin borde)
   Widget _buildTeDeben() {
     final pal = AppPalette.of(context);
     return Material(
-      color: pal.surface,
+      color: Colors.transparent, // sin caja de fondo: se ve sobre el fondo del Inicio
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
@@ -1422,12 +1422,8 @@ Widget _buildVitrinaWidget() {
           await Navigator.push(context, MaterialPageRoute(builder: (_) => const FiadoScreen()));
           _cargarResumen();
         },
-        child: Container(
+        child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: pal.cardBorder),
-          ),
           child: Row(children: [
             Container(
               width: 44, height: 44,
@@ -1455,7 +1451,6 @@ Widget _buildVitrinaWidget() {
   /// Los 3 botones grandes del día a día
   Widget _buildAccesosPrincipales() {
     final pal = AppPalette.of(context);
-    final sinInv = ModoService.sinInventario.value;
     Widget boton(IconData icono, String titulo, Color color, Widget destino) => Expanded(
       child: Material(
         color: pal.surface,
@@ -1493,13 +1488,12 @@ Widget _buildVitrinaWidget() {
       ),
     );
     return Row(children: [
-      boton(Icons.point_of_sale_rounded, 'Vender', pal.primary, const PosScreen()),
+      // Vender a la derecha: el pulgar de la mayoría (diestros) llega más fácil
+      boton(Icons.people_rounded, 'Clientes', pal.colorClientes, const ClientesScreen()),
       const SizedBox(width: 10),
       boton(Icons.account_balance_wallet_rounded, 'Fiado', pal.colorFiado, const FiadoScreen()),
       const SizedBox(width: 10),
-      sinInv
-          ? boton(Icons.people_rounded, 'Clientes', pal.colorClientes, const ClientesScreen())
-          : boton(Icons.inventory_2_rounded, 'Productos', pal.colorInventario, const InventarioScreen()),
+      boton(Icons.point_of_sale_rounded, 'Vender', pal.primary, const PosScreen()),
     ]);
   }
 
@@ -1518,7 +1512,7 @@ Widget _buildVitrinaWidget() {
             Text('Más herramientas', style: GoogleFonts.poppins(fontSize: 14,
                 fontWeight: FontWeight.w600, color: pal.textPrimary)),
             const SizedBox(width: 6),
-            Expanded(child: Text('Apartados, gastos, reportes…',
+            Expanded(child: Text('Apartados, gastos y reportes',
                 maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: GoogleFonts.poppins(fontSize: 11.5, color: pal.textMuted))),
             AnimatedRotation(
@@ -1666,15 +1660,8 @@ Widget _buildVitrinaWidget() {
 
   Widget _buildModulesGrid() {
     final pal = AppPalette.of(context);
-    final sinInv = ModoService.sinInventario.value;
+    // Solo lo que no está ya en los botones grandes del Inicio
     final modules = [
-      if (!sinInv)
-      _ModuleItem('Inventario', Icons.inventory_2_rounded,
-          pal.colorInventario, const InventarioScreen()),
-      _ModuleItem('Clientes', Icons.people_rounded,
-          pal.colorClientes, const ClientesScreen()),
-      _ModuleItem('Fiado', Icons.account_balance_wallet_rounded,
-          pal.colorFiado, const FiadoScreen()),
       _ModuleItem('Apartados', Icons.bookmark_rounded,
           pal.colorApartados, const ApartadosScreen()),
       _ModuleItem('Gastos', Icons.receipt_long_rounded,
@@ -1691,6 +1678,9 @@ Widget _buildVitrinaWidget() {
         children: modules.map((m) {
           final card = GestureDetector(
             onTap: () async {
+              // Al entrar a un módulo, "Más herramientas" se cierra:
+              // al volver, el Inicio se ve simple otra vez
+              setState(() => _verMasHerramientas = false);
               await Navigator.push(context,
                   MaterialPageRoute(builder: (_) => m.screen));
               if (mounted) { _cargarResumen(); setState(() {}); }
@@ -1763,10 +1753,28 @@ Widget _buildVitrinaWidget() {
   Widget _buildRecentActivity() {
     final pal = AppPalette.of(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('Actividad reciente', style: GoogleFonts.poppins(
-          fontSize: 16, fontWeight: FontWeight.w700, color: pal.textPrimary)),
-      const SizedBox(height: 8),
-      if (_empresaId != null)
+      // Encabezado tocable con flechita para mostrar/ocultar
+      InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => setState(() => _verActividad = !_verActividad),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+          child: Row(children: [
+            Icon(Icons.history_rounded, size: 20, color: pal.primary),
+            const SizedBox(width: 8),
+            Text('Actividad reciente', style: GoogleFonts.poppins(
+                fontSize: 14, fontWeight: FontWeight.w600, color: pal.textPrimary)),
+            const Spacer(),
+            AnimatedRotation(
+              turns: _verActividad ? 0.5 : 0,
+              duration: const Duration(milliseconds: 220),
+              child: Icon(Icons.keyboard_arrow_down_rounded, color: pal.textMuted),
+            ),
+          ]),
+        ),
+      ),
+      // Solo se carga y se muestra al abrirla
+      if (_empresaId != null && _verActividad)
         FutureBuilder<List<Map<String, dynamic>>>(
           future: _fetchActividad(_empresaId!),
           builder: (context, snapshot) {
@@ -1801,7 +1809,7 @@ Widget _buildVitrinaWidget() {
             );
           },
         )
-      else
+      else if (_verActividad)
         Center(child: Text('Sin actividad reciente',
             style: GoogleFonts.poppins(fontSize: 14, color: pal.textMuted))),
       const SizedBox(height: 24),
@@ -2094,7 +2102,14 @@ Widget _buildVitrinaWidget() {
               // Botón central ➕ Acciones rápidas
               Expanded(
                 child: GestureDetector(
-                  onTap: _mostrarAccionesRapidas,
+                  onTap: () async {
+                    // ➕ = agregar producto (sin inventario: anotar fiado)
+                    await Navigator.push(context, MaterialPageRoute(
+                        builder: (_) => ModoService.sinInventario.value
+                            ? const NuevoFiadoScreen()
+                            : const ProductoFormScreen()));
+                    _cargarResumen();
+                  },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -2142,93 +2157,6 @@ Widget _buildVitrinaWidget() {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-
-  /// ➕ del centro: todo lo que se puede anotar, a un toque.
-  /// Lo que se escribe a mano se guarda solo en el inventario.
-  void _mostrarAccionesRapidas() {
-    final pal = AppPalette.of(context);
-    final sinInv = ModoService.sinInventario.value;
-
-    Future<void> ir(Widget destino) async {
-      Navigator.pop(context); // cerrar el menú
-      await Navigator.push(context, MaterialPageRoute(builder: (_) => destino));
-      _cargarResumen();
-    }
-
-    final acciones = <({IconData icono, String titulo, String sub, Color color, VoidCallback onTap})>[
-      (icono: Icons.account_balance_wallet_rounded, titulo: 'Anotar fiado',
-          sub: 'Lo que se lleva el cliente y queda debiendo',
-          color: pal.colorFiado, onTap: () => ir(const NuevoFiadoScreen())),
-      if (!sinInv)
-        (icono: Icons.inventory_2_rounded, titulo: 'Agregar producto',
-            sub: 'Con foto, costo y cantidad',
-            color: pal.colorInventario, onTap: () => ir(const ProductoFormScreen())),
-    ];
-
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      useSafeArea: true,
-      isScrollControlled: true,
-      builder: (sCtx) => Container(
-        padding: EdgeInsets.fromLTRB(20, 10, 20, 20 + MediaQuery.of(sCtx).padding.bottom),
-        decoration: BoxDecoration(
-          color: pal.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
-        ),
-        child: SingleChildScrollView(
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Center(child: Container(width: 40, height: 4,
-                decoration: BoxDecoration(color: pal.cardBorder, borderRadius: BorderRadius.circular(2)))),
-            const SizedBox(height: 16),
-            Text('¿Qué quieres anotar?', style: GoogleFonts.poppins(
-                fontSize: 18, fontWeight: FontWeight.w700, color: pal.textPrimary)),
-            const SizedBox(height: 14),
-            for (final a in acciones) ...[
-              Material(
-                color: pal.surfaceAlt,
-                borderRadius: BorderRadius.circular(18),
-                child: InkWell(
-                  onTap: a.onTap,
-                  borderRadius: BorderRadius.circular(18),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                    child: Row(children: [
-                      Container(
-                        width: 48, height: 48,
-                        decoration: BoxDecoration(
-                          color: a.color,
-                          borderRadius: BorderRadius.circular(14),
-                          boxShadow: [BoxShadow(color: a.color.withValues(alpha: 0.3),
-                              blurRadius: 10, offset: const Offset(0, 4))],
-                        ),
-                        child: Icon(a.icono, color: Colors.white, size: 24),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(a.titulo, style: GoogleFonts.poppins(fontSize: 15,
-                            fontWeight: FontWeight.w700, color: pal.textPrimary)),
-                        Text(a.sub, maxLines: 1, overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.poppins(fontSize: 12, color: pal.textMuted)),
-                      ])),
-                      Icon(Icons.chevron_right_rounded, color: pal.textMuted),
-                    ]),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-            ],
-            const SizedBox(height: 2),
-            Center(
-              child: Text('✨ Lo que escribas a mano se guarda solo en tu inventario',
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.poppins(fontSize: 11.5, color: pal.textMuted)),
-            ),
-          ]),
         ),
       ),
     );

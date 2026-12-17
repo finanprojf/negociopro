@@ -3,6 +3,7 @@ import 'package:sqflite/sqflite.dart';
 import '../models/cierre_dia_model.dart';
 import 'supabase_service.dart';
 import 'local_database.dart';
+import 'caja_service.dart';
 
 class CierreDiaService {
   static const _uuid = Uuid();
@@ -255,7 +256,9 @@ class CierreDiaService {
                           ventasTransferencia +
                           totalAbonosFiado + totalAbonosApartado;
       final ganancia         = ingresoReal - totalGastos;
-      final efectivoEsperado = ventasEfectivo + abonosFiadoEfectivo +
+      // Fondo con el que se abrió la caja (lo que había al empezar)
+      final fondoInicial     = await CajaService.fondoActual();
+      final efectivoEsperado = fondoInicial + ventasEfectivo + abonosFiadoEfectivo +
                                abonosApartadoEfectivo - gastosEfectivo;
       final totalBanco       = ventasTarjeta + ventasTransferencia +
                                abonosFiadoTarjeta + abonosFiadoTransferencia +
@@ -285,6 +288,7 @@ class CierreDiaService {
         'ingreso_real':               ingresoReal,
         'ganancia':                   ganancia,
         'ganancia_real':              gananciaReal,
+        'fondo_inicial':              fondoInicial,
         'efectivo_esperado':          efectivoEsperado,
         'total_banco':                totalBanco,
       };
@@ -329,6 +333,8 @@ class CierreDiaService {
       map['synced']     = 0;
       map['created_at'] = ahora.toUtc().toIso8601String();
       await LocalDatabase.insertar('cierres_dia', map);
+      // Cuadre hecho: la caja queda cerrada hasta la próxima apertura
+      await CajaService.cerrar();
 
       if (await SupabaseService.isOnlineAsync) {
         try {

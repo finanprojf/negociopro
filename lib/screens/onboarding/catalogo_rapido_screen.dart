@@ -11,26 +11,8 @@ import '../../services/inventario_service.dart';
 class CatalogoRapidoScreen extends StatefulWidget {
   const CatalogoRapidoScreen({super.key});
 
-  @override
-  State<CatalogoRapidoScreen> createState() => _CatalogoRapidoScreenState();
-}
-
-class _ItemCatalogo {
-  final String nombre;
-  final String unidad;
-  bool marcado = false;
-  final precioCtrl = TextEditingController();
-  final cantCtrl = TextEditingController();
-  _ItemCatalogo(this.nombre, [this.unidad = 'unidad']);
-
-  double get precio => double.tryParse(precioCtrl.text.replaceAll(',', '.')) ?? 0;
-  double get cantidad => double.tryParse(cantCtrl.text.replaceAll(',', '.')) ?? 0;
-  void dispose() { precioCtrl.dispose(); cantCtrl.dispose(); }
-}
-
-class _CatalogoRapidoScreenState extends State<CatalogoRapidoScreen> {
   // ── Tipos de negocio y su lista de productos comunes ─────────────
-  static const _tipos = <String, String>{
+  static const tiposNegocio = <String, String>{
     'colmado': '🏪 Colmado',
     'tienda': '🛍️ Tienda / Variedades',
     'perfumeria': '💐 Perfumería',
@@ -42,7 +24,7 @@ class _CatalogoRapidoScreenState extends State<CatalogoRapidoScreen> {
   };
 
   /// Lista por tipo: categoría → [nombre, unidad]
-  static const Map<String, Map<String, List<List<String>>>> _listas = {
+  static const Map<String, Map<String, List<List<String>>>> listasNegocio = {
     'colmado': {
       '🍺 Bebidas': [['Cerveza Presidente','unidad'],['Cerveza Presidente Light','unidad'],['Refresco Coca-Cola','unidad'],['Refresco Pepsi','unidad'],['Refresco Country Club','unidad'],['Malta Morena','unidad'],['Agua Planeta Azul','unidad'],['Jugo Rica','unidad'],['Ron Brugal','botella'],['Ron Barceló','botella']],
       '🍚 Despensa': [['Arroz','libra'],['Habichuelas','libra'],['Azúcar','libra'],['Sal','paquete'],['Aceite','botella'],['Espaguetis','paquete'],['Sopita (cubito)','unidad'],['Sazón','paquete'],['Salsa de tomate','unidad'],['Café','paquete'],['Avena','paquete'],['Harina','libra'],['Sardinas','unidad'],['Arenque','unidad']],
@@ -97,11 +79,30 @@ class _CatalogoRapidoScreenState extends State<CatalogoRapidoScreen> {
     },
   };
 
+  @override
+  State<CatalogoRapidoScreen> createState() => _CatalogoRapidoScreenState();
+}
+
+class _ItemCatalogo {
+  final String nombre;
+  final String unidad;
+  bool marcado = false;
+  final precioCtrl = TextEditingController();
+  final cantCtrl = TextEditingController();
+  _ItemCatalogo(this.nombre, [this.unidad = 'unidad']);
+
+  double get precio => double.tryParse(precioCtrl.text.replaceAll(',', '.')) ?? 0;
+  double get cantidad => double.tryParse(cantCtrl.text.replaceAll(',', '.')) ?? 0;
+  void dispose() { precioCtrl.dispose(); cantCtrl.dispose(); }
+}
+
+class _CatalogoRapidoScreenState extends State<CatalogoRapidoScreen> {
+
   String _tipo = 'colmado';
   late Map<String, List<_ItemCatalogo>> _catalogo = _armarCatalogo('colmado');
 
   Map<String, List<_ItemCatalogo>> _armarCatalogo(String tipo) => {
-    for (final e in (_listas[tipo] ?? _listas['colmado']!).entries)
+    for (final e in (CatalogoRapidoScreen.listasNegocio[tipo] ?? CatalogoRapidoScreen.listasNegocio['colmado']!).entries)
       e.key: [for (final i in e.value) _ItemCatalogo(i[0], i[1])],
   };
 
@@ -115,7 +116,7 @@ class _CatalogoRapidoScreenState extends State<CatalogoRapidoScreen> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final t = prefs.getString('tipo_negocio');
-      if (t != null && _listas.containsKey(t) && mounted) {
+      if (t != null && CatalogoRapidoScreen.listasNegocio.containsKey(t) && mounted) {
         setState(() { _tipo = t; _catalogo = _armarCatalogo(t); });
       }
     } catch (_) {}
@@ -232,7 +233,7 @@ class _CatalogoRapidoScreenState extends State<CatalogoRapidoScreen> {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             children: [
-              for (final t in _tipos.entries)
+              for (final t in CatalogoRapidoScreen.tiposNegocio.entries)
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: ChoiceChip(

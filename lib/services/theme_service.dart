@@ -8,7 +8,7 @@ class ThemeService {
 
   /// Notificador global: escúchalo en el widget raíz.
   static final ValueNotifier<ThemeMode> themeMode =
-      ValueNotifier(ThemeMode.dark); // modo oscuro por defecto
+      ValueNotifier(ThemeMode.system); // automático: sigue al teléfono
 
   /// Carga la preferencia guardada. Llamar en main() antes de runApp().
   static Future<void> init() async {
@@ -29,7 +29,7 @@ class ThemeService {
       case 'light':  return ThemeMode.light;
       case 'dark':   return ThemeMode.dark;
       case 'system': return ThemeMode.system;
-      default:       return ThemeMode.dark; // sin preferencia guardada → oscuro
+      default:       return ThemeMode.system; // sin preferencia → automático
     }
   }
 

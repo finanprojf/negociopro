@@ -51,13 +51,13 @@ class GuiaService {
       icono: '🛒',
       titulo: 'Punto de Venta',
       descripcion:
-          'Aquí registras cada venta. Selecciona los productos, revisa el total y elige cómo te pagan. Rápido y sin complicaciones.',
+          'Aquí registras cada venta. Toca tus productos o usa "+ Artículo" para vender algo que no tengas guardado. Revisa el total y elige cómo te pagan.',
     ),
     'inventario': _GuiaInfo(
       icono: '📦',
       titulo: 'Inventario',
       descripcion:
-          'Mantén tus productos organizados. Agrega artículos con precio, costo y cantidad para saber siempre qué tienes disponible.',
+          'Tu inventario se llena solo con lo que vendes, fías o apartas. Aquí puedes completar cada producto con foto, costo y cantidad cuando quieras.',
     ),
     'clientes': _GuiaInfo(
       icono: '👥',

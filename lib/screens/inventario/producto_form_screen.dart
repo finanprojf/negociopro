@@ -474,7 +474,6 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
           ])),
           Switch(
             value: _controlarStock,
-            activeColor: AppColors.primary,
             onChanged: (v) => setState(() => _controlarStock = v),
           ),
         ]),
@@ -726,7 +725,6 @@ class _ProductoFormScreenState extends State<ProductoFormScreen> {
       ])),
       Switch(
         value: _esElaborado,
-        activeColor: AppColors.accent,
         onChanged: (v) => setState(() {
           _esElaborado = v;
           if (!v) {

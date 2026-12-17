@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../widgets/exportar_sheet.dart';
 import '../onboarding/catalogo_rapido_screen.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'scanner_screen.dart';
@@ -102,6 +103,11 @@ class _InventarioScreenState extends State<InventarioScreen>
       appBar: AppBar(
         title: const Text('Inventario'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.ios_share_rounded),
+            tooltip: 'Exportar PDF / Excel',
+            onPressed: () => ExportarSheet.mostrar(context),
+          ),
           IconButton(
             icon: const Icon(Icons.qr_code_scanner_rounded),
             tooltip: 'Buscar por código',

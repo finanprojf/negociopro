@@ -103,7 +103,6 @@ class _PinConfiguracionScreenState extends State<PinConfiguracionScreen> {
                   : 'Desactivado',
               trailing: Switch(
                 value: _pinSegHabilitado,
-                activeColor: AppColors.primary,
                 onChanged: (v) => v
                     ? _configurarPin(esRapido: false)
                     : _desactivarPin(esRapido: false),
@@ -171,7 +170,6 @@ class _PinConfiguracionScreenState extends State<PinConfiguracionScreen> {
                   : 'Desactivado',
               trailing: Switch(
                 value: _pinRapHabilitado,
-                activeColor: AppColors.primary,
                 onChanged: (v) => v
                     ? _configurarPin(esRapido: true)
                     : _desactivarPin(esRapido: true),

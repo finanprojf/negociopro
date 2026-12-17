@@ -294,12 +294,12 @@ Future<void> _verificarAdmin() async {
                 Navigator.push(context,
                     MaterialPageRoute(builder: (_) => const PrimerPasoScreen()));
               },
-              icon: const Icon(Icons.help_outline_rounded, color: Color(0xFF4F46E5)),
-              label: const Text('Ver guías de nuevo',
+              icon: Icon(Icons.help_outline_rounded, color: AppColors.primary),
+              label: Text('Ver guías de nuevo',
                   style: TextStyle(fontFamily: 'Poppins', fontSize: 15,
-                      fontWeight: FontWeight.w600, color: Color(0xFF4F46E5))),
+                      fontWeight: FontWeight.w600, color: AppColors.primary)),
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: Color(0xFF4F46E5)),
+                side: BorderSide(color: AppColors.primary),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
             ),

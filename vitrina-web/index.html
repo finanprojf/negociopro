@@ -514,9 +514,9 @@
       const ids = Object.keys(vitrinaMap);
       let prodRes = [];
       if (ids.length) {
-        prodRes = await fetchSB(`productos?id=in.(${ids.join(',')})&activo=eq.true&select=id,nombre,descripcion,precio_venta,stock_actual,foto_url,categoria_id`);
+        prodRes = await fetchSB(`productos?id=in.(${ids.join(',')})&activo=eq.true&precio_venta=gt.0&select=id,nombre,descripcion,precio_venta,stock_actual,foto_url,categoria_id`);
       } else {
-        prodRes = await fetchSB(`productos?empresa_id=eq.${config.empresa_id}&activo=eq.true&select=id,nombre,descripcion,precio_venta,stock_actual,foto_url,categoria_id`);
+        prodRes = await fetchSB(`productos?empresa_id=eq.${config.empresa_id}&activo=eq.true&precio_venta=gt.0&select=id,nombre,descripcion,precio_venta,stock_actual,foto_url,categoria_id`);
       }
 
       // Enriquecer productos con datos vitrina
@@ -1217,14 +1217,14 @@
       try {
         cartaProductos = await fetchSB(
           'productos?empresa_id=eq.' + config.empresa_id +
-          '&carta_disponible=eq.true&activo=eq.true' +
+          '&carta_disponible=eq.true&activo=eq.true&precio_venta=gt.0' +
           '&select=id,nombre,descripcion,precio_venta,stock_actual,foto_url,categoria_id&order=nombre'
         );
       } catch(_) {
         // Columna carta_disponible no existe aún — mostrar todos los activos
         cartaProductos = await fetchSB(
           'productos?empresa_id=eq.' + config.empresa_id +
-          '&activo=eq.true' +
+          '&activo=eq.true&precio_venta=gt.0' +
           '&select=id,nombre,descripcion,precio_venta,stock_actual,foto_url,categoria_id&order=nombre'
         );
       }

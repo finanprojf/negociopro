@@ -1,7 +1,7 @@
 name: negociopro2
 description: NegocioPro — Gestión inteligente para tu negocio. Por FinanPro Solutions.
 publish_to: 'none'
-version: 1.2.0+23
+version: 1.2.3+27
 
 environment:
   sdk: '>=3.2.0 <4.0.0'
@@ -39,6 +39,7 @@ dependencies:
   mobile_scanner: ^6.0.0
   print_bluetooth_thermal: ^1.2.3
   printing: ^5.13.1
+  excel: ^4.0.6
 
 dev_dependencies:
   flutter_test:

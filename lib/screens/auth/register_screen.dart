@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../theme/app_colors.dart';
-import '../dashboard/dashboard_screen.dart';
+import '../onboarding/tipo_negocio_screen.dart';
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
@@ -13,11 +13,9 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nombreNegocioCtrl = TextEditingController();
-  final _nombreDuenoCtrl = TextEditingController();
   final _correoCtrl = TextEditingController();
   final _telefonoCtrl = TextEditingController();
   final _passCtrl = TextEditingController();
-  final _confirmPassCtrl = TextEditingController();
   bool _loading = false;
   bool _verPass = false;
 
@@ -27,11 +25,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   void dispose() {
     _nombreNegocioCtrl.dispose();
-    _nombreDuenoCtrl.dispose();
     _correoCtrl.dispose();
     _telefonoCtrl.dispose();
     _passCtrl.dispose();
-    _confirmPassCtrl.dispose();
     super.dispose();
   }
 
@@ -71,7 +67,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       await Supabase.instance.client.from('usuarios').insert({
         'id': userId,
         'empresa_id': empresaId,
-        'nombre': _nombreDuenoCtrl.text.trim(),
+        'nombre': _nombreNegocioCtrl.text.trim(),
         'correo': _correoCtrl.text.trim(),
         'rol': 'admin',
       });
@@ -88,7 +84,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       } catch (_) {} // No crítico — empresas ya tiene el trial
 if (mounted) {
         Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (_) => const DashboardScreen()),
+          MaterialPageRoute(builder: (_) => TipoNegocioScreen(
+              nombreNegocio: _nombreNegocioCtrl.text.trim())),
           (route) => false,
         );
       }
@@ -145,16 +142,11 @@ if (mounted) {
                 const SizedBox(height: 24),
                 _buildSeccion('Tu cuenta'),
                 const SizedBox(height: 12),
-                _buildCampo(_nombreDuenoCtrl, 'Tu nombre',
-                    Icons.person_outline, 'Ej: Juan Pérez'),
-                const SizedBox(height: 16),
                 _buildCampo(_correoCtrl, 'Correo electrónico',
                     Icons.email_outlined, 'ejemplo@correo.com',
                     tipo: TextInputType.emailAddress),
                 const SizedBox(height: 16),
                 _buildCampoPass(),
-                const SizedBox(height: 16),
-                _buildCampoConfirmPass(),
                 const SizedBox(height: 32),
                 _buildBotonRegistrar(),
                 const SizedBox(height: 16),
@@ -280,22 +272,6 @@ if (mounted) {
       validator: (v) {
         if (v == null || v.isEmpty) return 'Ingresa una contraseña';
         if (v.length < 6) return 'Mínimo 6 caracteres';
-        return null;
-      },
-    );
-  }
-
-  Widget _buildCampoConfirmPass() {
-    return TextFormField(
-      controller: _confirmPassCtrl,
-      obscureText: !_verPass,
-      style: const TextStyle(fontFamily: 'Poppins', fontSize: 15),
-      decoration: InputDecoration(
-        labelText: 'Confirmar contraseña',
-        prefixIcon: Icon(Icons.lock_outlined, color: AppColors.textMuted),
-      ),
-      validator: (v) {
-        if (v != _passCtrl.text) return 'Las contraseñas no coinciden';
         return null;
       },
     );

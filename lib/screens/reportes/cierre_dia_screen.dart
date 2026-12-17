@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../services/exportar_service.dart';
 import '../seguridad/pin_entrada_dialog.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
@@ -218,9 +219,16 @@ class _CierreDiaScreenState extends State<CierreDiaScreen>
                 'Los gastos superan los ingresos',
                 color: AppColors.textSecondary, bold: false),
         ]),
-        actions: [TextButton(
+        actions: [
+          TextButton.icon(
+            onPressed: () => ExportarService.compartirCierre(c),
+            icon: const Icon(Icons.ios_share_rounded, size: 18),
+            label: const Text('Compartir'),
+          ),
+          TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cerrar'))],
+            child: const Text('Cerrar')),
+        ],
       ),
     );
   }
@@ -413,6 +421,9 @@ class _CierreDiaScreenState extends State<CierreDiaScreen>
           // ── CUADRE DE CAJA ──
           _titulo('Cuadre de Caja (Efectivo)', Icons.calculate_rounded, AppColors.accent),
           _card([
+            if (_d('fondo_inicial') > 0)
+              _fila('Fondo inicial (al abrir caja)', _d('fondo_inicial'),
+                  color: AppColors.textSecondary),
             _fila('Efectivo esperado', _d('efectivo_esperado'),
                 color: AppColors.textSecondary),
             const SizedBox(height: 10),
@@ -598,7 +609,6 @@ class _CierreDiaScreenState extends State<CierreDiaScreen>
               ])),
               Switch(
                 value: _autoActivo,
-                activeColor: AppColors.primary,
                 onChanged: (v) => setState(() => _autoActivo = v),
               ),
             ]),
@@ -789,6 +799,11 @@ class _CierreDiaScreenState extends State<CierreDiaScreen>
                           color: c.gananciaReal >= 0 ? AppColors.success : AppColors.danger,
                           fontWeight: FontWeight.bold, fontSize: 13)),
                   ],
+                ),
+                IconButton(
+                  icon: Icon(Icons.ios_share_rounded, color: AppColors.primary, size: 20),
+                  tooltip: 'Compartir PDF',
+                  onPressed: () => ExportarService.compartirCierre(c),
                 ),
                 IconButton(
                   icon: const Icon(Icons.delete_outline, color: Colors.red, size: 20),

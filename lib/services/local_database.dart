@@ -22,7 +22,58 @@ class LocalDatabase {
     try { await db.execute('PRAGMA journal_mode = WAL'); } catch (_) {}
     try { await db.execute('PRAGMA cache_size = -4000'); } catch (_) {}
     try { await db.execute('PRAGMA synchronous = NORMAL'); } catch (_) {}
+    // Las instalaciones nuevas se crean con _onCreate y NUNCA pasan por
+    // _onUpgrade, así que les faltaban columnas (ej. carta_disponible) y
+    // no podían guardar productos. Se revisa cada vez que abre la app.
+    await _asegurarColumnas(db);
     return db;
+  }
+
+  /// Columnas agregadas con el tiempo: tabla → {columna: tipo}
+  static const Map<String, Map<String, String>> _columnasNuevas = {
+    'productos': {
+      'es_elaborado': 'INTEGER DEFAULT 0',
+      'costo_produccion': 'REAL DEFAULT 0',
+      'unidades_producidas': 'REAL DEFAULT 1',
+      'precio_oferta': 'REAL',
+      'descuento_porcentaje': 'REAL',
+      'carta_disponible': 'INTEGER DEFAULT 1',
+    },
+    'detalle_ventas': {'precio_compra': 'REAL DEFAULT 0'},
+    'cierres_dia': {'ganancia_real': 'REAL DEFAULT 0'},
+    'encargos': {
+      'costo_pedido': 'REAL DEFAULT 0',
+      'categoria': 'TEXT',
+      'cliente_nombre': 'TEXT',
+    },
+    'fiados': {
+      'cliente_nombre': 'TEXT',
+      'cliente_telefono': 'TEXT',
+      'detalle': 'TEXT',
+    },
+    'apartados': {
+      'cliente_nombre': 'TEXT',
+      'cliente_telefono': 'TEXT',
+    },
+    'abonos_apartado': {'tipo': "TEXT DEFAULT 'abono'"},
+    'recordatorios': {'synced': 'INTEGER DEFAULT 0'},
+  };
+
+  /// Agrega las columnas que falten (no toca las que ya existen).
+  static Future<void> _asegurarColumnas(Database db) async {
+    for (final t in _columnasNuevas.entries) {
+      try {
+        final info = await db.rawQuery('PRAGMA table_info(${t.key})');
+        if (info.isEmpty) continue; // la tabla no existe en este teléfono
+        final existentes = info.map((c) => c['name'] as String).toSet();
+        for (final c in t.value.entries) {
+          if (existentes.contains(c.key)) continue;
+          try {
+            await db.execute('ALTER TABLE ${t.key} ADD COLUMN ${c.key} ${c.value}');
+          } catch (_) {}
+        }
+      } catch (_) {}
+    }
   }
 
   static Future<void> _onCreate(Database db, int version) async {
